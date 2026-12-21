@@ -41,6 +41,7 @@ void* mbcv_mbt_core_mat_from_bytes_view(int32_t rows, int32_t cols, int32_t type
 void mbt_result_put_i64(mbt_result* r, int32_t slot, int64_t value);
 void mbt_result_put_f64(mbt_result* r, int32_t slot, double value);
 void mbt_result_put_bytes(mbt_result* r, int32_t slot, uint8_t* data, size_t len);
+void mbt_result_put_string(mbt_result* r, int32_t slot, char* data, size_t len);
 void mbt_result_put_mat_array(mbt_result* r, int32_t slot, mbcv_mat_array* arr);
 void mbt_result_put_f64_array(mbt_result* r, int32_t slot, const double* values, size_t count);
 
@@ -57,6 +58,10 @@ void* mbcv_mbt_float_list_new(void);
 void mbcv_mbt_float_list_push(void* mb_list, float value);
 void mbcv_mbt_float_list_delete(void* mb_list);
 mbcv_float_array* mbcv_mbt_float_list_unwrap(void* mb_list);
+void* mbcv_mbt_keypoint_list_new(void);
+void mbcv_mbt_keypoint_list_push(void* mb_list, double x, double y, double size, double angle, double response, int32_t octave, int32_t class_id);
+void mbcv_mbt_keypoint_list_delete(void* mb_list);
+mbcv_keypoint_array* mbcv_mbt_keypoint_list_unwrap(void* mb_list);
 
 /* —— Mat 外部对象编解码（仅 C 适配器调用） —— */
 void* mbcv_mbt_mat_wrap(mbcv_mat* handle);
@@ -84,6 +89,7 @@ double mbcv_mbt_result_f64_array_at(void* mb_res, int32_t slot, int32_t index);
 void* mbcv_mbt_result_array_take(void* mb_res, int32_t slot, int32_t index);
 void* mbcv_mbt_result_take_mat(void* mb_res, int32_t slot);
 void* mbcv_mbt_result_take_bytes(void* mb_res, int32_t slot);
+void* mbcv_mbt_result_take_string(void* mb_res, int32_t slot);
 int64_t mbcv_mbt_result_take_i64(void* mb_res, int32_t slot);
 double mbcv_mbt_result_take_f64(void* mb_res, int32_t slot);
 void mbcv_mbt_result_delete(void* mb_res);

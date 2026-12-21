@@ -66,11 +66,11 @@ methods = ["apply", "setClipLimit", "getClipLimit", "setTilesGridSize", "setBitS
 
 [classes.ORB]
 factory = "ORB_create"
-methods = ["detectAndCompute", "setMaxFeatures", "getMaxFeatures", "setScaleFactor", "getScaleFactor", "setNLevels", "getNLevels", "setEdgeThreshold", "getEdgeThreshold", "setFirstLevel", "getFirstLevel", "setWTA_K", "getWTA_K", "setPatchSize", "getPatchSize", "setFastThreshold", "getFastThreshold"]
+methods = ["detectAndCompute", "compute", "getDefaultName", "setMaxFeatures", "getMaxFeatures", "setScaleFactor", "getScaleFactor", "setNLevels", "getNLevels", "setEdgeThreshold", "getEdgeThreshold", "setFirstLevel", "getFirstLevel", "setWTA_K", "getWTA_K", "setPatchSize", "getPatchSize", "setFastThreshold", "getFastThreshold"]
 
 [classes.SIFT]
 factory = "SIFT_create"
-methods = ["detectAndCompute", "setNFeatures", "getNFeatures", "setNOctaveLayers", "getNOctaveLayers", "setContrastThreshold", "getContrastThreshold", "setEdgeThreshold", "getEdgeThreshold", "setSigma", "getSigma"]
+methods = ["detectAndCompute", "compute", "getDefaultName", "setNFeatures", "getNFeatures", "setNOctaveLayers", "getNOctaveLayers", "setContrastThreshold", "getContrastThreshold", "setEdgeThreshold", "getEdgeThreshold", "setSigma", "getSigma"]
 
 [classes.VideoCapture]
 constructors = { new = 0, new_from_file = 1, new_from_index = 3 }

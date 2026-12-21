@@ -6,10 +6,6 @@
 #include <utility>
 #include <vector>
 
-struct mbcv_keypoint_array {
-  std::vector<cv::KeyPoint> items;
-};
-
 extern "C" {
 
 mbcv_keypoint_array* mbcv_keypoint_array_new(void) { return new mbcv_keypoint_array(); }

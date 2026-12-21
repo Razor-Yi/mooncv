@@ -73,6 +73,29 @@ pub fn ORB::detectAndCompute(self : ORB, image : Mat, mask : Mat, useProvidedKey
 }
 
 ///|
+#borrow(self, image, keypoints_in)
+extern "C" fn raw_ORB_compute(self : ORB, image : Mat, keypoints_in : KeyPointList) -> RawResult = "mbcv_mbt_features_ORB_compute"
+
+///|
+/// cv2.compute(image, keypoints[, descriptors]) -> keypoints, descriptors
+pub fn ORB::compute(self : ORB, image : Mat, keypoints_in : Array[KeyPoint]) -> (Array[KeyPoint], Mat) raise CvError {
+  let keypoints_in_list = build_keypoint_list(keypoints_in)
+  let res = raw_ORB_compute(self, image, keypoints_in_list)
+  free_keypoint_list(keypoints_in_list)
+  expect_keypoints_mat(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_ORB_getDefaultName(self : ORB) -> RawResult = "mbcv_mbt_features_ORB_getDefaultName"
+
+///|
+/// cv2.getDefaultName() -> retval
+pub fn ORB::getDefaultName(self : ORB) -> String raise CvError {
+  expect_string(raw_ORB_getDefaultName(self))
+}
+
+///|
 #borrow(self)
 extern "C" fn raw_ORB_setMaxFeatures(self : ORB, maxFeatures : Int) -> RawResult = "mbcv_mbt_features_ORB_setMaxFeatures"
 
@@ -240,6 +263,29 @@ extern "C" fn raw_SIFT_detectAndCompute(self : SIFT, image : Mat, mask : Mat, us
 /// cv2.detectAndCompute(image, mask[, descriptors[, useProvidedKeypoints]]) -> keypoints, descriptors
 pub fn SIFT::detectAndCompute(self : SIFT, image : Mat, mask : Mat, useProvidedKeypoints? : Bool = false) -> (Array[KeyPoint], Mat) raise CvError {
   expect_keypoints_mat(raw_SIFT_detectAndCompute(self, image, mask, if useProvidedKeypoints { 1 } else { 0 }))
+}
+
+///|
+#borrow(self, image, keypoints_in)
+extern "C" fn raw_SIFT_compute(self : SIFT, image : Mat, keypoints_in : KeyPointList) -> RawResult = "mbcv_mbt_features_SIFT_compute"
+
+///|
+/// cv2.compute(image, keypoints[, descriptors]) -> keypoints, descriptors
+pub fn SIFT::compute(self : SIFT, image : Mat, keypoints_in : Array[KeyPoint]) -> (Array[KeyPoint], Mat) raise CvError {
+  let keypoints_in_list = build_keypoint_list(keypoints_in)
+  let res = raw_SIFT_compute(self, image, keypoints_in_list)
+  free_keypoint_list(keypoints_in_list)
+  expect_keypoints_mat(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_SIFT_getDefaultName(self : SIFT) -> RawResult = "mbcv_mbt_features_SIFT_getDefaultName"
+
+///|
+/// cv2.getDefaultName() -> retval
+pub fn SIFT::getDefaultName(self : SIFT) -> String raise CvError {
+  expect_string(raw_SIFT_getDefaultName(self))
 }
 
 ///|

@@ -309,6 +309,32 @@ mbcv_float_array* mbcv_mbt_float_list_unwrap(void* mb_list) {
   return ((mbt_float_list_obj*)mb_list)->handle;
 }
 
+typedef struct mbt_kp_list_obj { mbcv_keypoint_array* handle; } mbt_kp_list_obj;
+static void mbt_kp_list_finalizer(void* obj) {
+  mbt_kp_list_obj* p = (mbt_kp_list_obj*)obj;
+  if (p && p->handle) { mbcv_keypoint_array_delete(p->handle); p->handle = NULL; }
+}
+void* mbcv_mbt_keypoint_list_new(void) {
+  mbt_kp_list_obj* obj = (mbt_kp_list_obj*)mbt_ext_alloc(mbt_kp_list_finalizer, sizeof(mbt_kp_list_obj));
+  if (!obj) return NULL;
+  obj->handle = mbcv_keypoint_array_new();
+  return (void*)obj;
+}
+void mbcv_mbt_keypoint_list_push(void* mb_list, double x, double y, double size, double angle, double response, int32_t octave, int32_t class_id) {
+  if (!mb_list) return;
+  mbt_kp_list_obj* p = (mbt_kp_list_obj*)mb_list;
+  if (p->handle) mbcv_keypoint_array_push(p->handle, x, y, size, angle, response, octave, class_id);
+}
+void mbcv_mbt_keypoint_list_delete(void* mb_list) {
+  if (!mb_list) return;
+  mbt_kp_list_obj* p = (mbt_kp_list_obj*)mb_list;
+  if (p->handle) { mbcv_keypoint_array_delete(p->handle); p->handle = NULL; }
+}
+mbcv_keypoint_array* mbcv_mbt_keypoint_list_unwrap(void* mb_list) {
+  if (!mb_list) return NULL;
+  return ((mbt_kp_list_obj*)mb_list)->handle;
+}
+
 /* ---------- 调用信封（RawResult） ---------- */
 
 typedef union mbt_payload {
@@ -454,6 +480,14 @@ void mbt_result_put_bytes(mbt_result* r, int32_t slot, uint8_t* data, size_t len
   if (!r || slot < 0 || slot >= MBT_MAX_SLOTS) return;
   mbt_slot_release(&r->slots[slot]);
   r->slots[slot].kind = MBT_KIND_BYTES;
+  r->slots[slot].as.ptr = data;
+  r->slots[slot].len = len;
+}
+
+void mbt_result_put_string(mbt_result* r, int32_t slot, char* data, size_t len) {
+  if (!r || slot < 0 || slot >= MBT_MAX_SLOTS) return;
+  mbt_slot_release(&r->slots[slot]);
+  r->slots[slot].kind = MBT_KIND_STRING;
   r->slots[slot].as.ptr = data;
   r->slots[slot].len = len;
 }
@@ -635,6 +669,19 @@ double mbcv_mbt_result_take_f64(void* mb_res, int32_t slot) {
   double v = s->as.f64;
   mbt_slot_release(s);
   return v;
+}
+
+void* mbcv_mbt_result_take_string(void* mb_res, int32_t slot) {
+  mbt_result* r = mbt_res_get(mb_res);
+  if (!r || slot < 0 || slot >= MBT_MAX_SLOTS) return NULL;
+  mbt_slot* s = &r->slots[slot];
+  if (s->kind != MBT_KIND_STRING) return NULL;
+  char* p = (char*)s->as.ptr;
+  const size_t n = s->len;
+  void* out = mbt_make_moonbit_string_from_utf8(p ? p : "", n);
+  free(p);
+  s->kind = MBT_KIND_EMPTY; s->as.ptr = NULL; s->len = 0;
+  return out;
 }
 
 void mbcv_mbt_result_delete(void* mb_res) {

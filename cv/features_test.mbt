@@ -28,4 +28,11 @@ test "generated class/factory: SIFT_create + detectAndCompute" {
   let (kps2, desc2) = try! sift2.detectAndCompute(img, mask)
   assert_true(kps2.length() <= 10)
   assert_eq(desc2.rows(), kps2.length())
+
+  let (kps_computed, desc_computed) = try! sift.compute(img, keypoints)
+  assert_true(kps_computed.length() > 0)
+  assert_eq(desc_computed.rows(), kps_computed.length())
+  assert_eq(desc_computed.cols(), 128)
+  let default_name = try! sift.getDefaultName()
+  assert_true(default_name.length() > 0)
 }

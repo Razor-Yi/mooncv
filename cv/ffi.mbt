@@ -53,6 +53,9 @@ const KIND_I64 : Int = 5
 const KIND_OBJECT : Int = 9
 
 ///|
+const KIND_STRING : Int = 4
+
+///|
 const KIND_F64_ARRAY : Int = 7
 
 ///|
@@ -410,4 +413,33 @@ fn expect_bool_mat(res : RawResult) -> (Bool, Mat) raise CvError {
   let m = raw_result_take_mat(res, 1)
   raw_result_delete(res)
   (ok, m)
+}
+
+///|
+fn expect_string(res : RawResult) -> String raise CvError {
+  if raw_result_status(res) != 0 {
+    fail_from(res)
+  }
+  if raw_result_kind(res, 0) != KIND_STRING {
+    raw_result_delete(res)
+    raise CvError(-1, "internal error: expected String output slot 0", "ffi.expect_string")
+  }
+  let out = raw_result_take_string(res, 0)
+  raw_result_delete(res)
+  out
+}
+
+///|
+fn build_keypoint_list(items : Array[KeyPoint]) -> KeyPointList {
+  let list = raw_keypoint_list_new()
+  for i = 0; i < items.length(); i = i + 1 {
+    let kp = items[i]
+    raw_keypoint_list_push(list, kp.x, kp.y, kp.size, kp.angle, kp.response, kp.octave, kp.class_id)
+  }
+  list
+}
+
+///|
+fn free_keypoint_list(list : KeyPointList) -> Unit {
+  raw_keypoint_list_delete(list)
 }

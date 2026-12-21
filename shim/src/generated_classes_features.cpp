@@ -56,6 +56,44 @@ int32_t mbcv_features_ORB_detectAndCompute(const mbcv_ORB* self, const mbcv_mat*
   });
 }
 
+int32_t mbcv_features_ORB_compute(const mbcv_ORB* self, const mbcv_mat* image, const mbcv_keypoint_array* keypoints_in, mbcv_keypoint_array** out_keypoints, mbcv_mat** out_descriptors, mbcv_error* err) {
+  if (out_keypoints) *out_keypoints = nullptr;
+  if (out_descriptors) *out_descriptors = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_ORB_compute", "self must not be NULL");
+    if (!out_keypoints) mbcv_detail::bad_arg("mbcv_features_ORB_compute", "out_keypoints must not be NULL");
+    if (!out_descriptors) mbcv_detail::bad_arg("mbcv_features_ORB_compute", "out_descriptors must not be NULL");
+    if (!image) mbcv_detail::bad_arg("mbcv_features_ORB_compute", "image must not be NULL");
+    std::vector<cv::KeyPoint> keypoints = keypoints_in->items;
+    cv::Mat descriptors;
+    self->ptr->compute(image->m, keypoints, descriptors);
+    mbcv_keypoint_array* kp_arr = mbcv_keypoint_array_new();
+    for (const auto& k : keypoints) {
+      mbcv_keypoint_array_push(kp_arr, k.pt.x, k.pt.y, k.size, k.angle, k.response, k.octave, k.class_id);
+    }
+    *out_keypoints = kp_arr;
+    *out_descriptors = new mbcv_mat{std::move(descriptors)};
+  });
+}
+
+int32_t mbcv_features_ORB_getDefaultName(const mbcv_ORB* self, uint8_t** out_retval_data, size_t* out_retval_len, mbcv_error* err) {
+  if (out_retval_data) *out_retval_data = nullptr;
+  if (out_retval_len) *out_retval_len = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_ORB_getDefaultName", "self must not be NULL");
+    if (!out_retval_data || !out_retval_len) mbcv_detail::bad_arg("mbcv_features_ORB_getDefaultName", "out_retval pointers must not be NULL");
+    std::string retval = self->ptr->getDefaultName();
+    if (!retval.empty()) {
+      const size_t n = retval.size();
+      uint8_t* b = static_cast<uint8_t*>(std::malloc(n));
+      if (!b) mbcv_detail::bad_arg("mbcv_features_ORB_getDefaultName", "out of memory for string output");
+      std::memcpy(b, retval.data(), n);
+      *out_retval_data = b;
+      *out_retval_len = n;
+    }
+  });
+}
+
 int32_t mbcv_features_ORB_setMaxFeatures(const mbcv_ORB* self, int32_t maxFeatures, mbcv_error* err) {
   return mbcv_detail::guard(err, [&] {
     if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_ORB_setMaxFeatures", "self must not be NULL");
@@ -210,6 +248,44 @@ int32_t mbcv_features_SIFT_detectAndCompute(const mbcv_SIFT* self, const mbcv_ma
     }
     *out_keypoints = kp_arr;
     *out_descriptors = new mbcv_mat{std::move(descriptors)};
+  });
+}
+
+int32_t mbcv_features_SIFT_compute(const mbcv_SIFT* self, const mbcv_mat* image, const mbcv_keypoint_array* keypoints_in, mbcv_keypoint_array** out_keypoints, mbcv_mat** out_descriptors, mbcv_error* err) {
+  if (out_keypoints) *out_keypoints = nullptr;
+  if (out_descriptors) *out_descriptors = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_SIFT_compute", "self must not be NULL");
+    if (!out_keypoints) mbcv_detail::bad_arg("mbcv_features_SIFT_compute", "out_keypoints must not be NULL");
+    if (!out_descriptors) mbcv_detail::bad_arg("mbcv_features_SIFT_compute", "out_descriptors must not be NULL");
+    if (!image) mbcv_detail::bad_arg("mbcv_features_SIFT_compute", "image must not be NULL");
+    std::vector<cv::KeyPoint> keypoints = keypoints_in->items;
+    cv::Mat descriptors;
+    self->ptr->compute(image->m, keypoints, descriptors);
+    mbcv_keypoint_array* kp_arr = mbcv_keypoint_array_new();
+    for (const auto& k : keypoints) {
+      mbcv_keypoint_array_push(kp_arr, k.pt.x, k.pt.y, k.size, k.angle, k.response, k.octave, k.class_id);
+    }
+    *out_keypoints = kp_arr;
+    *out_descriptors = new mbcv_mat{std::move(descriptors)};
+  });
+}
+
+int32_t mbcv_features_SIFT_getDefaultName(const mbcv_SIFT* self, uint8_t** out_retval_data, size_t* out_retval_len, mbcv_error* err) {
+  if (out_retval_data) *out_retval_data = nullptr;
+  if (out_retval_len) *out_retval_len = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_SIFT_getDefaultName", "self must not be NULL");
+    if (!out_retval_data || !out_retval_len) mbcv_detail::bad_arg("mbcv_features_SIFT_getDefaultName", "out_retval pointers must not be NULL");
+    std::string retval = self->ptr->getDefaultName();
+    if (!retval.empty()) {
+      const size_t n = retval.size();
+      uint8_t* b = static_cast<uint8_t*>(std::malloc(n));
+      if (!b) mbcv_detail::bad_arg("mbcv_features_SIFT_getDefaultName", "out of memory for string output");
+      std::memcpy(b, retval.data(), n);
+      *out_retval_data = b;
+      *out_retval_len = n;
+    }
   });
 }
 

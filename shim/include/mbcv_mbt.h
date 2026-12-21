@@ -30,9 +30,6 @@ int64_t mbcv_mbt_mat_byte_len(void* mb_mat);
 int32_t mbcv_mbt_mat_is_empty(void* mb_mat);
 void mbcv_mbt_mat_release(void* mb_mat);
 
-/* imgcodecs 适配器：返回 RawResult */
-void* mbcv_mbt_imgcodecs_imread(void* mb_filename, int32_t flags);
-void* mbcv_mbt_imgcodecs_imwrite(void* mb_filename, void* mb_img);
 
 #ifdef __cplusplus
 }

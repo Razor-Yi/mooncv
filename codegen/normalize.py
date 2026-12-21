@@ -36,6 +36,7 @@ INPUT_TYPES: dict[str, tuple[str, str]] = {
     "Point2f": ("point2f", "Point2f"),
     "vector_Mat": ("mat_array", "Array[Mat]"),
     "vector_int": ("int_array", "Array[Int]"),
+    "vector_KeyPoint": ("keypoints_array", "Array[KeyPoint]"),
     "vector_float": ("float_array", "Array[Float]"),
     "AlgorithmHint": ("int", "Int"),
 }
@@ -49,6 +50,7 @@ RETTYPE_TYPES: dict[str, tuple[str, str]] = {
     "Rect": ("rect", "Rect"),
     "Point": ("point", "Point"),
     "Moments": ("moments", "Moments"),
+    "String": ("string", "String"),
 }
 
 OUTPUT_ARG_TYPES: dict[str, tuple[str, str]] = {
@@ -79,6 +81,7 @@ RETURN_SHAPES: dict[tuple[str, ...], tuple[str, str]] = {
     ("mat_array",): ("Array[Mat]", "expect_mat_array"),
     ("mat_array", "mat"): ("(Array[Mat], Mat)", "expect_mat_array_mat"),
     ("bytes",): ("Bytes", "expect_bytes"),
+    ("string",): ("String", "expect_string"),
     ("keypoints",): ("Array[KeyPoint]", "expect_keypoints"),
     ("keypoints", "mat"): ("(Array[KeyPoint], Mat)", "expect_keypoints_mat"),
     ("rect",): ("Rect", "expect_rect"),
@@ -219,7 +222,8 @@ def _try_variant(
             okind, omoon = OUTPUT_ARG_TYPES[a["tp"]]
             out_arg_indices.add(argno)
             outputs.append(
-                {"name": oname, "source": "arg", "kind": okind, "moon_type": omoon, "cpp_type": a["tp"]}
+                {"name": oname, "source": "arg", "kind": okind, "moon_type": omoon, "cpp_type": a["tp"],
+                 "io": bool(a["inputarg"] and a["outputarg"])}
             )
         else:
             raise Reject(f"unsupported output index {argno}")
@@ -258,7 +262,7 @@ def _try_variant(
         if a["outputarg"] and not a["inputarg"]:
             # Pure output arg (e.g. dst) that Python exposes as optional input slot: dropped.
             continue
-        if a["inputarg"] and a["outputarg"]:
+        if a["inputarg"] and a["outputarg"] and a["tp"] != "vector_KeyPoint":
             raise Reject(f"in/out argument {a['name']!r} not supported")
         is_optional = pos >= first_optional
         if stopped:
@@ -289,6 +293,14 @@ def _try_variant(
                 continue
 
         label = _clean_label(a["name"], overrides_renames, used_labels)
+        if a["inputarg"] and a["outputarg"]:
+            base_label = label + "_in"
+            label = base_label
+            k = 2
+            while label in used_labels:
+                label = f"{base_label}_{k}"
+                k += 1
+            used_labels.add(label)
         entry = {
             "name": a["name"],
             "label": label,
@@ -326,7 +338,10 @@ def _try_variant(
         if i in input_by_argno:
             if i > first_skipped:
                 raise Reject(f"exposed input {a['name']!r} appears after a skipped optional arg")
-            cpp_call_order.append({"dir": "in", "ref": input_by_argno[i]["label"]})
+            if a["inputarg"] and a["outputarg"]:
+                cpp_call_order.append({"dir": "out", "ref": a["name"]})
+            else:
+                cpp_call_order.append({"dir": "in", "ref": input_by_argno[i]["label"]})
         elif i in skipped_argnos:
             continue
         else:

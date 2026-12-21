@@ -45,6 +45,33 @@ void* mbcv_mbt_features_ORB_detectAndCompute(void* mb_self, void* mb_image, void
   return mbt_result_wrap(r);
 }
 
+void* mbcv_mbt_features_ORB_compute(void* mb_self, void* mb_image, void* mb_keypoints_in) {
+  mbt_result* r = mbt_result_new();
+  void* out_keypoints = NULL;
+  void* out_descriptors = NULL;
+  int32_t rc = mbcv_features_ORB_compute(mbcv_mbt_class_unwrap(mb_self), mbcv_mbt_mat_unwrap(mb_image), mbcv_mbt_keypoint_list_unwrap(mb_keypoints_in), &out_keypoints, &out_descriptors, mbt_result_err(r));
+  if (rc != 0) {
+    mbt_result_mark_failed(r);
+    return mbt_result_wrap(r);
+  }
+  mbt_result_put_keypoint_array(r, 0, out_keypoints);
+  mbt_result_put_mat(r, 1, out_descriptors);
+  return mbt_result_wrap(r);
+}
+
+void* mbcv_mbt_features_ORB_getDefaultName(void* mb_self) {
+  mbt_result* r = mbt_result_new();
+  uint8_t* out_retval_data = NULL;
+  size_t out_retval_len = 0;
+  int32_t rc = mbcv_features_ORB_getDefaultName(mbcv_mbt_class_unwrap(mb_self), &out_retval_data, &out_retval_len, mbt_result_err(r));
+  if (rc != 0) {
+    mbt_result_mark_failed(r);
+    return mbt_result_wrap(r);
+  }
+  mbt_result_put_string(r, 0, (char*)out_retval_data, out_retval_len);
+  return mbt_result_wrap(r);
+}
+
 void* mbcv_mbt_features_ORB_setMaxFeatures(void* mb_self, int32_t maxFeatures) {
   mbt_result* r = mbt_result_new();
   int32_t rc = mbcv_features_ORB_setMaxFeatures(mbcv_mbt_class_unwrap(mb_self), maxFeatures, mbt_result_err(r));
@@ -232,6 +259,33 @@ void* mbcv_mbt_features_SIFT_detectAndCompute(void* mb_self, void* mb_image, voi
   }
   mbt_result_put_keypoint_array(r, 0, out_keypoints);
   mbt_result_put_mat(r, 1, out_descriptors);
+  return mbt_result_wrap(r);
+}
+
+void* mbcv_mbt_features_SIFT_compute(void* mb_self, void* mb_image, void* mb_keypoints_in) {
+  mbt_result* r = mbt_result_new();
+  void* out_keypoints = NULL;
+  void* out_descriptors = NULL;
+  int32_t rc = mbcv_features_SIFT_compute(mbcv_mbt_class_unwrap(mb_self), mbcv_mbt_mat_unwrap(mb_image), mbcv_mbt_keypoint_list_unwrap(mb_keypoints_in), &out_keypoints, &out_descriptors, mbt_result_err(r));
+  if (rc != 0) {
+    mbt_result_mark_failed(r);
+    return mbt_result_wrap(r);
+  }
+  mbt_result_put_keypoint_array(r, 0, out_keypoints);
+  mbt_result_put_mat(r, 1, out_descriptors);
+  return mbt_result_wrap(r);
+}
+
+void* mbcv_mbt_features_SIFT_getDefaultName(void* mb_self) {
+  mbt_result* r = mbt_result_new();
+  uint8_t* out_retval_data = NULL;
+  size_t out_retval_len = 0;
+  int32_t rc = mbcv_features_SIFT_getDefaultName(mbcv_mbt_class_unwrap(mb_self), &out_retval_data, &out_retval_len, mbt_result_err(r));
+  if (rc != 0) {
+    mbt_result_mark_failed(r);
+    return mbt_result_wrap(r);
+  }
+  mbt_result_put_string(r, 0, (char*)out_retval_data, out_retval_len);
   return mbt_result_wrap(r);
 }
 

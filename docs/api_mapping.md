@@ -62,6 +62,8 @@ an uppercase letter have their first letter lowercased (`cv2.Canny` -> `@cv.cann
 | `cv2.setBitShift(bitShift) -> None` | `@cv.CLAHE::setBitShift(self : CLAHE, bitShift : Int) -> Unit` | |
 | `cv2.getBitShift() -> retval` | `@cv.CLAHE::getBitShift(self : CLAHE) -> Int` | |
 | `cv2.detectAndCompute(image, mask[, descriptors[, useProvidedKeypoints]]) -> keypoints, descriptors` | `@cv.ORB::detectAndCompute(self : ORB, image : Mat, mask : Mat, useProvidedKeypoints? : Bool = false) -> (Array[KeyPoint], Mat)` | |
+| `cv2.compute(image, keypoints[, descriptors]) -> keypoints, descriptors` | `@cv.ORB::compute(self : ORB, image : Mat, keypoints_in : Array[KeyPoint]) -> (Array[KeyPoint], Mat)` | |
+| `cv2.getDefaultName() -> retval` | `@cv.ORB::getDefaultName(self : ORB) -> String` | |
 | `cv2.setMaxFeatures(maxFeatures) -> None` | `@cv.ORB::setMaxFeatures(self : ORB, maxFeatures : Int) -> Unit` | |
 | `cv2.getMaxFeatures() -> retval` | `@cv.ORB::getMaxFeatures(self : ORB) -> Int` | |
 | `cv2.setScaleFactor(scaleFactor) -> None` | `@cv.ORB::setScaleFactor(self : ORB, scaleFactor : Double) -> Unit` | |
@@ -79,6 +81,8 @@ an uppercase letter have their first letter lowercased (`cv2.Canny` -> `@cv.cann
 | `cv2.setFastThreshold(fastThreshold) -> None` | `@cv.ORB::setFastThreshold(self : ORB, fastThreshold : Int) -> Unit` | |
 | `cv2.getFastThreshold() -> retval` | `@cv.ORB::getFastThreshold(self : ORB) -> Int` | |
 | `cv2.detectAndCompute(image, mask[, descriptors[, useProvidedKeypoints]]) -> keypoints, descriptors` | `@cv.SIFT::detectAndCompute(self : SIFT, image : Mat, mask : Mat, useProvidedKeypoints? : Bool = false) -> (Array[KeyPoint], Mat)` | |
+| `cv2.compute(image, keypoints[, descriptors]) -> keypoints, descriptors` | `@cv.SIFT::compute(self : SIFT, image : Mat, keypoints_in : Array[KeyPoint]) -> (Array[KeyPoint], Mat)` | |
+| `cv2.getDefaultName() -> retval` | `@cv.SIFT::getDefaultName(self : SIFT) -> String` | |
 | `cv2.setNFeatures(maxFeatures) -> None` | `@cv.SIFT::setNFeatures(self : SIFT, maxFeatures : Int) -> Unit` | |
 | `cv2.getNFeatures() -> retval` | `@cv.SIFT::getNFeatures(self : SIFT) -> Int` | |
 | `cv2.setNOctaveLayers(nOctaveLayers) -> None` | `@cv.SIFT::setNOctaveLayers(self : SIFT, nOctaveLayers : Int) -> Unit` | |

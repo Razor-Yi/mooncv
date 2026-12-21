@@ -110,3 +110,7 @@ pub(all) struct KeyPoint {
   octave : Int
   class_id : Int
 }
+
+///|
+/// 输入 KeyPoint 列表的构建句柄（Array[KeyPoint] -> C++ vector<cv::KeyPoint>）。
+pub type KeyPointList

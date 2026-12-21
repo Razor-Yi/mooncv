@@ -147,3 +147,18 @@ extern "C" fn raw_float_list_push(list : FloatList, value : Float) -> Unit = "mb
 ///|
 #borrow(list)
 extern "C" fn raw_float_list_delete(list : FloatList) -> Unit = "mbcv_mbt_float_list_delete"
+
+///|
+#borrow(res)
+extern "C" fn raw_result_take_string(res : RawResult, slot : Int) -> String = "mbcv_mbt_result_take_string"
+
+///|
+extern "C" fn raw_keypoint_list_new() -> KeyPointList = "mbcv_mbt_keypoint_list_new"
+
+///|
+#borrow(list)
+extern "C" fn raw_keypoint_list_push(list : KeyPointList, x : Double, y : Double, size : Double, angle : Double, response : Double, octave : Int, class_id : Int) -> Unit = "mbcv_mbt_keypoint_list_push"
+
+///|
+#borrow(list)
+extern "C" fn raw_keypoint_list_delete(list : KeyPointList) -> Unit = "mbcv_mbt_keypoint_list_delete"

@@ -4,6 +4,7 @@
 #include "mbcv.h"
 
 #include <opencv2/core.hpp>
+#include <opencv2/features.hpp>
 
 #include <cstdint>
 #include <cstdlib>
@@ -31,6 +32,10 @@ struct mbcv_int_array {
 
 struct mbcv_float_array {
   std::vector<float> items;
+};
+
+struct mbcv_keypoint_array {
+  std::vector<cv::KeyPoint> items;
 };
 
 namespace mbcv_detail {
