@@ -6,12 +6,18 @@
 
 struct mbcv_ORB { cv::Ptr<cv::ORB> ptr; };
 struct mbcv_SIFT { cv::Ptr<cv::SIFT> ptr; };
+struct mbcv_GFTTDetector { cv::Ptr<cv::GFTTDetector> ptr; };
+struct mbcv_MSER { cv::Ptr<cv::MSER> ptr; };
 
 extern "C" {
 
 void mbcv_features_ORB_delete(void* p) { delete static_cast<mbcv_ORB*>(p); }
 
 void mbcv_features_SIFT_delete(void* p) { delete static_cast<mbcv_SIFT*>(p); }
+
+void mbcv_features_GFTTDetector_delete(void* p) { delete static_cast<mbcv_GFTTDetector*>(p); }
+
+void mbcv_features_MSER_delete(void* p) { delete static_cast<mbcv_MSER*>(p); }
 
 int32_t mbcv_features_ORB_create(int32_t nfeatures, float scale_factor, int32_t nlevels, int32_t edge_threshold, int32_t first_level, int32_t wta_k, void** out_retval, mbcv_error* err) {
   if (out_retval) *out_retval = nullptr;
@@ -35,6 +41,28 @@ int32_t mbcv_features_SIFT_create(int32_t nfeatures, int32_t n_octave_layers, do
   });
 }
 
+int32_t mbcv_features_GFTTDetector_create(int32_t max_corners, double quality_level, double min_distance, int32_t block_size, int32_t use_harris_detector, double k, void** out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_features_GFTTDetector_create", "out_retval must not be NULL");
+    cv::Ptr<cv::GFTTDetector> retval = cv::GFTTDetector::create(max_corners, quality_level, min_distance, block_size, (use_harris_detector != 0), k);
+    auto* h = new mbcv_GFTTDetector();
+    h->ptr = retval;
+    *out_retval = static_cast<void*>(h);
+  });
+}
+
+int32_t mbcv_features_MSER_create(int32_t delta, int32_t min_area, int32_t max_area, double max_variation, double min_diversity, int32_t max_evolution, double area_threshold, double min_margin, int32_t edge_blur_size, void** out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_features_MSER_create", "out_retval must not be NULL");
+    cv::Ptr<cv::MSER> retval = cv::MSER::create(delta, min_area, max_area, max_variation, min_diversity, max_evolution, area_threshold, min_margin, edge_blur_size);
+    auto* h = new mbcv_MSER();
+    h->ptr = retval;
+    *out_retval = static_cast<void*>(h);
+  });
+}
+
 int32_t mbcv_features_ORB_detectAndCompute(const mbcv_ORB* self, const mbcv_mat* image, const mbcv_mat* mask, int32_t use_provided_keypoints, mbcv_keypoint_array** out_keypoints, mbcv_mat** out_descriptors, mbcv_error* err) {
   if (out_keypoints) *out_keypoints = nullptr;
   if (out_descriptors) *out_descriptors = nullptr;
@@ -53,6 +81,23 @@ int32_t mbcv_features_ORB_detectAndCompute(const mbcv_ORB* self, const mbcv_mat*
     }
     *out_keypoints = keypoints_arr;
     *out_descriptors = new mbcv_mat{std::move(descriptors)};
+  });
+}
+
+int32_t mbcv_features_ORB_detect(const mbcv_ORB* self, const mbcv_mat* image, const mbcv_mat* mask, mbcv_keypoint_array** out_keypoints, mbcv_error* err) {
+  if (out_keypoints) *out_keypoints = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_ORB_detect", "self must not be NULL");
+    if (!out_keypoints) mbcv_detail::bad_arg("mbcv_features_ORB_detect", "out_keypoints must not be NULL");
+    if (!image) mbcv_detail::bad_arg("mbcv_features_ORB_detect", "image must not be NULL");
+    if (!mask) mbcv_detail::bad_arg("mbcv_features_ORB_detect", "mask must not be NULL");
+    std::vector<cv::KeyPoint> keypoints;
+    self->ptr->detect(image->m, keypoints, mask->m);
+    mbcv_keypoint_array* keypoints_arr = mbcv_keypoint_array_new();
+    for (const auto& keypoints_kp : keypoints) {
+      mbcv_keypoint_array_push(keypoints_arr, keypoints_kp.pt.x, keypoints_kp.pt.y, keypoints_kp.size, keypoints_kp.angle, keypoints_kp.response, keypoints_kp.octave, keypoints_kp.class_id);
+    }
+    *out_keypoints = keypoints_arr;
   });
 }
 
@@ -92,6 +137,53 @@ int32_t mbcv_features_ORB_getDefaultName(const mbcv_ORB* self, uint8_t** out_ret
       *out_retval_data = b;
       *out_retval_len = n;
     }
+  });
+}
+
+int32_t mbcv_features_ORB_descriptorSize(const mbcv_ORB* self, int32_t* out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_ORB_descriptorSize", "self must not be NULL");
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_features_ORB_descriptorSize", "out_retval must not be NULL");
+    int retval = self->ptr->descriptorSize();
+    *out_retval = static_cast<int32_t>(retval);
+  });
+}
+
+int32_t mbcv_features_ORB_descriptorType(const mbcv_ORB* self, int32_t* out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_ORB_descriptorType", "self must not be NULL");
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_features_ORB_descriptorType", "out_retval must not be NULL");
+    int retval = self->ptr->descriptorType();
+    *out_retval = static_cast<int32_t>(retval);
+  });
+}
+
+int32_t mbcv_features_ORB_defaultNorm(const mbcv_ORB* self, int32_t* out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_ORB_defaultNorm", "self must not be NULL");
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_features_ORB_defaultNorm", "out_retval must not be NULL");
+    int retval = self->ptr->defaultNorm();
+    *out_retval = static_cast<int32_t>(retval);
+  });
+}
+
+int32_t mbcv_features_ORB_clear(const mbcv_ORB* self, mbcv_error* err) {
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_ORB_clear", "self must not be NULL");
+    self->ptr->clear();
+  });
+}
+
+int32_t mbcv_features_ORB_empty(const mbcv_ORB* self, int32_t* out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_ORB_empty", "self must not be NULL");
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_features_ORB_empty", "out_retval must not be NULL");
+    bool retval = self->ptr->empty();
+    *out_retval = retval ? 1 : 0;
   });
 }
 
@@ -252,6 +344,23 @@ int32_t mbcv_features_SIFT_detectAndCompute(const mbcv_SIFT* self, const mbcv_ma
   });
 }
 
+int32_t mbcv_features_SIFT_detect(const mbcv_SIFT* self, const mbcv_mat* image, const mbcv_mat* mask, mbcv_keypoint_array** out_keypoints, mbcv_error* err) {
+  if (out_keypoints) *out_keypoints = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_SIFT_detect", "self must not be NULL");
+    if (!out_keypoints) mbcv_detail::bad_arg("mbcv_features_SIFT_detect", "out_keypoints must not be NULL");
+    if (!image) mbcv_detail::bad_arg("mbcv_features_SIFT_detect", "image must not be NULL");
+    if (!mask) mbcv_detail::bad_arg("mbcv_features_SIFT_detect", "mask must not be NULL");
+    std::vector<cv::KeyPoint> keypoints;
+    self->ptr->detect(image->m, keypoints, mask->m);
+    mbcv_keypoint_array* keypoints_arr = mbcv_keypoint_array_new();
+    for (const auto& keypoints_kp : keypoints) {
+      mbcv_keypoint_array_push(keypoints_arr, keypoints_kp.pt.x, keypoints_kp.pt.y, keypoints_kp.size, keypoints_kp.angle, keypoints_kp.response, keypoints_kp.octave, keypoints_kp.class_id);
+    }
+    *out_keypoints = keypoints_arr;
+  });
+}
+
 int32_t mbcv_features_SIFT_compute(const mbcv_SIFT* self, const mbcv_mat* image, const mbcv_keypoint_array* keypoints_in, mbcv_keypoint_array** out_keypoints, mbcv_mat** out_descriptors, mbcv_error* err) {
   if (out_keypoints) *out_keypoints = nullptr;
   if (out_descriptors) *out_descriptors = nullptr;
@@ -288,6 +397,53 @@ int32_t mbcv_features_SIFT_getDefaultName(const mbcv_SIFT* self, uint8_t** out_r
       *out_retval_data = b;
       *out_retval_len = n;
     }
+  });
+}
+
+int32_t mbcv_features_SIFT_descriptorSize(const mbcv_SIFT* self, int32_t* out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_SIFT_descriptorSize", "self must not be NULL");
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_features_SIFT_descriptorSize", "out_retval must not be NULL");
+    int retval = self->ptr->descriptorSize();
+    *out_retval = static_cast<int32_t>(retval);
+  });
+}
+
+int32_t mbcv_features_SIFT_descriptorType(const mbcv_SIFT* self, int32_t* out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_SIFT_descriptorType", "self must not be NULL");
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_features_SIFT_descriptorType", "out_retval must not be NULL");
+    int retval = self->ptr->descriptorType();
+    *out_retval = static_cast<int32_t>(retval);
+  });
+}
+
+int32_t mbcv_features_SIFT_defaultNorm(const mbcv_SIFT* self, int32_t* out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_SIFT_defaultNorm", "self must not be NULL");
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_features_SIFT_defaultNorm", "out_retval must not be NULL");
+    int retval = self->ptr->defaultNorm();
+    *out_retval = static_cast<int32_t>(retval);
+  });
+}
+
+int32_t mbcv_features_SIFT_clear(const mbcv_SIFT* self, mbcv_error* err) {
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_SIFT_clear", "self must not be NULL");
+    self->ptr->clear();
+  });
+}
+
+int32_t mbcv_features_SIFT_empty(const mbcv_SIFT* self, int32_t* out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_SIFT_empty", "self must not be NULL");
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_features_SIFT_empty", "out_retval must not be NULL");
+    bool retval = self->ptr->empty();
+    *out_retval = retval ? 1 : 0;
   });
 }
 
@@ -373,6 +529,418 @@ int32_t mbcv_features_SIFT_getSigma(const mbcv_SIFT* self, double* out_retval, m
     if (!out_retval) mbcv_detail::bad_arg("mbcv_features_SIFT_getSigma", "out_retval must not be NULL");
     double retval = self->ptr->getSigma();
     *out_retval = static_cast<double>(retval);
+  });
+}
+
+int32_t mbcv_features_GFTTDetector_detect(const mbcv_GFTTDetector* self, const mbcv_mat* image, const mbcv_mat* mask, mbcv_keypoint_array** out_keypoints, mbcv_error* err) {
+  if (out_keypoints) *out_keypoints = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_GFTTDetector_detect", "self must not be NULL");
+    if (!out_keypoints) mbcv_detail::bad_arg("mbcv_features_GFTTDetector_detect", "out_keypoints must not be NULL");
+    if (!image) mbcv_detail::bad_arg("mbcv_features_GFTTDetector_detect", "image must not be NULL");
+    if (!mask) mbcv_detail::bad_arg("mbcv_features_GFTTDetector_detect", "mask must not be NULL");
+    std::vector<cv::KeyPoint> keypoints;
+    self->ptr->detect(image->m, keypoints, mask->m);
+    mbcv_keypoint_array* keypoints_arr = mbcv_keypoint_array_new();
+    for (const auto& keypoints_kp : keypoints) {
+      mbcv_keypoint_array_push(keypoints_arr, keypoints_kp.pt.x, keypoints_kp.pt.y, keypoints_kp.size, keypoints_kp.angle, keypoints_kp.response, keypoints_kp.octave, keypoints_kp.class_id);
+    }
+    *out_keypoints = keypoints_arr;
+  });
+}
+
+int32_t mbcv_features_GFTTDetector_detectAndCompute(const mbcv_GFTTDetector* self, const mbcv_mat* image, const mbcv_mat* mask, int32_t use_provided_keypoints, mbcv_keypoint_array** out_keypoints, mbcv_mat** out_descriptors, mbcv_error* err) {
+  if (out_keypoints) *out_keypoints = nullptr;
+  if (out_descriptors) *out_descriptors = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_GFTTDetector_detectAndCompute", "self must not be NULL");
+    if (!out_keypoints) mbcv_detail::bad_arg("mbcv_features_GFTTDetector_detectAndCompute", "out_keypoints must not be NULL");
+    if (!out_descriptors) mbcv_detail::bad_arg("mbcv_features_GFTTDetector_detectAndCompute", "out_descriptors must not be NULL");
+    if (!image) mbcv_detail::bad_arg("mbcv_features_GFTTDetector_detectAndCompute", "image must not be NULL");
+    if (!mask) mbcv_detail::bad_arg("mbcv_features_GFTTDetector_detectAndCompute", "mask must not be NULL");
+    std::vector<cv::KeyPoint> keypoints;
+    cv::Mat descriptors;
+    self->ptr->detectAndCompute(image->m, mask->m, keypoints, descriptors, (use_provided_keypoints != 0));
+    mbcv_keypoint_array* keypoints_arr = mbcv_keypoint_array_new();
+    for (const auto& keypoints_kp : keypoints) {
+      mbcv_keypoint_array_push(keypoints_arr, keypoints_kp.pt.x, keypoints_kp.pt.y, keypoints_kp.size, keypoints_kp.angle, keypoints_kp.response, keypoints_kp.octave, keypoints_kp.class_id);
+    }
+    *out_keypoints = keypoints_arr;
+    *out_descriptors = new mbcv_mat{std::move(descriptors)};
+  });
+}
+
+int32_t mbcv_features_GFTTDetector_compute(const mbcv_GFTTDetector* self, const mbcv_mat* image, const mbcv_keypoint_array* keypoints_in, mbcv_keypoint_array** out_keypoints, mbcv_mat** out_descriptors, mbcv_error* err) {
+  if (out_keypoints) *out_keypoints = nullptr;
+  if (out_descriptors) *out_descriptors = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_GFTTDetector_compute", "self must not be NULL");
+    if (!out_keypoints) mbcv_detail::bad_arg("mbcv_features_GFTTDetector_compute", "out_keypoints must not be NULL");
+    if (!out_descriptors) mbcv_detail::bad_arg("mbcv_features_GFTTDetector_compute", "out_descriptors must not be NULL");
+    if (!image) mbcv_detail::bad_arg("mbcv_features_GFTTDetector_compute", "image must not be NULL");
+    if (!keypoints_in) mbcv_detail::bad_arg("mbcv_features_GFTTDetector_compute", "keypoints_in must not be NULL");
+    std::vector<cv::KeyPoint> keypoints = keypoints_in->items;
+    cv::Mat descriptors;
+    self->ptr->compute(image->m, keypoints, descriptors);
+    mbcv_keypoint_array* keypoints_arr = mbcv_keypoint_array_new();
+    for (const auto& keypoints_kp : keypoints) {
+      mbcv_keypoint_array_push(keypoints_arr, keypoints_kp.pt.x, keypoints_kp.pt.y, keypoints_kp.size, keypoints_kp.angle, keypoints_kp.response, keypoints_kp.octave, keypoints_kp.class_id);
+    }
+    *out_keypoints = keypoints_arr;
+    *out_descriptors = new mbcv_mat{std::move(descriptors)};
+  });
+}
+
+int32_t mbcv_features_GFTTDetector_descriptorSize(const mbcv_GFTTDetector* self, int32_t* out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_GFTTDetector_descriptorSize", "self must not be NULL");
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_features_GFTTDetector_descriptorSize", "out_retval must not be NULL");
+    int retval = self->ptr->descriptorSize();
+    *out_retval = static_cast<int32_t>(retval);
+  });
+}
+
+int32_t mbcv_features_GFTTDetector_descriptorType(const mbcv_GFTTDetector* self, int32_t* out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_GFTTDetector_descriptorType", "self must not be NULL");
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_features_GFTTDetector_descriptorType", "out_retval must not be NULL");
+    int retval = self->ptr->descriptorType();
+    *out_retval = static_cast<int32_t>(retval);
+  });
+}
+
+int32_t mbcv_features_GFTTDetector_defaultNorm(const mbcv_GFTTDetector* self, int32_t* out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_GFTTDetector_defaultNorm", "self must not be NULL");
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_features_GFTTDetector_defaultNorm", "out_retval must not be NULL");
+    int retval = self->ptr->defaultNorm();
+    *out_retval = static_cast<int32_t>(retval);
+  });
+}
+
+int32_t mbcv_features_GFTTDetector_getMaxFeatures(const mbcv_GFTTDetector* self, int32_t* out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_GFTTDetector_getMaxFeatures", "self must not be NULL");
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_features_GFTTDetector_getMaxFeatures", "out_retval must not be NULL");
+    int retval = self->ptr->getMaxFeatures();
+    *out_retval = static_cast<int32_t>(retval);
+  });
+}
+
+int32_t mbcv_features_GFTTDetector_setMaxFeatures(const mbcv_GFTTDetector* self, int32_t max_features, mbcv_error* err) {
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_GFTTDetector_setMaxFeatures", "self must not be NULL");
+    self->ptr->setMaxFeatures(max_features);
+  });
+}
+
+int32_t mbcv_features_GFTTDetector_getQualityLevel(const mbcv_GFTTDetector* self, double* out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_GFTTDetector_getQualityLevel", "self must not be NULL");
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_features_GFTTDetector_getQualityLevel", "out_retval must not be NULL");
+    double retval = self->ptr->getQualityLevel();
+    *out_retval = static_cast<double>(retval);
+  });
+}
+
+int32_t mbcv_features_GFTTDetector_setQualityLevel(const mbcv_GFTTDetector* self, double qlevel, mbcv_error* err) {
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_GFTTDetector_setQualityLevel", "self must not be NULL");
+    self->ptr->setQualityLevel(qlevel);
+  });
+}
+
+int32_t mbcv_features_GFTTDetector_getMinDistance(const mbcv_GFTTDetector* self, double* out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_GFTTDetector_getMinDistance", "self must not be NULL");
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_features_GFTTDetector_getMinDistance", "out_retval must not be NULL");
+    double retval = self->ptr->getMinDistance();
+    *out_retval = static_cast<double>(retval);
+  });
+}
+
+int32_t mbcv_features_GFTTDetector_setMinDistance(const mbcv_GFTTDetector* self, double min_distance, mbcv_error* err) {
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_GFTTDetector_setMinDistance", "self must not be NULL");
+    self->ptr->setMinDistance(min_distance);
+  });
+}
+
+int32_t mbcv_features_GFTTDetector_getBlockSize(const mbcv_GFTTDetector* self, int32_t* out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_GFTTDetector_getBlockSize", "self must not be NULL");
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_features_GFTTDetector_getBlockSize", "out_retval must not be NULL");
+    int retval = self->ptr->getBlockSize();
+    *out_retval = static_cast<int32_t>(retval);
+  });
+}
+
+int32_t mbcv_features_GFTTDetector_setBlockSize(const mbcv_GFTTDetector* self, int32_t block_size, mbcv_error* err) {
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_GFTTDetector_setBlockSize", "self must not be NULL");
+    self->ptr->setBlockSize(block_size);
+  });
+}
+
+int32_t mbcv_features_GFTTDetector_getHarrisDetector(const mbcv_GFTTDetector* self, int32_t* out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_GFTTDetector_getHarrisDetector", "self must not be NULL");
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_features_GFTTDetector_getHarrisDetector", "out_retval must not be NULL");
+    bool retval = self->ptr->getHarrisDetector();
+    *out_retval = retval ? 1 : 0;
+  });
+}
+
+int32_t mbcv_features_GFTTDetector_setHarrisDetector(const mbcv_GFTTDetector* self, int32_t val, mbcv_error* err) {
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_GFTTDetector_setHarrisDetector", "self must not be NULL");
+    self->ptr->setHarrisDetector((val != 0));
+  });
+}
+
+int32_t mbcv_features_GFTTDetector_getK(const mbcv_GFTTDetector* self, double* out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_GFTTDetector_getK", "self must not be NULL");
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_features_GFTTDetector_getK", "out_retval must not be NULL");
+    double retval = self->ptr->getK();
+    *out_retval = static_cast<double>(retval);
+  });
+}
+
+int32_t mbcv_features_GFTTDetector_setK(const mbcv_GFTTDetector* self, double k, mbcv_error* err) {
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_GFTTDetector_setK", "self must not be NULL");
+    self->ptr->setK(k);
+  });
+}
+
+int32_t mbcv_features_GFTTDetector_getGradientSize(const mbcv_GFTTDetector* self, int32_t* out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_GFTTDetector_getGradientSize", "self must not be NULL");
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_features_GFTTDetector_getGradientSize", "out_retval must not be NULL");
+    int retval = self->ptr->getGradientSize();
+    *out_retval = static_cast<int32_t>(retval);
+  });
+}
+
+int32_t mbcv_features_GFTTDetector_setGradientSize(const mbcv_GFTTDetector* self, int32_t gradient_size_, mbcv_error* err) {
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_GFTTDetector_setGradientSize", "self must not be NULL");
+    self->ptr->setGradientSize(gradient_size_);
+  });
+}
+
+int32_t mbcv_features_GFTTDetector_clear(const mbcv_GFTTDetector* self, mbcv_error* err) {
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_GFTTDetector_clear", "self must not be NULL");
+    self->ptr->clear();
+  });
+}
+
+int32_t mbcv_features_GFTTDetector_empty(const mbcv_GFTTDetector* self, int32_t* out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_GFTTDetector_empty", "self must not be NULL");
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_features_GFTTDetector_empty", "out_retval must not be NULL");
+    bool retval = self->ptr->empty();
+    *out_retval = retval ? 1 : 0;
+  });
+}
+
+int32_t mbcv_features_MSER_detect(const mbcv_MSER* self, const mbcv_mat* image, const mbcv_mat* mask, mbcv_keypoint_array** out_keypoints, mbcv_error* err) {
+  if (out_keypoints) *out_keypoints = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_MSER_detect", "self must not be NULL");
+    if (!out_keypoints) mbcv_detail::bad_arg("mbcv_features_MSER_detect", "out_keypoints must not be NULL");
+    if (!image) mbcv_detail::bad_arg("mbcv_features_MSER_detect", "image must not be NULL");
+    if (!mask) mbcv_detail::bad_arg("mbcv_features_MSER_detect", "mask must not be NULL");
+    std::vector<cv::KeyPoint> keypoints;
+    self->ptr->detect(image->m, keypoints, mask->m);
+    mbcv_keypoint_array* keypoints_arr = mbcv_keypoint_array_new();
+    for (const auto& keypoints_kp : keypoints) {
+      mbcv_keypoint_array_push(keypoints_arr, keypoints_kp.pt.x, keypoints_kp.pt.y, keypoints_kp.size, keypoints_kp.angle, keypoints_kp.response, keypoints_kp.octave, keypoints_kp.class_id);
+    }
+    *out_keypoints = keypoints_arr;
+  });
+}
+
+int32_t mbcv_features_MSER_compute(const mbcv_MSER* self, const mbcv_mat* image, const mbcv_keypoint_array* keypoints_in, mbcv_keypoint_array** out_keypoints, mbcv_mat** out_descriptors, mbcv_error* err) {
+  if (out_keypoints) *out_keypoints = nullptr;
+  if (out_descriptors) *out_descriptors = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_MSER_compute", "self must not be NULL");
+    if (!out_keypoints) mbcv_detail::bad_arg("mbcv_features_MSER_compute", "out_keypoints must not be NULL");
+    if (!out_descriptors) mbcv_detail::bad_arg("mbcv_features_MSER_compute", "out_descriptors must not be NULL");
+    if (!image) mbcv_detail::bad_arg("mbcv_features_MSER_compute", "image must not be NULL");
+    if (!keypoints_in) mbcv_detail::bad_arg("mbcv_features_MSER_compute", "keypoints_in must not be NULL");
+    std::vector<cv::KeyPoint> keypoints = keypoints_in->items;
+    cv::Mat descriptors;
+    self->ptr->compute(image->m, keypoints, descriptors);
+    mbcv_keypoint_array* keypoints_arr = mbcv_keypoint_array_new();
+    for (const auto& keypoints_kp : keypoints) {
+      mbcv_keypoint_array_push(keypoints_arr, keypoints_kp.pt.x, keypoints_kp.pt.y, keypoints_kp.size, keypoints_kp.angle, keypoints_kp.response, keypoints_kp.octave, keypoints_kp.class_id);
+    }
+    *out_keypoints = keypoints_arr;
+    *out_descriptors = new mbcv_mat{std::move(descriptors)};
+  });
+}
+
+int32_t mbcv_features_MSER_descriptorSize(const mbcv_MSER* self, int32_t* out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_MSER_descriptorSize", "self must not be NULL");
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_features_MSER_descriptorSize", "out_retval must not be NULL");
+    int retval = self->ptr->descriptorSize();
+    *out_retval = static_cast<int32_t>(retval);
+  });
+}
+
+int32_t mbcv_features_MSER_descriptorType(const mbcv_MSER* self, int32_t* out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_MSER_descriptorType", "self must not be NULL");
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_features_MSER_descriptorType", "out_retval must not be NULL");
+    int retval = self->ptr->descriptorType();
+    *out_retval = static_cast<int32_t>(retval);
+  });
+}
+
+int32_t mbcv_features_MSER_defaultNorm(const mbcv_MSER* self, int32_t* out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_MSER_defaultNorm", "self must not be NULL");
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_features_MSER_defaultNorm", "out_retval must not be NULL");
+    int retval = self->ptr->defaultNorm();
+    *out_retval = static_cast<int32_t>(retval);
+  });
+}
+
+int32_t mbcv_features_MSER_getDelta(const mbcv_MSER* self, int32_t* out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_MSER_getDelta", "self must not be NULL");
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_features_MSER_getDelta", "out_retval must not be NULL");
+    int retval = self->ptr->getDelta();
+    *out_retval = static_cast<int32_t>(retval);
+  });
+}
+
+int32_t mbcv_features_MSER_setDelta(const mbcv_MSER* self, int32_t delta, mbcv_error* err) {
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_MSER_setDelta", "self must not be NULL");
+    self->ptr->setDelta(delta);
+  });
+}
+
+int32_t mbcv_features_MSER_getMinArea(const mbcv_MSER* self, int32_t* out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_MSER_getMinArea", "self must not be NULL");
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_features_MSER_getMinArea", "out_retval must not be NULL");
+    int retval = self->ptr->getMinArea();
+    *out_retval = static_cast<int32_t>(retval);
+  });
+}
+
+int32_t mbcv_features_MSER_setMinArea(const mbcv_MSER* self, int32_t min_area, mbcv_error* err) {
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_MSER_setMinArea", "self must not be NULL");
+    self->ptr->setMinArea(min_area);
+  });
+}
+
+int32_t mbcv_features_MSER_getMaxArea(const mbcv_MSER* self, int32_t* out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_MSER_getMaxArea", "self must not be NULL");
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_features_MSER_getMaxArea", "out_retval must not be NULL");
+    int retval = self->ptr->getMaxArea();
+    *out_retval = static_cast<int32_t>(retval);
+  });
+}
+
+int32_t mbcv_features_MSER_setMaxArea(const mbcv_MSER* self, int32_t max_area, mbcv_error* err) {
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_MSER_setMaxArea", "self must not be NULL");
+    self->ptr->setMaxArea(max_area);
+  });
+}
+
+int32_t mbcv_features_MSER_getMaxVariation(const mbcv_MSER* self, double* out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_MSER_getMaxVariation", "self must not be NULL");
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_features_MSER_getMaxVariation", "out_retval must not be NULL");
+    double retval = self->ptr->getMaxVariation();
+    *out_retval = static_cast<double>(retval);
+  });
+}
+
+int32_t mbcv_features_MSER_setMaxVariation(const mbcv_MSER* self, double max_variation, mbcv_error* err) {
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_MSER_setMaxVariation", "self must not be NULL");
+    self->ptr->setMaxVariation(max_variation);
+  });
+}
+
+int32_t mbcv_features_MSER_getMinDiversity(const mbcv_MSER* self, double* out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_MSER_getMinDiversity", "self must not be NULL");
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_features_MSER_getMinDiversity", "out_retval must not be NULL");
+    double retval = self->ptr->getMinDiversity();
+    *out_retval = static_cast<double>(retval);
+  });
+}
+
+int32_t mbcv_features_MSER_setMinDiversity(const mbcv_MSER* self, double min_diversity, mbcv_error* err) {
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_MSER_setMinDiversity", "self must not be NULL");
+    self->ptr->setMinDiversity(min_diversity);
+  });
+}
+
+int32_t mbcv_features_MSER_getPass2Only(const mbcv_MSER* self, int32_t* out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_MSER_getPass2Only", "self must not be NULL");
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_features_MSER_getPass2Only", "out_retval must not be NULL");
+    bool retval = self->ptr->getPass2Only();
+    *out_retval = retval ? 1 : 0;
+  });
+}
+
+int32_t mbcv_features_MSER_setPass2Only(const mbcv_MSER* self, int32_t f, mbcv_error* err) {
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_MSER_setPass2Only", "self must not be NULL");
+    self->ptr->setPass2Only((f != 0));
+  });
+}
+
+int32_t mbcv_features_MSER_clear(const mbcv_MSER* self, mbcv_error* err) {
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_MSER_clear", "self must not be NULL");
+    self->ptr->clear();
+  });
+}
+
+int32_t mbcv_features_MSER_empty(const mbcv_MSER* self, int32_t* out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_MSER_empty", "self must not be NULL");
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_features_MSER_empty", "out_retval must not be NULL");
+    bool retval = self->ptr->empty();
+    *out_retval = retval ? 1 : 0;
   });
 }
 

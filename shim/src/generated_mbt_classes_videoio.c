@@ -4,132 +4,284 @@
 
 #include <stdint.h>
 
+typedef struct mbcv_VideoCapture mbcv_VideoCapture;
 extern void mbcv_videoio_VideoCapture_delete(void* p);
+typedef struct mbcv_VideoWriter mbcv_VideoWriter;
+extern void mbcv_videoio_VideoWriter_delete(void* p);
+
+int32_t mbcv_videoio_VideoCapture_new(void** out_retval, mbcv_error* err);
+int32_t mbcv_videoio_VideoCapture_new_from_file(const uint8_t* filename, size_t filename_len, int32_t api_preference, void** out_retval, mbcv_error* err);
+int32_t mbcv_videoio_VideoCapture_new_from_index(int32_t index, int32_t api_preference, void** out_retval, mbcv_error* err);
+int32_t mbcv_videoio_VideoWriter_new(void** out_retval, mbcv_error* err);
+int32_t mbcv_videoio_VideoWriter_new_from_file(const uint8_t* filename, size_t filename_len, int32_t fourcc, double fps, int32_t frame_size_w, int32_t frame_size_h, int32_t is_color, void** out_retval, mbcv_error* err);
+int32_t mbcv_videoio_VideoCapture_open(mbcv_VideoCapture* self, const uint8_t* filename, size_t filename_len, int32_t api_preference, int32_t* out_retval, mbcv_error* err);
+int32_t mbcv_videoio_VideoCapture_isOpened(mbcv_VideoCapture* self, int32_t* out_retval, mbcv_error* err);
+int32_t mbcv_videoio_VideoCapture_release(mbcv_VideoCapture* self, mbcv_error* err);
+int32_t mbcv_videoio_VideoCapture_read(mbcv_VideoCapture* self, int32_t* out_retval, mbcv_mat** out_image, mbcv_error* err);
+int32_t mbcv_videoio_VideoCapture_grab(mbcv_VideoCapture* self, int32_t* out_retval, mbcv_error* err);
+int32_t mbcv_videoio_VideoCapture_get(mbcv_VideoCapture* self, int32_t prop_id, double* out_retval, mbcv_error* err);
+int32_t mbcv_videoio_VideoCapture_set(mbcv_VideoCapture* self, int32_t prop_id, double value, int32_t* out_retval, mbcv_error* err);
+int32_t mbcv_videoio_VideoCapture_getBackendName(mbcv_VideoCapture* self, uint8_t** out_retval_data, size_t* out_retval_len, mbcv_error* err);
+int32_t mbcv_videoio_VideoWriter_open(mbcv_VideoWriter* self, const uint8_t* filename, size_t filename_len, int32_t fourcc, double fps, int32_t frame_size_w, int32_t frame_size_h, int32_t is_color, int32_t* out_retval, mbcv_error* err);
+int32_t mbcv_videoio_VideoWriter_isOpened(mbcv_VideoWriter* self, int32_t* out_retval, mbcv_error* err);
+int32_t mbcv_videoio_VideoWriter_write(mbcv_VideoWriter* self, const mbcv_mat* image, int32_t* out_retval, mbcv_error* err);
+int32_t mbcv_videoio_VideoWriter_get(mbcv_VideoWriter* self, int32_t prop_id, double* out_retval, mbcv_error* err);
+int32_t mbcv_videoio_VideoWriter_set(mbcv_VideoWriter* self, int32_t prop_id, double value, int32_t* out_retval, mbcv_error* err);
+int32_t mbcv_videoio_VideoWriter_release(mbcv_VideoWriter* self, mbcv_error* err);
+int32_t mbcv_videoio_VideoWriter_getBackendName(mbcv_VideoWriter* self, uint8_t** out_retval_data, size_t* out_retval_len, mbcv_error* err);
 
 void* mbcv_mbt_videoio_VideoCapture_new(void) {
-  mbt_result* r = mbt_result_new();
+  mbt_result* mbt_r = mbt_result_new();
   void* out_retval = NULL;
-  int32_t rc = mbcv_videoio_VideoCapture_new(&out_retval, mbt_result_err(r));
+  int32_t rc = mbcv_videoio_VideoCapture_new(&out_retval, mbt_result_err(mbt_r));
   if (rc != 0) {
-    mbt_result_mark_failed(r);
-    return mbt_result_wrap(r);
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
   }
-  mbt_result_put_object(r, 0, out_retval, mbcv_videoio_VideoCapture_delete);
-  return mbt_result_wrap(r);
+  mbt_result_put_object(mbt_r, 0, out_retval, mbcv_videoio_VideoCapture_delete);
+  return mbt_result_wrap(mbt_r);
 }
 
 void* mbcv_mbt_videoio_VideoCapture_new_from_file(void* mb_filename, int32_t api_preference) {
-  mbt_result* r = mbt_result_new();
+  mbt_result* mbt_r = mbt_result_new();
   void* out_retval = NULL;
   size_t filename_len = 0;
   char* filename = mbcv_mbt_string_to_utf8(mb_filename, &filename_len);
-  if (!filename) { mbt_result_set_error(r, -1, "failed to convert string argument filename to UTF-8"); return mbt_result_wrap(r); }
-  int32_t rc = mbcv_videoio_VideoCapture_new_from_file((const uint8_t*)filename, filename_len, api_preference, &out_retval, mbt_result_err(r));
+  if (!filename) { mbt_result_set_error(mbt_r, -1, "failed to convert string argument filename to UTF-8"); return mbt_result_wrap(mbt_r); }
+  int32_t rc = mbcv_videoio_VideoCapture_new_from_file((const uint8_t*)filename, filename_len, api_preference, &out_retval, mbt_result_err(mbt_r));
   free(filename);
   if (rc != 0) {
-    mbt_result_mark_failed(r);
-    return mbt_result_wrap(r);
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
   }
-  mbt_result_put_object(r, 0, out_retval, mbcv_videoio_VideoCapture_delete);
-  return mbt_result_wrap(r);
+  mbt_result_put_object(mbt_r, 0, out_retval, mbcv_videoio_VideoCapture_delete);
+  return mbt_result_wrap(mbt_r);
 }
 
 void* mbcv_mbt_videoio_VideoCapture_new_from_index(int32_t index, int32_t api_preference) {
-  mbt_result* r = mbt_result_new();
+  mbt_result* mbt_r = mbt_result_new();
   void* out_retval = NULL;
-  int32_t rc = mbcv_videoio_VideoCapture_new_from_index(index, api_preference, &out_retval, mbt_result_err(r));
+  int32_t rc = mbcv_videoio_VideoCapture_new_from_index(index, api_preference, &out_retval, mbt_result_err(mbt_r));
   if (rc != 0) {
-    mbt_result_mark_failed(r);
-    return mbt_result_wrap(r);
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
   }
-  mbt_result_put_object(r, 0, out_retval, mbcv_videoio_VideoCapture_delete);
-  return mbt_result_wrap(r);
+  mbt_result_put_object(mbt_r, 0, out_retval, mbcv_videoio_VideoCapture_delete);
+  return mbt_result_wrap(mbt_r);
+}
+
+void* mbcv_mbt_videoio_VideoWriter_new(void) {
+  mbt_result* mbt_r = mbt_result_new();
+  void* out_retval = NULL;
+  int32_t rc = mbcv_videoio_VideoWriter_new(&out_retval, mbt_result_err(mbt_r));
+  if (rc != 0) {
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
+  }
+  mbt_result_put_object(mbt_r, 0, out_retval, mbcv_videoio_VideoWriter_delete);
+  return mbt_result_wrap(mbt_r);
+}
+
+void* mbcv_mbt_videoio_VideoWriter_new_from_file(void* mb_filename, int32_t fourcc, double fps, int32_t frame_size_w, int32_t frame_size_h, int32_t is_color) {
+  mbt_result* mbt_r = mbt_result_new();
+  void* out_retval = NULL;
+  size_t filename_len = 0;
+  char* filename = mbcv_mbt_string_to_utf8(mb_filename, &filename_len);
+  if (!filename) { mbt_result_set_error(mbt_r, -1, "failed to convert string argument filename to UTF-8"); return mbt_result_wrap(mbt_r); }
+  int32_t rc = mbcv_videoio_VideoWriter_new_from_file((const uint8_t*)filename, filename_len, fourcc, fps, frame_size_w, frame_size_h, is_color, &out_retval, mbt_result_err(mbt_r));
+  free(filename);
+  if (rc != 0) {
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
+  }
+  mbt_result_put_object(mbt_r, 0, out_retval, mbcv_videoio_VideoWriter_delete);
+  return mbt_result_wrap(mbt_r);
 }
 
 void* mbcv_mbt_videoio_VideoCapture_open(void* mb_self, void* mb_filename, int32_t api_preference) {
-  mbt_result* r = mbt_result_new();
+  mbt_result* mbt_r = mbt_result_new();
   int32_t out_retval = 0;
   size_t filename_len = 0;
   char* filename = mbcv_mbt_string_to_utf8(mb_filename, &filename_len);
-  if (!filename) { mbt_result_set_error(r, -1, "failed to convert string argument filename to UTF-8"); return mbt_result_wrap(r); }
-  int32_t rc = mbcv_videoio_VideoCapture_open(mbcv_mbt_class_unwrap(mb_self), (const uint8_t*)filename, filename_len, api_preference, &out_retval, mbt_result_err(r));
+  if (!filename) { mbt_result_set_error(mbt_r, -1, "failed to convert string argument filename to UTF-8"); return mbt_result_wrap(mbt_r); }
+  int32_t rc = mbcv_videoio_VideoCapture_open(mbcv_mbt_class_unwrap(mb_self), (const uint8_t*)filename, filename_len, api_preference, &out_retval, mbt_result_err(mbt_r));
   free(filename);
   if (rc != 0) {
-    mbt_result_mark_failed(r);
-    return mbt_result_wrap(r);
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
   }
-  mbt_result_put_i64(r, 0, (int64_t)out_retval);
-  return mbt_result_wrap(r);
+  mbt_result_put_i64(mbt_r, 0, (int64_t)out_retval);
+  return mbt_result_wrap(mbt_r);
 }
 
 void* mbcv_mbt_videoio_VideoCapture_isOpened(void* mb_self) {
-  mbt_result* r = mbt_result_new();
+  mbt_result* mbt_r = mbt_result_new();
   int32_t out_retval = 0;
-  int32_t rc = mbcv_videoio_VideoCapture_isOpened(mbcv_mbt_class_unwrap(mb_self), &out_retval, mbt_result_err(r));
+  int32_t rc = mbcv_videoio_VideoCapture_isOpened(mbcv_mbt_class_unwrap(mb_self), &out_retval, mbt_result_err(mbt_r));
   if (rc != 0) {
-    mbt_result_mark_failed(r);
-    return mbt_result_wrap(r);
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
   }
-  mbt_result_put_i64(r, 0, (int64_t)out_retval);
-  return mbt_result_wrap(r);
+  mbt_result_put_i64(mbt_r, 0, (int64_t)out_retval);
+  return mbt_result_wrap(mbt_r);
 }
 
 void* mbcv_mbt_videoio_VideoCapture_release(void* mb_self) {
-  mbt_result* r = mbt_result_new();
-  int32_t rc = mbcv_videoio_VideoCapture_release(mbcv_mbt_class_unwrap(mb_self), mbt_result_err(r));
+  mbt_result* mbt_r = mbt_result_new();
+  int32_t rc = mbcv_videoio_VideoCapture_release(mbcv_mbt_class_unwrap(mb_self), mbt_result_err(mbt_r));
   if (rc != 0) {
-    mbt_result_mark_failed(r);
-    return mbt_result_wrap(r);
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
   }
-  return mbt_result_wrap(r);
+  return mbt_result_wrap(mbt_r);
 }
 
 void* mbcv_mbt_videoio_VideoCapture_read(void* mb_self) {
-  mbt_result* r = mbt_result_new();
+  mbt_result* mbt_r = mbt_result_new();
   int32_t out_retval = 0;
   mbcv_mat* out_image = NULL;
-  int32_t rc = mbcv_videoio_VideoCapture_read(mbcv_mbt_class_unwrap(mb_self), &out_retval, &out_image, mbt_result_err(r));
+  int32_t rc = mbcv_videoio_VideoCapture_read(mbcv_mbt_class_unwrap(mb_self), &out_retval, &out_image, mbt_result_err(mbt_r));
   if (rc != 0) {
-    mbt_result_mark_failed(r);
-    return mbt_result_wrap(r);
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
   }
-  mbt_result_put_i64(r, 0, (int64_t)out_retval);
-  mbt_result_put_mat(r, 1, out_image);
-  return mbt_result_wrap(r);
+  mbt_result_put_i64(mbt_r, 0, (int64_t)out_retval);
+  mbt_result_put_mat(mbt_r, 1, out_image);
+  return mbt_result_wrap(mbt_r);
 }
 
 void* mbcv_mbt_videoio_VideoCapture_grab(void* mb_self) {
-  mbt_result* r = mbt_result_new();
+  mbt_result* mbt_r = mbt_result_new();
   int32_t out_retval = 0;
-  int32_t rc = mbcv_videoio_VideoCapture_grab(mbcv_mbt_class_unwrap(mb_self), &out_retval, mbt_result_err(r));
+  int32_t rc = mbcv_videoio_VideoCapture_grab(mbcv_mbt_class_unwrap(mb_self), &out_retval, mbt_result_err(mbt_r));
   if (rc != 0) {
-    mbt_result_mark_failed(r);
-    return mbt_result_wrap(r);
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
   }
-  mbt_result_put_i64(r, 0, (int64_t)out_retval);
-  return mbt_result_wrap(r);
+  mbt_result_put_i64(mbt_r, 0, (int64_t)out_retval);
+  return mbt_result_wrap(mbt_r);
 }
 
 void* mbcv_mbt_videoio_VideoCapture_get(void* mb_self, int32_t prop_id) {
-  mbt_result* r = mbt_result_new();
+  mbt_result* mbt_r = mbt_result_new();
   double out_retval = 0;
-  int32_t rc = mbcv_videoio_VideoCapture_get(mbcv_mbt_class_unwrap(mb_self), prop_id, &out_retval, mbt_result_err(r));
+  int32_t rc = mbcv_videoio_VideoCapture_get(mbcv_mbt_class_unwrap(mb_self), prop_id, &out_retval, mbt_result_err(mbt_r));
   if (rc != 0) {
-    mbt_result_mark_failed(r);
-    return mbt_result_wrap(r);
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
   }
-  mbt_result_put_f64(r, 0, (double)out_retval);
-  return mbt_result_wrap(r);
+  mbt_result_put_f64(mbt_r, 0, (double)out_retval);
+  return mbt_result_wrap(mbt_r);
 }
 
 void* mbcv_mbt_videoio_VideoCapture_set(void* mb_self, int32_t prop_id, double value) {
-  mbt_result* r = mbt_result_new();
+  mbt_result* mbt_r = mbt_result_new();
   int32_t out_retval = 0;
-  int32_t rc = mbcv_videoio_VideoCapture_set(mbcv_mbt_class_unwrap(mb_self), prop_id, value, &out_retval, mbt_result_err(r));
+  int32_t rc = mbcv_videoio_VideoCapture_set(mbcv_mbt_class_unwrap(mb_self), prop_id, value, &out_retval, mbt_result_err(mbt_r));
   if (rc != 0) {
-    mbt_result_mark_failed(r);
-    return mbt_result_wrap(r);
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
   }
-  mbt_result_put_i64(r, 0, (int64_t)out_retval);
-  return mbt_result_wrap(r);
+  mbt_result_put_i64(mbt_r, 0, (int64_t)out_retval);
+  return mbt_result_wrap(mbt_r);
+}
+
+void* mbcv_mbt_videoio_VideoCapture_getBackendName(void* mb_self) {
+  mbt_result* mbt_r = mbt_result_new();
+  uint8_t* out_retval_data = NULL;
+  size_t out_retval_len = 0;
+  int32_t rc = mbcv_videoio_VideoCapture_getBackendName(mbcv_mbt_class_unwrap(mb_self), &out_retval_data, &out_retval_len, mbt_result_err(mbt_r));
+  if (rc != 0) {
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
+  }
+  mbt_result_put_string(mbt_r, 0, (char*)out_retval_data, out_retval_len);
+  return mbt_result_wrap(mbt_r);
+}
+
+void* mbcv_mbt_videoio_VideoWriter_open(void* mb_self, void* mb_filename, int32_t fourcc, double fps, int32_t frame_size_w, int32_t frame_size_h, int32_t is_color) {
+  mbt_result* mbt_r = mbt_result_new();
+  int32_t out_retval = 0;
+  size_t filename_len = 0;
+  char* filename = mbcv_mbt_string_to_utf8(mb_filename, &filename_len);
+  if (!filename) { mbt_result_set_error(mbt_r, -1, "failed to convert string argument filename to UTF-8"); return mbt_result_wrap(mbt_r); }
+  int32_t rc = mbcv_videoio_VideoWriter_open(mbcv_mbt_class_unwrap(mb_self), (const uint8_t*)filename, filename_len, fourcc, fps, frame_size_w, frame_size_h, is_color, &out_retval, mbt_result_err(mbt_r));
+  free(filename);
+  if (rc != 0) {
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
+  }
+  mbt_result_put_i64(mbt_r, 0, (int64_t)out_retval);
+  return mbt_result_wrap(mbt_r);
+}
+
+void* mbcv_mbt_videoio_VideoWriter_isOpened(void* mb_self) {
+  mbt_result* mbt_r = mbt_result_new();
+  int32_t out_retval = 0;
+  int32_t rc = mbcv_videoio_VideoWriter_isOpened(mbcv_mbt_class_unwrap(mb_self), &out_retval, mbt_result_err(mbt_r));
+  if (rc != 0) {
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
+  }
+  mbt_result_put_i64(mbt_r, 0, (int64_t)out_retval);
+  return mbt_result_wrap(mbt_r);
+}
+
+void* mbcv_mbt_videoio_VideoWriter_write(void* mb_self, void* mb_image) {
+  mbt_result* mbt_r = mbt_result_new();
+  int32_t out_retval = 0;
+  int32_t rc = mbcv_videoio_VideoWriter_write(mbcv_mbt_class_unwrap(mb_self), mbcv_mbt_mat_unwrap(mb_image), &out_retval, mbt_result_err(mbt_r));
+  if (rc != 0) {
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
+  }
+  mbt_result_put_i64(mbt_r, 0, (int64_t)out_retval);
+  return mbt_result_wrap(mbt_r);
+}
+
+void* mbcv_mbt_videoio_VideoWriter_get(void* mb_self, int32_t prop_id) {
+  mbt_result* mbt_r = mbt_result_new();
+  double out_retval = 0;
+  int32_t rc = mbcv_videoio_VideoWriter_get(mbcv_mbt_class_unwrap(mb_self), prop_id, &out_retval, mbt_result_err(mbt_r));
+  if (rc != 0) {
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
+  }
+  mbt_result_put_f64(mbt_r, 0, (double)out_retval);
+  return mbt_result_wrap(mbt_r);
+}
+
+void* mbcv_mbt_videoio_VideoWriter_set(void* mb_self, int32_t prop_id, double value) {
+  mbt_result* mbt_r = mbt_result_new();
+  int32_t out_retval = 0;
+  int32_t rc = mbcv_videoio_VideoWriter_set(mbcv_mbt_class_unwrap(mb_self), prop_id, value, &out_retval, mbt_result_err(mbt_r));
+  if (rc != 0) {
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
+  }
+  mbt_result_put_i64(mbt_r, 0, (int64_t)out_retval);
+  return mbt_result_wrap(mbt_r);
+}
+
+void* mbcv_mbt_videoio_VideoWriter_release(void* mb_self) {
+  mbt_result* mbt_r = mbt_result_new();
+  int32_t rc = mbcv_videoio_VideoWriter_release(mbcv_mbt_class_unwrap(mb_self), mbt_result_err(mbt_r));
+  if (rc != 0) {
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
+  }
+  return mbt_result_wrap(mbt_r);
+}
+
+void* mbcv_mbt_videoio_VideoWriter_getBackendName(void* mb_self) {
+  mbt_result* mbt_r = mbt_result_new();
+  uint8_t* out_retval_data = NULL;
+  size_t out_retval_len = 0;
+  int32_t rc = mbcv_videoio_VideoWriter_getBackendName(mbcv_mbt_class_unwrap(mb_self), &out_retval_data, &out_retval_len, mbt_result_err(mbt_r));
+  if (rc != 0) {
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
+  }
+  mbt_result_put_string(mbt_r, 0, (char*)out_retval_data, out_retval_len);
+  return mbt_result_wrap(mbt_r);
 }

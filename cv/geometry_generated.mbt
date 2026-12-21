@@ -22,6 +22,48 @@ pub fn arc_length(curve : Mat, closed : Bool) -> Double raise CvError {
 }
 
 ///|
+/// cv2.approxPolyDP(curve, epsilon, closed[, approxCurve]) -> approxCurve
+pub fn approx_poly_dp(curve : Mat, epsilon : Double, closed : Bool) -> Mat raise CvError {
+  let res = raw_approx_poly_dp(curve, epsilon, if closed { 1 } else { 0 })
+  expect_mat(res)
+}
+
+///|
+/// cv2.approxPolyN(curve, nsides[, approxCurve[, epsilon_percentage[, ensure_convex]]]) -> approxCurve
+pub fn approx_poly_n(curve : Mat, nsides : Int, epsilon_percentage? : Float = -1.0, ensure_convex? : Bool = true) -> Mat raise CvError {
+  let res = raw_approx_poly_n(curve, nsides, epsilon_percentage, if ensure_convex { 1 } else { 0 })
+  expect_mat(res)
+}
+
+///|
+/// cv2.convexHull(points[, hull[, clockwise[, returnPoints]]]) -> hull
+pub fn convex_hull(points : Mat, clockwise? : Bool = false, return_points? : Bool = true) -> Mat raise CvError {
+  let res = raw_convex_hull(points, if clockwise { 1 } else { 0 }, if return_points { 1 } else { 0 })
+  expect_mat(res)
+}
+
+///|
+/// cv2.convexityDefects(contour, convexhull[, convexityDefects]) -> convexityDefects
+pub fn convexity_defects(contour : Mat, convexhull : Mat) -> Mat raise CvError {
+  let res = raw_convexity_defects(contour, convexhull)
+  expect_mat(res)
+}
+
+///|
+/// cv2.fitLine(points, distType, param, reps, aeps[, line]) -> line
+pub fn fit_line(points : Mat, dist_type : Int, param : Double, reps : Double, aeps : Double) -> Mat raise CvError {
+  let res = raw_fit_line(points, dist_type, param, reps, aeps)
+  expect_mat(res)
+}
+
+///|
+/// cv2.getAffineTransform(src, dst) -> retval
+pub fn get_affine_transform(src : Mat, dst : Mat) -> Mat raise CvError {
+  let res = raw_get_affine_transform(src, dst)
+  expect_mat(res)
+}
+
+///|
 /// cv2.getRotationMatrix2D(center, angle, scale) -> retval
 pub fn get_rotation_matrix2_d(center : Point2f, angle : Double, scale : Double) -> Mat raise CvError {
   let res = raw_get_rotation_matrix2_d(center.x, center.y, angle, scale)
@@ -36,6 +78,27 @@ pub fn get_perspective_transform(src : Mat, dst : Mat, solve_method? : Int = DEC
 }
 
 ///|
+/// cv2.invertAffineTransform(M[, iM]) -> iM
+pub fn invert_affine_transform(m : Mat) -> Mat raise CvError {
+  let res = raw_invert_affine_transform(m)
+  expect_mat(res)
+}
+
+///|
+/// cv2.isContourConvex(contour) -> retval
+pub fn is_contour_convex(contour : Mat) -> Bool raise CvError {
+  let res = raw_is_contour_convex(contour)
+  expect_bool(res)
+}
+
+///|
+/// cv2.matchShapes(contour1, contour2, method, parameter) -> retval
+pub fn match_shapes(contour1 : Mat, contour2 : Mat, method_ : Int, parameter : Double) -> Double raise CvError {
+  let res = raw_match_shapes(contour1, contour2, method_, parameter)
+  expect_f64(res)
+}
+
+///|
 /// cv2.moments(array[, binaryImage]) -> retval
 pub fn moments(array : Mat, binary_image? : Bool = false) -> Moments raise CvError {
   let res = raw_moments(array, if binary_image { 1 } else { 0 })
@@ -47,4 +110,25 @@ pub fn moments(array : Mat, binary_image? : Bool = false) -> Moments raise CvErr
 pub fn min_enclosing_circle(points : Mat) -> (Point2f, Double) raise CvError {
   let res = raw_min_enclosing_circle(points)
   expect_point2f_float(res)
+}
+
+///|
+/// cv2.minEnclosingConvexPolygon(points, k[, polygon]) -> retval, polygon
+pub fn min_enclosing_convex_polygon(points : Mat, k : Int) -> (Double, Mat) raise CvError {
+  let res = raw_min_enclosing_convex_polygon(points, k)
+  expect_f64_mat(res)
+}
+
+///|
+/// cv2.minEnclosingTriangle(points[, triangle]) -> retval, triangle
+pub fn min_enclosing_triangle(points : Mat) -> (Double, Mat) raise CvError {
+  let res = raw_min_enclosing_triangle(points)
+  expect_f64_mat(res)
+}
+
+///|
+/// cv2.pointPolygonTest(contour, pt, measureDist) -> retval
+pub fn point_polygon_test(contour : Mat, pt : Point2f, measure_dist : Bool) -> Double raise CvError {
+  let res = raw_point_polygon_test(contour, pt.x, pt.y, if measure_dist { 1 } else { 0 })
+  expect_f64(res)
 }

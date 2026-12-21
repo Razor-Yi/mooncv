@@ -31,3 +31,28 @@ pub fn imdecode(buf : Mat, flags : Int) -> Mat raise CvError {
   let res = raw_imdecode(buf, flags)
   expect_mat(res)
 }
+
+///|
+/// cv2.haveImageReader(filename) -> retval
+pub fn have_image_reader(filename : String) -> Bool raise CvError {
+  let res = raw_have_image_reader(filename)
+  expect_bool(res)
+}
+
+///|
+/// cv2.haveImageWriter(filename) -> retval
+pub fn have_image_writer(filename : String) -> Bool raise CvError {
+  let res = raw_have_image_writer(filename)
+  expect_bool(res)
+}
+
+///|
+/// cv2.imwritemulti(filename, img[, params]) -> retval
+pub fn imwritemulti(filename : String, img : Array[Mat], params? : Array[Int] = []) -> Unit raise CvError {
+  let img_list = build_mat_list(img)
+  let params_list = build_int_list(params)
+  let res = raw_imwritemulti(filename, img_list, params_list)
+  free_mat_list(img_list)
+  free_int_list(params_list)
+  expect_unit(res)
+}

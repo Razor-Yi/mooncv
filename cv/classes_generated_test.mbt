@@ -15,11 +15,14 @@ test "generated class: CLAHE factory + methods" {
   assert_eq(out.cols(), 8)
   assert_eq(out.channels(), 1)
   assert_eq(try! out.to_bytes().length(), 64)
+  let name = try! clahe.get_default_name()
+  assert_true(name.length() > 0)
 }
 
 ///|
 test "generated class: ORB factory + getters/setters" {
   let orb = try! @cv.orb_create(nfeatures=50)
+  assert_eq(try! orb.descriptor_size(), 32)
   assert_eq(try! orb.get_max_features(), 50)
   try! orb.set_max_features(120)
   assert_eq(try! orb.get_max_features(), 120)

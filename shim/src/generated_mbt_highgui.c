@@ -5,15 +5,17 @@
 #include <stdint.h>
 #include <stdlib.h>
 
+int32_t mbcv_highgui_currentUIFramework(uint8_t** out_retval_data, size_t* out_retval_len, mbcv_error* err);
+
 void* mbcv_mbt_highgui_currentUIFramework(void) {
-  mbt_result* r = mbt_result_new();
+  mbt_result* mbt_r = mbt_result_new();
   uint8_t* out_retval_data = NULL;
   size_t out_retval_len = 0;
-  int32_t rc = mbcv_highgui_currentUIFramework(&out_retval_data, &out_retval_len, mbt_result_err(r));
+  int32_t rc = mbcv_highgui_currentUIFramework(&out_retval_data, &out_retval_len, mbt_result_err(mbt_r));
   if (rc != 0) {
-    mbt_result_mark_failed(r);
-    return mbt_result_wrap(r);
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
   }
-  mbt_result_put_string(r, 0, (char*)out_retval_data, out_retval_len);
-  return mbt_result_wrap(r);
+  mbt_result_put_string(mbt_r, 0, (char*)out_retval_data, out_retval_len);
+  return mbt_result_wrap(mbt_r);
 }

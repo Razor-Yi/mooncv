@@ -36,3 +36,34 @@ test "generated class/factory: SIFT_create + detect_and_compute" {
   let default_name = try! sift.get_default_name()
   assert_true(default_name.length() > 0)
 }
+
+///|
+test "class ext: SIFT detect + GFTTDetector + MSER" {
+  let img = try! sift_test_pattern()
+  let mask = try! sift_test_mask()
+  let sift = try! @cv.sift_create()
+  assert_eq(try! sift.descriptor_size(), 128)
+  let kps = try! sift.detect(img)
+  assert_true(kps.length() > 0)
+  let masked = try! sift.detect(img, mask=mask)
+  assert_true(masked.length() > 0)
+
+  let gftt = try! @cv.gftt_detector_create(
+    max_corners=50,
+    quality_level=0.01,
+    min_distance=1.0,
+    block_size=3,
+  )
+  assert_eq(try! gftt.get_max_features(), 50)
+  try! gftt.set_quality_level(0.02)
+  assert_true(try! gftt.get_quality_level() > 0.019)
+  let gkps = try! gftt.detect(img)
+  assert_true(gkps.length() > 0)
+
+  let mser = try! @cv.mser_create(delta=5, min_area=30)
+  assert_eq(try! mser.get_delta(), 5)
+  try! mser.set_max_area(1000)
+  assert_eq(try! mser.get_max_area(), 1000)
+  let mkps = try! mser.detect(img)
+  assert_true(mkps.length() >= 0)
+}

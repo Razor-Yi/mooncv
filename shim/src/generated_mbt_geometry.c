@@ -5,96 +5,264 @@
 #include <stdint.h>
 #include <stdlib.h>
 
+int32_t mbcv_geometry_boundingRect(const mbcv_mat* array, int32_t* out_retval_x, int32_t* out_retval_y, int32_t* out_retval_w, int32_t* out_retval_h, mbcv_error* err);
+int32_t mbcv_geometry_contourArea(const mbcv_mat* contour, int32_t oriented, double* out_retval, mbcv_error* err);
+int32_t mbcv_geometry_arcLength(const mbcv_mat* curve, int32_t closed, double* out_retval, mbcv_error* err);
+int32_t mbcv_geometry_approxPolyDP(const mbcv_mat* curve, double epsilon, int32_t closed, mbcv_mat** out_approxCurve, mbcv_error* err);
+int32_t mbcv_geometry_approxPolyN(const mbcv_mat* curve, int32_t nsides, float epsilon_percentage, int32_t ensure_convex, mbcv_mat** out_approxCurve, mbcv_error* err);
+int32_t mbcv_geometry_convexHull(const mbcv_mat* points, int32_t clockwise, int32_t return_points, mbcv_mat** out_hull, mbcv_error* err);
+int32_t mbcv_geometry_convexityDefects(const mbcv_mat* contour, const mbcv_mat* convexhull, mbcv_mat** out_convexityDefects, mbcv_error* err);
+int32_t mbcv_geometry_fitLine(const mbcv_mat* points, int32_t dist_type, double param, double reps, double aeps, mbcv_mat** out_line, mbcv_error* err);
+int32_t mbcv_geometry_getAffineTransform(const mbcv_mat* src, const mbcv_mat* dst, mbcv_mat** out_retval, mbcv_error* err);
+int32_t mbcv_geometry_getRotationMatrix2D(double center_x, double center_y, double angle, double scale, mbcv_mat** out_retval, mbcv_error* err);
+int32_t mbcv_geometry_getPerspectiveTransform(const mbcv_mat* src, const mbcv_mat* dst, int32_t solve_method, mbcv_mat** out_retval, mbcv_error* err);
+int32_t mbcv_geometry_invertAffineTransform(const mbcv_mat* m, mbcv_mat** out_iM, mbcv_error* err);
+int32_t mbcv_geometry_isContourConvex(const mbcv_mat* contour, int32_t* out_retval, mbcv_error* err);
+int32_t mbcv_geometry_matchShapes(const mbcv_mat* contour1, const mbcv_mat* contour2, int32_t method_, double parameter, double* out_retval, mbcv_error* err);
+int32_t mbcv_geometry_moments(const mbcv_mat* array, int32_t binary_image, double* out_retval, mbcv_error* err);
+int32_t mbcv_geometry_minEnclosingCircle(const mbcv_mat* points, double* out_center_x, double* out_center_y, float* out_radius, mbcv_error* err);
+int32_t mbcv_geometry_minEnclosingConvexPolygon(const mbcv_mat* points, int32_t k, double* out_retval, mbcv_mat** out_polygon, mbcv_error* err);
+int32_t mbcv_geometry_minEnclosingTriangle(const mbcv_mat* points, double* out_retval, mbcv_mat** out_triangle, mbcv_error* err);
+int32_t mbcv_geometry_pointPolygonTest(const mbcv_mat* contour, double pt_x, double pt_y, int32_t measure_dist, double* out_retval, mbcv_error* err);
+
 void* mbcv_mbt_geometry_boundingRect(void* mb_array) {
-  mbt_result* r = mbt_result_new();
+  mbt_result* mbt_r = mbt_result_new();
   int32_t out_retval_x = 0;
   int32_t out_retval_y = 0;
   int32_t out_retval_w = 0;
   int32_t out_retval_h = 0;
-  int32_t rc = mbcv_geometry_boundingRect(mbcv_mbt_mat_unwrap(mb_array), &out_retval_x, &out_retval_y, &out_retval_w, &out_retval_h, mbt_result_err(r));
+  int32_t rc = mbcv_geometry_boundingRect(mbcv_mbt_mat_unwrap(mb_array), &out_retval_x, &out_retval_y, &out_retval_w, &out_retval_h, mbt_result_err(mbt_r));
   if (rc != 0) {
-    mbt_result_mark_failed(r);
-    return mbt_result_wrap(r);
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
   }
-  mbt_result_put_i64(r, 0, (int64_t)out_retval_x);
-  mbt_result_put_i64(r, 1, (int64_t)out_retval_y);
-  mbt_result_put_i64(r, 2, (int64_t)out_retval_w);
-  mbt_result_put_i64(r, 3, (int64_t)out_retval_h);
-  return mbt_result_wrap(r);
+  mbt_result_put_i64(mbt_r, 0, (int64_t)out_retval_x);
+  mbt_result_put_i64(mbt_r, 1, (int64_t)out_retval_y);
+  mbt_result_put_i64(mbt_r, 2, (int64_t)out_retval_w);
+  mbt_result_put_i64(mbt_r, 3, (int64_t)out_retval_h);
+  return mbt_result_wrap(mbt_r);
 }
 
 void* mbcv_mbt_geometry_contourArea(void* mb_contour, int32_t oriented) {
-  mbt_result* r = mbt_result_new();
+  mbt_result* mbt_r = mbt_result_new();
   double out_retval = 0;
-  int32_t rc = mbcv_geometry_contourArea(mbcv_mbt_mat_unwrap(mb_contour), oriented, &out_retval, mbt_result_err(r));
+  int32_t rc = mbcv_geometry_contourArea(mbcv_mbt_mat_unwrap(mb_contour), oriented, &out_retval, mbt_result_err(mbt_r));
   if (rc != 0) {
-    mbt_result_mark_failed(r);
-    return mbt_result_wrap(r);
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
   }
-  mbt_result_put_f64(r, 0, (double)out_retval);
-  return mbt_result_wrap(r);
+  mbt_result_put_f64(mbt_r, 0, (double)out_retval);
+  return mbt_result_wrap(mbt_r);
 }
 
 void* mbcv_mbt_geometry_arcLength(void* mb_curve, int32_t closed) {
-  mbt_result* r = mbt_result_new();
+  mbt_result* mbt_r = mbt_result_new();
   double out_retval = 0;
-  int32_t rc = mbcv_geometry_arcLength(mbcv_mbt_mat_unwrap(mb_curve), closed, &out_retval, mbt_result_err(r));
+  int32_t rc = mbcv_geometry_arcLength(mbcv_mbt_mat_unwrap(mb_curve), closed, &out_retval, mbt_result_err(mbt_r));
   if (rc != 0) {
-    mbt_result_mark_failed(r);
-    return mbt_result_wrap(r);
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
   }
-  mbt_result_put_f64(r, 0, (double)out_retval);
-  return mbt_result_wrap(r);
+  mbt_result_put_f64(mbt_r, 0, (double)out_retval);
+  return mbt_result_wrap(mbt_r);
+}
+
+void* mbcv_mbt_geometry_approxPolyDP(void* mb_curve, double epsilon, int32_t closed) {
+  mbt_result* mbt_r = mbt_result_new();
+  mbcv_mat* out_approxCurve = NULL;
+  int32_t rc = mbcv_geometry_approxPolyDP(mbcv_mbt_mat_unwrap(mb_curve), epsilon, closed, &out_approxCurve, mbt_result_err(mbt_r));
+  if (rc != 0) {
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
+  }
+  mbt_result_put_mat(mbt_r, 0, out_approxCurve);
+  return mbt_result_wrap(mbt_r);
+}
+
+void* mbcv_mbt_geometry_approxPolyN(void* mb_curve, int32_t nsides, float epsilon_percentage, int32_t ensure_convex) {
+  mbt_result* mbt_r = mbt_result_new();
+  mbcv_mat* out_approxCurve = NULL;
+  int32_t rc = mbcv_geometry_approxPolyN(mbcv_mbt_mat_unwrap(mb_curve), nsides, epsilon_percentage, ensure_convex, &out_approxCurve, mbt_result_err(mbt_r));
+  if (rc != 0) {
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
+  }
+  mbt_result_put_mat(mbt_r, 0, out_approxCurve);
+  return mbt_result_wrap(mbt_r);
+}
+
+void* mbcv_mbt_geometry_convexHull(void* mb_points, int32_t clockwise, int32_t return_points) {
+  mbt_result* mbt_r = mbt_result_new();
+  mbcv_mat* out_hull = NULL;
+  int32_t rc = mbcv_geometry_convexHull(mbcv_mbt_mat_unwrap(mb_points), clockwise, return_points, &out_hull, mbt_result_err(mbt_r));
+  if (rc != 0) {
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
+  }
+  mbt_result_put_mat(mbt_r, 0, out_hull);
+  return mbt_result_wrap(mbt_r);
+}
+
+void* mbcv_mbt_geometry_convexityDefects(void* mb_contour, void* mb_convexhull) {
+  mbt_result* mbt_r = mbt_result_new();
+  mbcv_mat* out_convexityDefects = NULL;
+  int32_t rc = mbcv_geometry_convexityDefects(mbcv_mbt_mat_unwrap(mb_contour), mbcv_mbt_mat_unwrap(mb_convexhull), &out_convexityDefects, mbt_result_err(mbt_r));
+  if (rc != 0) {
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
+  }
+  mbt_result_put_mat(mbt_r, 0, out_convexityDefects);
+  return mbt_result_wrap(mbt_r);
+}
+
+void* mbcv_mbt_geometry_fitLine(void* mb_points, int32_t dist_type, double param, double reps, double aeps) {
+  mbt_result* mbt_r = mbt_result_new();
+  mbcv_mat* out_line = NULL;
+  int32_t rc = mbcv_geometry_fitLine(mbcv_mbt_mat_unwrap(mb_points), dist_type, param, reps, aeps, &out_line, mbt_result_err(mbt_r));
+  if (rc != 0) {
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
+  }
+  mbt_result_put_mat(mbt_r, 0, out_line);
+  return mbt_result_wrap(mbt_r);
+}
+
+void* mbcv_mbt_geometry_getAffineTransform(void* mb_src, void* mb_dst) {
+  mbt_result* mbt_r = mbt_result_new();
+  mbcv_mat* out_retval = NULL;
+  int32_t rc = mbcv_geometry_getAffineTransform(mbcv_mbt_mat_unwrap(mb_src), mbcv_mbt_mat_unwrap(mb_dst), &out_retval, mbt_result_err(mbt_r));
+  if (rc != 0) {
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
+  }
+  mbt_result_put_mat(mbt_r, 0, out_retval);
+  return mbt_result_wrap(mbt_r);
 }
 
 void* mbcv_mbt_geometry_getRotationMatrix2D(double center_x, double center_y, double angle, double scale) {
-  mbt_result* r = mbt_result_new();
+  mbt_result* mbt_r = mbt_result_new();
   mbcv_mat* out_retval = NULL;
-  int32_t rc = mbcv_geometry_getRotationMatrix2D(center_x, center_y, angle, scale, &out_retval, mbt_result_err(r));
+  int32_t rc = mbcv_geometry_getRotationMatrix2D(center_x, center_y, angle, scale, &out_retval, mbt_result_err(mbt_r));
   if (rc != 0) {
-    mbt_result_mark_failed(r);
-    return mbt_result_wrap(r);
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
   }
-  mbt_result_put_mat(r, 0, out_retval);
-  return mbt_result_wrap(r);
+  mbt_result_put_mat(mbt_r, 0, out_retval);
+  return mbt_result_wrap(mbt_r);
 }
 
 void* mbcv_mbt_geometry_getPerspectiveTransform(void* mb_src, void* mb_dst, int32_t solve_method) {
-  mbt_result* r = mbt_result_new();
+  mbt_result* mbt_r = mbt_result_new();
   mbcv_mat* out_retval = NULL;
-  int32_t rc = mbcv_geometry_getPerspectiveTransform(mbcv_mbt_mat_unwrap(mb_src), mbcv_mbt_mat_unwrap(mb_dst), solve_method, &out_retval, mbt_result_err(r));
+  int32_t rc = mbcv_geometry_getPerspectiveTransform(mbcv_mbt_mat_unwrap(mb_src), mbcv_mbt_mat_unwrap(mb_dst), solve_method, &out_retval, mbt_result_err(mbt_r));
   if (rc != 0) {
-    mbt_result_mark_failed(r);
-    return mbt_result_wrap(r);
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
   }
-  mbt_result_put_mat(r, 0, out_retval);
-  return mbt_result_wrap(r);
+  mbt_result_put_mat(mbt_r, 0, out_retval);
+  return mbt_result_wrap(mbt_r);
+}
+
+void* mbcv_mbt_geometry_invertAffineTransform(void* mb_m) {
+  mbt_result* mbt_r = mbt_result_new();
+  mbcv_mat* out_iM = NULL;
+  int32_t rc = mbcv_geometry_invertAffineTransform(mbcv_mbt_mat_unwrap(mb_m), &out_iM, mbt_result_err(mbt_r));
+  if (rc != 0) {
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
+  }
+  mbt_result_put_mat(mbt_r, 0, out_iM);
+  return mbt_result_wrap(mbt_r);
+}
+
+void* mbcv_mbt_geometry_isContourConvex(void* mb_contour) {
+  mbt_result* mbt_r = mbt_result_new();
+  int32_t out_retval = 0;
+  int32_t rc = mbcv_geometry_isContourConvex(mbcv_mbt_mat_unwrap(mb_contour), &out_retval, mbt_result_err(mbt_r));
+  if (rc != 0) {
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
+  }
+  mbt_result_put_i64(mbt_r, 0, (int64_t)out_retval);
+  return mbt_result_wrap(mbt_r);
+}
+
+void* mbcv_mbt_geometry_matchShapes(void* mb_contour1, void* mb_contour2, int32_t method_, double parameter) {
+  mbt_result* mbt_r = mbt_result_new();
+  double out_retval = 0;
+  int32_t rc = mbcv_geometry_matchShapes(mbcv_mbt_mat_unwrap(mb_contour1), mbcv_mbt_mat_unwrap(mb_contour2), method_, parameter, &out_retval, mbt_result_err(mbt_r));
+  if (rc != 0) {
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
+  }
+  mbt_result_put_f64(mbt_r, 0, (double)out_retval);
+  return mbt_result_wrap(mbt_r);
 }
 
 void* mbcv_mbt_geometry_moments(void* mb_array, int32_t binary_image) {
-  mbt_result* r = mbt_result_new();
+  mbt_result* mbt_r = mbt_result_new();
   double out_retval[24] = {0};
-  int32_t rc = mbcv_geometry_moments(mbcv_mbt_mat_unwrap(mb_array), binary_image, out_retval, mbt_result_err(r));
+  int32_t rc = mbcv_geometry_moments(mbcv_mbt_mat_unwrap(mb_array), binary_image, out_retval, mbt_result_err(mbt_r));
   if (rc != 0) {
-    mbt_result_mark_failed(r);
-    return mbt_result_wrap(r);
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
   }
-  mbt_result_put_f64_array(r, 0, out_retval, 24);
-  return mbt_result_wrap(r);
+  mbt_result_put_f64_array(mbt_r, 0, out_retval, 24);
+  return mbt_result_wrap(mbt_r);
 }
 
 void* mbcv_mbt_geometry_minEnclosingCircle(void* mb_points) {
-  mbt_result* r = mbt_result_new();
+  mbt_result* mbt_r = mbt_result_new();
   double out_center_x = 0;
   double out_center_y = 0;
   float out_radius = 0;
-  int32_t rc = mbcv_geometry_minEnclosingCircle(mbcv_mbt_mat_unwrap(mb_points), &out_center_x, &out_center_y, &out_radius, mbt_result_err(r));
+  int32_t rc = mbcv_geometry_minEnclosingCircle(mbcv_mbt_mat_unwrap(mb_points), &out_center_x, &out_center_y, &out_radius, mbt_result_err(mbt_r));
   if (rc != 0) {
-    mbt_result_mark_failed(r);
-    return mbt_result_wrap(r);
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
   }
-  mbt_result_put_f64(r, 0, out_center_x);
-  mbt_result_put_f64(r, 1, out_center_y);
-  mbt_result_put_f64(r, 2, (double)out_radius);
-  return mbt_result_wrap(r);
+  mbt_result_put_f64(mbt_r, 0, out_center_x);
+  mbt_result_put_f64(mbt_r, 1, out_center_y);
+  mbt_result_put_f64(mbt_r, 2, (double)out_radius);
+  return mbt_result_wrap(mbt_r);
+}
+
+void* mbcv_mbt_geometry_minEnclosingConvexPolygon(void* mb_points, int32_t k) {
+  mbt_result* mbt_r = mbt_result_new();
+  double out_retval = 0;
+  mbcv_mat* out_polygon = NULL;
+  int32_t rc = mbcv_geometry_minEnclosingConvexPolygon(mbcv_mbt_mat_unwrap(mb_points), k, &out_retval, &out_polygon, mbt_result_err(mbt_r));
+  if (rc != 0) {
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
+  }
+  mbt_result_put_f64(mbt_r, 0, (double)out_retval);
+  mbt_result_put_mat(mbt_r, 1, out_polygon);
+  return mbt_result_wrap(mbt_r);
+}
+
+void* mbcv_mbt_geometry_minEnclosingTriangle(void* mb_points) {
+  mbt_result* mbt_r = mbt_result_new();
+  double out_retval = 0;
+  mbcv_mat* out_triangle = NULL;
+  int32_t rc = mbcv_geometry_minEnclosingTriangle(mbcv_mbt_mat_unwrap(mb_points), &out_retval, &out_triangle, mbt_result_err(mbt_r));
+  if (rc != 0) {
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
+  }
+  mbt_result_put_f64(mbt_r, 0, (double)out_retval);
+  mbt_result_put_mat(mbt_r, 1, out_triangle);
+  return mbt_result_wrap(mbt_r);
+}
+
+void* mbcv_mbt_geometry_pointPolygonTest(void* mb_contour, double pt_x, double pt_y, int32_t measure_dist) {
+  mbt_result* mbt_r = mbt_result_new();
+  double out_retval = 0;
+  int32_t rc = mbcv_geometry_pointPolygonTest(mbcv_mbt_mat_unwrap(mb_contour), pt_x, pt_y, measure_dist, &out_retval, mbt_result_err(mbt_r));
+  if (rc != 0) {
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
+  }
+  mbt_result_put_f64(mbt_r, 0, (double)out_retval);
+  return mbt_result_wrap(mbt_r);
 }

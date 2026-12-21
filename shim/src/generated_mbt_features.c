@@ -5,14 +5,16 @@
 #include <stdint.h>
 #include <stdlib.h>
 
+int32_t mbcv_features_goodFeaturesToTrack(const mbcv_mat* image, int32_t max_corners, double quality_level, double min_distance, const mbcv_mat* mask, int32_t block_size, int32_t use_harris_detector, double k, mbcv_mat** out_corners, mbcv_error* err);
+
 void* mbcv_mbt_features_goodFeaturesToTrack(void* mb_image, int32_t max_corners, double quality_level, double min_distance, void* mb_mask, int32_t block_size, int32_t use_harris_detector, double k) {
-  mbt_result* r = mbt_result_new();
+  mbt_result* mbt_r = mbt_result_new();
   mbcv_mat* out_corners = NULL;
-  int32_t rc = mbcv_features_goodFeaturesToTrack(mbcv_mbt_mat_unwrap(mb_image), max_corners, quality_level, min_distance, mbcv_mbt_mat_unwrap(mb_mask), block_size, use_harris_detector, k, &out_corners, mbt_result_err(r));
+  int32_t rc = mbcv_features_goodFeaturesToTrack(mbcv_mbt_mat_unwrap(mb_image), max_corners, quality_level, min_distance, mbcv_mbt_mat_unwrap(mb_mask), block_size, use_harris_detector, k, &out_corners, mbt_result_err(mbt_r));
   if (rc != 0) {
-    mbt_result_mark_failed(r);
-    return mbt_result_wrap(r);
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
   }
-  mbt_result_put_mat(r, 0, out_corners);
-  return mbt_result_wrap(r);
+  mbt_result_put_mat(mbt_r, 0, out_corners);
+  return mbt_result_wrap(mbt_r);
 }

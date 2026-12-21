@@ -76,6 +76,21 @@ def _return_ctype(out: dict[str, Any], entry: dict[str, Any]) -> str:
     return base._cpp_return_ctype(out)
 
 
+def _shim_prototype(entry: dict[str, Any], storage: str = "ptr") -> str:
+    sym = entry["shim_symbol"]
+    is_method = bool(entry.get("is_method"))
+    cls = entry.get("owner_class") or entry.get("factory_class")
+    params: list[str] = []
+    if is_method:
+        params.append(f"mbcv_{cls}* self" if storage == "value" else f"const mbcv_{cls}* self")
+    for inp in entry["inputs"]:
+        params += _shim_in_params(inp)
+    for out in entry["outputs"]:
+        params += _shim_out_params(out)
+    params.append("mbcv_error* err")
+    return f"int32_t {sym}({', '.join(params)});"
+
+
 def _emit_shim_fn(entry: dict[str, Any], storage: str = "ptr") -> str:
     sym = entry["shim_symbol"]
     inputs = entry["inputs"]
@@ -356,7 +371,7 @@ def _emit_adapter_fn(entry: dict[str, Any]) -> str:
         params += _adapter_in_params(inp)
     sig_params = ", ".join(params) if params else "void"
 
-    lines: list[str] = [f"void* {sym}({sig_params}) {{", "  mbt_result* r = mbt_result_new();"]
+    lines: list[str] = [f"void* {sym}({sig_params}) {{", "  mbt_result* mbt_r = mbt_result_new();"]
     for out in outputs:
         name, kind = out["name"], out["kind"]
         if kind == "ptr":
@@ -404,7 +419,7 @@ def _emit_adapter_fn(entry: dict[str, Any]) -> str:
             label = inp["label"]
             lines.append(f"  size_t {label}_len = 0;")
             lines.append(f"  char* {label} = mbcv_mbt_string_to_utf8(mb_{label}, &{label}_len);")
-            lines.append(f'  if (!{label}) {{ mbt_result_set_error(r, -1, "failed to convert string argument {label} to UTF-8"); return mbt_result_wrap(r); }}')
+            lines.append(f'  if (!{label}) {{ mbt_result_set_error(mbt_r, -1, "failed to convert string argument {label} to UTF-8"); return mbt_result_wrap(mbt_r); }}')
             call_args += [f"(const uint8_t*){label}", f"{label}_len"]
             free_lines.append(f"  free({label});")
         else:
@@ -425,68 +440,68 @@ def _emit_adapter_fn(entry: dict[str, Any]) -> str:
             call_args.append(f"out_{name}")
         else:
             call_args.append(f"&out_{name}")
-    call_args.append("mbt_result_err(r)")
+    call_args.append("mbt_result_err(mbt_r)")
     lines.append(f"  int32_t rc = {shim}({', '.join(call_args)});")
     lines += free_lines
     lines.append("  if (rc != 0) {")
-    lines.append("    mbt_result_mark_failed(r);")
-    lines.append("    return mbt_result_wrap(r);")
+    lines.append("    mbt_result_mark_failed(mbt_r);")
+    lines.append("    return mbt_result_wrap(mbt_r);")
     lines.append("  }")
     slot = 0
     for out in outputs:
         name, kind = out["name"], out["kind"]
         if kind == "ptr":
-            lines.append(f"  mbt_result_put_object(r, {slot}, out_{name}, mbcv_{entry['module']}_{cls}_delete);")
+            lines.append(f"  mbt_result_put_object(mbt_r, {slot}, out_{name}, mbcv_{entry['module']}_{cls}_delete);")
             slot += 1
         elif kind == "mat":
-            lines.append(f"  mbt_result_put_mat(r, {slot}, out_{name});")
+            lines.append(f"  mbt_result_put_mat(mbt_r, {slot}, out_{name});")
             slot += 1
         elif kind == "mat_array":
-            lines.append(f"  mbt_result_put_mat_array(r, {slot}, out_{name});")
+            lines.append(f"  mbt_result_put_mat_array(mbt_r, {slot}, out_{name});")
             slot += 1
         elif kind == "keypoints":
-            lines.append(f"  mbt_result_put_keypoint_array(r, {slot}, out_{name});")
+            lines.append(f"  mbt_result_put_keypoint_array(mbt_r, {slot}, out_{name});")
             slot += 1
         elif kind == "points":
-            lines.append(f"  mbt_result_put_point_array(r, {slot}, out_{name});")
+            lines.append(f"  mbt_result_put_point_array(mbt_r, {slot}, out_{name});")
             slot += 1
         elif kind == "contours":
-            lines.append(f"  mbt_result_put_contours_array(r, {slot}, out_{name});")
+            lines.append(f"  mbt_result_put_contours_array(mbt_r, {slot}, out_{name});")
             slot += 1
         elif kind == "bytes":
-            lines.append(f"  mbt_result_put_bytes(r, {slot}, out_{name}_data, out_{name}_len);")
+            lines.append(f"  mbt_result_put_bytes(mbt_r, {slot}, out_{name}_data, out_{name}_len);")
             slot += 1
         elif kind == "string":
-            lines.append(f"  mbt_result_put_string(r, {slot}, (char*)out_{name}_data, out_{name}_len);")
+            lines.append(f"  mbt_result_put_string(mbt_r, {slot}, (char*)out_{name}_data, out_{name}_len);")
             slot += 1
         elif kind in ("double", "float"):
-            lines.append(f"  mbt_result_put_f64(r, {slot}, (double)out_{name});")
+            lines.append(f"  mbt_result_put_f64(mbt_r, {slot}, (double)out_{name});")
             slot += 1
         elif kind in ("int", "bool"):
-            lines.append(f"  mbt_result_put_i64(r, {slot}, (int64_t)out_{name});")
+            lines.append(f"  mbt_result_put_i64(mbt_r, {slot}, (int64_t)out_{name});")
             slot += 1
         elif kind == "point":
-            lines.append(f"  mbt_result_put_i64(r, {slot}, (int64_t)out_{name}_x);")
-            lines.append(f"  mbt_result_put_i64(r, {slot + 1}, (int64_t)out_{name}_y);")
+            lines.append(f"  mbt_result_put_i64(mbt_r, {slot}, (int64_t)out_{name}_x);")
+            lines.append(f"  mbt_result_put_i64(mbt_r, {slot + 1}, (int64_t)out_{name}_y);")
             slot += 2
         elif kind == "size":
-            lines.append(f"  mbt_result_put_i64(r, {slot}, (int64_t)out_{name}_w);")
-            lines.append(f"  mbt_result_put_i64(r, {slot + 1}, (int64_t)out_{name}_h);")
+            lines.append(f"  mbt_result_put_i64(mbt_r, {slot}, (int64_t)out_{name}_w);")
+            lines.append(f"  mbt_result_put_i64(mbt_r, {slot + 1}, (int64_t)out_{name}_h);")
             slot += 2
         elif kind == "point2f":
-            lines.append(f"  mbt_result_put_f64(r, {slot}, out_{name}_x);")
-            lines.append(f"  mbt_result_put_f64(r, {slot + 1}, out_{name}_y);")
+            lines.append(f"  mbt_result_put_f64(mbt_r, {slot}, out_{name}_x);")
+            lines.append(f"  mbt_result_put_f64(mbt_r, {slot + 1}, out_{name}_y);")
             slot += 2
         elif kind == "rect":
             for j, sfx in enumerate(("x", "y", "w", "h")):
-                lines.append(f"  mbt_result_put_i64(r, {slot + j}, (int64_t)out_{name}_{sfx});")
+                lines.append(f"  mbt_result_put_i64(mbt_r, {slot + j}, (int64_t)out_{name}_{sfx});")
             slot += 4
         elif kind == "moments":
-            lines.append(f"  mbt_result_put_f64_array(r, {slot}, out_{name}, 24);")
+            lines.append(f"  mbt_result_put_f64_array(mbt_r, {slot}, out_{name}, 24);")
             slot += 1
         else:
             raise ValueError(f"unsupported class output kind {kind!r}")
-    lines.append("  return mbt_result_wrap(r);")
+    lines.append("  return mbt_result_wrap(mbt_r);")
     lines.append("}")
     return "\n".join(lines)
 
@@ -499,9 +514,22 @@ def emit_class_adapter(
     constructors: list[dict[str, Any]] | None = None,
 ) -> None:
     chunks = [HEADER, '#include "mbcv_mbt_support.h"', '#include "mbcv.h"', "", "#include <stdint.h>", ""]
+    storage_map: dict[str, str] = {c["name"]: c.get("storage", "ptr") for c in classes}
     for cls in classes:
+        chunks.append(f"typedef struct mbcv_{cls['name']} mbcv_{cls['name']};")
         chunks.append(f"extern void mbcv_{module}_{cls['name']}_delete(void* p);")
     chunks.append("")
+    emitted: list[dict[str, Any]] = []
+    for cls in classes:
+        f = factories.get(cls["name"])
+        if f:
+            emitted.append(f)
+    emitted.extend(constructors or [])
+    emitted.extend(methods)
+    for entry in emitted:
+        chunks.append(_shim_prototype(entry, storage_map.get(entry.get("owner_class") or entry.get("factory_class"), "ptr")))
+    if emitted:
+        chunks.append("")
     for cls in classes:
         f = factories.get(cls["name"])
         if f:

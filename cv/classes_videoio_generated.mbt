@@ -23,6 +23,28 @@ fn expect_VideoCapture(res : RawResult) -> VideoCapture raise CvError {
 }
 
 ///|
+/// OpenCV VideoWriter 类句柄（由 cv::Ptr<cv::VideoWriter> 持有）。
+pub type VideoWriter
+
+///|
+#borrow(res)
+extern "C" fn raw_take_object_VideoWriter(res : RawResult, slot : Int) -> VideoWriter = "mbcv_mbt_result_take_object"
+
+///|
+fn expect_VideoWriter(res : RawResult) -> VideoWriter raise CvError {
+  if raw_result_status(res) != 0 {
+    fail_from(res)
+  }
+  if raw_result_kind(res, 0) != KIND_OBJECT {
+    raw_result_delete(res)
+    raise CvError(-1, "internal error: expected VideoWriter object slot", "ffi.expect_VideoWriter")
+  }
+  let obj = raw_take_object_VideoWriter(res, 0)
+  raw_result_delete(res)
+  obj
+}
+
+///|
 extern "C" fn raw_VideoCapture_new() -> RawResult = "mbcv_mbt_videoio_VideoCapture_new"
 
 ///|
@@ -51,6 +73,27 @@ extern "C" fn raw_VideoCapture_new_from_index(index : Int, api_preference : Int)
 pub fn VideoCapture::new_from_index(index : Int, api_preference? : Int = CAP_ANY) -> VideoCapture raise CvError {
   let res = raw_VideoCapture_new_from_index(index, api_preference)
   expect_VideoCapture(res)
+}
+
+///|
+extern "C" fn raw_VideoWriter_new() -> RawResult = "mbcv_mbt_videoio_VideoWriter_new"
+
+///|
+/// cv2.VideoWriter() -> <VideoWriter object>
+pub fn VideoWriter::new() -> VideoWriter raise CvError {
+  let res = raw_VideoWriter_new()
+  expect_VideoWriter(res)
+}
+
+///|
+#borrow(filename)
+extern "C" fn raw_VideoWriter_new_from_file(filename : String, fourcc : Int, fps : Double, frame_size_w : Int, frame_size_h : Int, is_color : Int) -> RawResult = "mbcv_mbt_videoio_VideoWriter_new_from_file"
+
+///|
+/// cv2.VideoWriter(filename, fourcc, fps, frameSize[, isColor]) -> <VideoWriter object>
+pub fn VideoWriter::new_from_file(filename : String, fourcc : Int, fps : Double, frame_size : Size, is_color? : Bool = true) -> VideoWriter raise CvError {
+  let res = raw_VideoWriter_new_from_file(filename, fourcc, fps, frame_size.width, frame_size.height, if is_color { 1 } else { 0 })
+  expect_VideoWriter(res)
 }
 
 ///|
@@ -128,4 +171,92 @@ extern "C" fn raw_VideoCapture_set(self : VideoCapture, prop_id : Int, value : D
 pub fn VideoCapture::set(self : VideoCapture, prop_id : Int, value : Double) -> Bool raise CvError {
   let res = raw_VideoCapture_set(self, prop_id, value)
   expect_bool(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_VideoCapture_get_backend_name(self : VideoCapture) -> RawResult = "mbcv_mbt_videoio_VideoCapture_getBackendName"
+
+///|
+/// cv2.getBackendName() -> retval
+pub fn VideoCapture::get_backend_name(self : VideoCapture) -> String raise CvError {
+  let res = raw_VideoCapture_get_backend_name(self)
+  expect_string(res)
+}
+
+///|
+#borrow(self, filename)
+extern "C" fn raw_VideoWriter_open(self : VideoWriter, filename : String, fourcc : Int, fps : Double, frame_size_w : Int, frame_size_h : Int, is_color : Int) -> RawResult = "mbcv_mbt_videoio_VideoWriter_open"
+
+///|
+/// cv2.open(filename, fourcc, fps, frameSize[, isColor]) -> retval
+pub fn VideoWriter::open(self : VideoWriter, filename : String, fourcc : Int, fps : Double, frame_size : Size, is_color? : Bool = true) -> Bool raise CvError {
+  let res = raw_VideoWriter_open(self, filename, fourcc, fps, frame_size.width, frame_size.height, if is_color { 1 } else { 0 })
+  expect_bool(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_VideoWriter_is_opened(self : VideoWriter) -> RawResult = "mbcv_mbt_videoio_VideoWriter_isOpened"
+
+///|
+/// cv2.isOpened() -> retval
+pub fn VideoWriter::is_opened(self : VideoWriter) -> Bool raise CvError {
+  let res = raw_VideoWriter_is_opened(self)
+  expect_bool(res)
+}
+
+///|
+#borrow(self, image)
+extern "C" fn raw_VideoWriter_write(self : VideoWriter, image : Mat) -> RawResult = "mbcv_mbt_videoio_VideoWriter_write"
+
+///|
+/// cv2.write(image) -> retval
+pub fn VideoWriter::write(self : VideoWriter, image : Mat) -> Bool raise CvError {
+  let res = raw_VideoWriter_write(self, image)
+  expect_bool(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_VideoWriter_get(self : VideoWriter, prop_id : Int) -> RawResult = "mbcv_mbt_videoio_VideoWriter_get"
+
+///|
+/// cv2.get(propId) -> retval
+pub fn VideoWriter::get(self : VideoWriter, prop_id : Int) -> Double raise CvError {
+  let res = raw_VideoWriter_get(self, prop_id)
+  expect_f64(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_VideoWriter_set(self : VideoWriter, prop_id : Int, value : Double) -> RawResult = "mbcv_mbt_videoio_VideoWriter_set"
+
+///|
+/// cv2.set(propId, value) -> retval
+pub fn VideoWriter::set(self : VideoWriter, prop_id : Int, value : Double) -> Bool raise CvError {
+  let res = raw_VideoWriter_set(self, prop_id, value)
+  expect_bool(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_VideoWriter_release(self : VideoWriter) -> RawResult = "mbcv_mbt_videoio_VideoWriter_release"
+
+///|
+/// cv2.release() -> None
+pub fn VideoWriter::release(self : VideoWriter) -> Unit raise CvError {
+  let res = raw_VideoWriter_release(self)
+  expect_unit(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_VideoWriter_get_backend_name(self : VideoWriter) -> RawResult = "mbcv_mbt_videoio_VideoWriter_getBackendName"
+
+///|
+/// cv2.getBackendName() -> retval
+pub fn VideoWriter::get_backend_name(self : VideoWriter) -> String raise CvError {
+  let res = raw_VideoWriter_get_backend_name(self)
+  expect_string(res)
 }

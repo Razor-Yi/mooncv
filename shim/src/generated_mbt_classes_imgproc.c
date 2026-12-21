@@ -4,96 +4,170 @@
 
 #include <stdint.h>
 
+typedef struct mbcv_CLAHE mbcv_CLAHE;
 extern void mbcv_imgproc_CLAHE_delete(void* p);
 
+int32_t mbcv_imgproc_createCLAHE(double clip_limit, void** out_retval, mbcv_error* err);
+int32_t mbcv_imgproc_CLAHE_apply(const mbcv_CLAHE* self, const mbcv_mat* src, mbcv_mat** out_dst, mbcv_error* err);
+int32_t mbcv_imgproc_CLAHE_setClipLimit(const mbcv_CLAHE* self, double clip_limit, mbcv_error* err);
+int32_t mbcv_imgproc_CLAHE_getClipLimit(const mbcv_CLAHE* self, double* out_retval, mbcv_error* err);
+int32_t mbcv_imgproc_CLAHE_setTilesGridSize(const mbcv_CLAHE* self, int32_t tile_grid_size_w, int32_t tile_grid_size_h, mbcv_error* err);
+int32_t mbcv_imgproc_CLAHE_getTilesGridSize(const mbcv_CLAHE* self, int32_t* out_retval_w, int32_t* out_retval_h, mbcv_error* err);
+int32_t mbcv_imgproc_CLAHE_setBitShift(const mbcv_CLAHE* self, int32_t bit_shift, mbcv_error* err);
+int32_t mbcv_imgproc_CLAHE_getBitShift(const mbcv_CLAHE* self, int32_t* out_retval, mbcv_error* err);
+int32_t mbcv_imgproc_CLAHE_clear(const mbcv_CLAHE* self, mbcv_error* err);
+int32_t mbcv_imgproc_CLAHE_empty(const mbcv_CLAHE* self, int32_t* out_retval, mbcv_error* err);
+int32_t mbcv_imgproc_CLAHE_collectGarbage(const mbcv_CLAHE* self, mbcv_error* err);
+int32_t mbcv_imgproc_CLAHE_getDefaultName(const mbcv_CLAHE* self, uint8_t** out_retval_data, size_t* out_retval_len, mbcv_error* err);
+int32_t mbcv_imgproc_CLAHE_save(const mbcv_CLAHE* self, const uint8_t* filename, size_t filename_len, mbcv_error* err);
+
 void* mbcv_mbt_imgproc_createCLAHE(double clip_limit) {
-  mbt_result* r = mbt_result_new();
+  mbt_result* mbt_r = mbt_result_new();
   void* out_retval = NULL;
-  int32_t rc = mbcv_imgproc_createCLAHE(clip_limit, &out_retval, mbt_result_err(r));
+  int32_t rc = mbcv_imgproc_createCLAHE(clip_limit, &out_retval, mbt_result_err(mbt_r));
   if (rc != 0) {
-    mbt_result_mark_failed(r);
-    return mbt_result_wrap(r);
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
   }
-  mbt_result_put_object(r, 0, out_retval, mbcv_imgproc_CLAHE_delete);
-  return mbt_result_wrap(r);
+  mbt_result_put_object(mbt_r, 0, out_retval, mbcv_imgproc_CLAHE_delete);
+  return mbt_result_wrap(mbt_r);
 }
 
 void* mbcv_mbt_imgproc_CLAHE_apply(void* mb_self, void* mb_src) {
-  mbt_result* r = mbt_result_new();
+  mbt_result* mbt_r = mbt_result_new();
   mbcv_mat* out_dst = NULL;
-  int32_t rc = mbcv_imgproc_CLAHE_apply(mbcv_mbt_class_unwrap(mb_self), mbcv_mbt_mat_unwrap(mb_src), &out_dst, mbt_result_err(r));
+  int32_t rc = mbcv_imgproc_CLAHE_apply(mbcv_mbt_class_unwrap(mb_self), mbcv_mbt_mat_unwrap(mb_src), &out_dst, mbt_result_err(mbt_r));
   if (rc != 0) {
-    mbt_result_mark_failed(r);
-    return mbt_result_wrap(r);
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
   }
-  mbt_result_put_mat(r, 0, out_dst);
-  return mbt_result_wrap(r);
+  mbt_result_put_mat(mbt_r, 0, out_dst);
+  return mbt_result_wrap(mbt_r);
 }
 
 void* mbcv_mbt_imgproc_CLAHE_setClipLimit(void* mb_self, double clip_limit) {
-  mbt_result* r = mbt_result_new();
-  int32_t rc = mbcv_imgproc_CLAHE_setClipLimit(mbcv_mbt_class_unwrap(mb_self), clip_limit, mbt_result_err(r));
+  mbt_result* mbt_r = mbt_result_new();
+  int32_t rc = mbcv_imgproc_CLAHE_setClipLimit(mbcv_mbt_class_unwrap(mb_self), clip_limit, mbt_result_err(mbt_r));
   if (rc != 0) {
-    mbt_result_mark_failed(r);
-    return mbt_result_wrap(r);
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
   }
-  return mbt_result_wrap(r);
+  return mbt_result_wrap(mbt_r);
 }
 
 void* mbcv_mbt_imgproc_CLAHE_getClipLimit(void* mb_self) {
-  mbt_result* r = mbt_result_new();
+  mbt_result* mbt_r = mbt_result_new();
   double out_retval = 0;
-  int32_t rc = mbcv_imgproc_CLAHE_getClipLimit(mbcv_mbt_class_unwrap(mb_self), &out_retval, mbt_result_err(r));
+  int32_t rc = mbcv_imgproc_CLAHE_getClipLimit(mbcv_mbt_class_unwrap(mb_self), &out_retval, mbt_result_err(mbt_r));
   if (rc != 0) {
-    mbt_result_mark_failed(r);
-    return mbt_result_wrap(r);
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
   }
-  mbt_result_put_f64(r, 0, (double)out_retval);
-  return mbt_result_wrap(r);
+  mbt_result_put_f64(mbt_r, 0, (double)out_retval);
+  return mbt_result_wrap(mbt_r);
 }
 
 void* mbcv_mbt_imgproc_CLAHE_setTilesGridSize(void* mb_self, int32_t tile_grid_size_w, int32_t tile_grid_size_h) {
-  mbt_result* r = mbt_result_new();
-  int32_t rc = mbcv_imgproc_CLAHE_setTilesGridSize(mbcv_mbt_class_unwrap(mb_self), tile_grid_size_w, tile_grid_size_h, mbt_result_err(r));
+  mbt_result* mbt_r = mbt_result_new();
+  int32_t rc = mbcv_imgproc_CLAHE_setTilesGridSize(mbcv_mbt_class_unwrap(mb_self), tile_grid_size_w, tile_grid_size_h, mbt_result_err(mbt_r));
   if (rc != 0) {
-    mbt_result_mark_failed(r);
-    return mbt_result_wrap(r);
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
   }
-  return mbt_result_wrap(r);
+  return mbt_result_wrap(mbt_r);
 }
 
 void* mbcv_mbt_imgproc_CLAHE_getTilesGridSize(void* mb_self) {
-  mbt_result* r = mbt_result_new();
+  mbt_result* mbt_r = mbt_result_new();
   int32_t out_retval_w = 0;
   int32_t out_retval_h = 0;
-  int32_t rc = mbcv_imgproc_CLAHE_getTilesGridSize(mbcv_mbt_class_unwrap(mb_self), &out_retval_w, &out_retval_h, mbt_result_err(r));
+  int32_t rc = mbcv_imgproc_CLAHE_getTilesGridSize(mbcv_mbt_class_unwrap(mb_self), &out_retval_w, &out_retval_h, mbt_result_err(mbt_r));
   if (rc != 0) {
-    mbt_result_mark_failed(r);
-    return mbt_result_wrap(r);
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
   }
-  mbt_result_put_i64(r, 0, (int64_t)out_retval_w);
-  mbt_result_put_i64(r, 1, (int64_t)out_retval_h);
-  return mbt_result_wrap(r);
+  mbt_result_put_i64(mbt_r, 0, (int64_t)out_retval_w);
+  mbt_result_put_i64(mbt_r, 1, (int64_t)out_retval_h);
+  return mbt_result_wrap(mbt_r);
 }
 
 void* mbcv_mbt_imgproc_CLAHE_setBitShift(void* mb_self, int32_t bit_shift) {
-  mbt_result* r = mbt_result_new();
-  int32_t rc = mbcv_imgproc_CLAHE_setBitShift(mbcv_mbt_class_unwrap(mb_self), bit_shift, mbt_result_err(r));
+  mbt_result* mbt_r = mbt_result_new();
+  int32_t rc = mbcv_imgproc_CLAHE_setBitShift(mbcv_mbt_class_unwrap(mb_self), bit_shift, mbt_result_err(mbt_r));
   if (rc != 0) {
-    mbt_result_mark_failed(r);
-    return mbt_result_wrap(r);
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
   }
-  return mbt_result_wrap(r);
+  return mbt_result_wrap(mbt_r);
 }
 
 void* mbcv_mbt_imgproc_CLAHE_getBitShift(void* mb_self) {
-  mbt_result* r = mbt_result_new();
+  mbt_result* mbt_r = mbt_result_new();
   int32_t out_retval = 0;
-  int32_t rc = mbcv_imgproc_CLAHE_getBitShift(mbcv_mbt_class_unwrap(mb_self), &out_retval, mbt_result_err(r));
+  int32_t rc = mbcv_imgproc_CLAHE_getBitShift(mbcv_mbt_class_unwrap(mb_self), &out_retval, mbt_result_err(mbt_r));
   if (rc != 0) {
-    mbt_result_mark_failed(r);
-    return mbt_result_wrap(r);
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
   }
-  mbt_result_put_i64(r, 0, (int64_t)out_retval);
-  return mbt_result_wrap(r);
+  mbt_result_put_i64(mbt_r, 0, (int64_t)out_retval);
+  return mbt_result_wrap(mbt_r);
+}
+
+void* mbcv_mbt_imgproc_CLAHE_clear(void* mb_self) {
+  mbt_result* mbt_r = mbt_result_new();
+  int32_t rc = mbcv_imgproc_CLAHE_clear(mbcv_mbt_class_unwrap(mb_self), mbt_result_err(mbt_r));
+  if (rc != 0) {
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
+  }
+  return mbt_result_wrap(mbt_r);
+}
+
+void* mbcv_mbt_imgproc_CLAHE_empty(void* mb_self) {
+  mbt_result* mbt_r = mbt_result_new();
+  int32_t out_retval = 0;
+  int32_t rc = mbcv_imgproc_CLAHE_empty(mbcv_mbt_class_unwrap(mb_self), &out_retval, mbt_result_err(mbt_r));
+  if (rc != 0) {
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
+  }
+  mbt_result_put_i64(mbt_r, 0, (int64_t)out_retval);
+  return mbt_result_wrap(mbt_r);
+}
+
+void* mbcv_mbt_imgproc_CLAHE_collectGarbage(void* mb_self) {
+  mbt_result* mbt_r = mbt_result_new();
+  int32_t rc = mbcv_imgproc_CLAHE_collectGarbage(mbcv_mbt_class_unwrap(mb_self), mbt_result_err(mbt_r));
+  if (rc != 0) {
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
+  }
+  return mbt_result_wrap(mbt_r);
+}
+
+void* mbcv_mbt_imgproc_CLAHE_getDefaultName(void* mb_self) {
+  mbt_result* mbt_r = mbt_result_new();
+  uint8_t* out_retval_data = NULL;
+  size_t out_retval_len = 0;
+  int32_t rc = mbcv_imgproc_CLAHE_getDefaultName(mbcv_mbt_class_unwrap(mb_self), &out_retval_data, &out_retval_len, mbt_result_err(mbt_r));
+  if (rc != 0) {
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
+  }
+  mbt_result_put_string(mbt_r, 0, (char*)out_retval_data, out_retval_len);
+  return mbt_result_wrap(mbt_r);
+}
+
+void* mbcv_mbt_imgproc_CLAHE_save(void* mb_self, void* mb_filename) {
+  mbt_result* mbt_r = mbt_result_new();
+  size_t filename_len = 0;
+  char* filename = mbcv_mbt_string_to_utf8(mb_filename, &filename_len);
+  if (!filename) { mbt_result_set_error(mbt_r, -1, "failed to convert string argument filename to UTF-8"); return mbt_result_wrap(mbt_r); }
+  int32_t rc = mbcv_imgproc_CLAHE_save(mbcv_mbt_class_unwrap(mb_self), (const uint8_t*)filename, filename_len, mbt_result_err(mbt_r));
+  free(filename);
+  if (rc != 0) {
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
+  }
+  return mbt_result_wrap(mbt_r);
 }

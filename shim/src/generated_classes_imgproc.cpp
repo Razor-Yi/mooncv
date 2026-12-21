@@ -86,4 +86,55 @@ int32_t mbcv_imgproc_CLAHE_getBitShift(const mbcv_CLAHE* self, int32_t* out_retv
   });
 }
 
+int32_t mbcv_imgproc_CLAHE_clear(const mbcv_CLAHE* self, mbcv_error* err) {
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_imgproc_CLAHE_clear", "self must not be NULL");
+    self->ptr->clear();
+  });
+}
+
+int32_t mbcv_imgproc_CLAHE_empty(const mbcv_CLAHE* self, int32_t* out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_imgproc_CLAHE_empty", "self must not be NULL");
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_imgproc_CLAHE_empty", "out_retval must not be NULL");
+    bool retval = self->ptr->empty();
+    *out_retval = retval ? 1 : 0;
+  });
+}
+
+int32_t mbcv_imgproc_CLAHE_collectGarbage(const mbcv_CLAHE* self, mbcv_error* err) {
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_imgproc_CLAHE_collectGarbage", "self must not be NULL");
+    self->ptr->collectGarbage();
+  });
+}
+
+int32_t mbcv_imgproc_CLAHE_getDefaultName(const mbcv_CLAHE* self, uint8_t** out_retval_data, size_t* out_retval_len, mbcv_error* err) {
+  if (out_retval_data) *out_retval_data = nullptr;
+  if (out_retval_len) *out_retval_len = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_imgproc_CLAHE_getDefaultName", "self must not be NULL");
+    if (!out_retval_data || !out_retval_len) mbcv_detail::bad_arg("mbcv_imgproc_CLAHE_getDefaultName", "out_retval pointers must not be NULL");
+    std::string retval = self->ptr->getDefaultName();
+    if (!retval.empty()) {
+      const size_t n = retval.size();
+      uint8_t* b = static_cast<uint8_t*>(std::malloc(n));
+      if (!b) mbcv_detail::bad_arg("mbcv_imgproc_CLAHE_getDefaultName", "out of memory for string output");
+      std::memcpy(b, retval.data(), n);
+      *out_retval_data = b;
+      *out_retval_len = n;
+    }
+  });
+}
+
+int32_t mbcv_imgproc_CLAHE_save(const mbcv_CLAHE* self, const uint8_t* filename, size_t filename_len, mbcv_error* err) {
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_imgproc_CLAHE_save", "self must not be NULL");
+    if (!filename && filename_len != 0) mbcv_detail::bad_arg("mbcv_imgproc_CLAHE_save", "filename must not be NULL");
+    std::string filename_s(reinterpret_cast<const char*>(filename), filename_len);
+    self->ptr->save(filename_s);
+  });
+}
+
 }  // extern "C"

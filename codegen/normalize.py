@@ -80,7 +80,7 @@ OUTPUT_ARG_TYPES: dict[str, tuple[str, str]] = {
 }
 
 # Functions whose bool return value means success/failure rather than a result value.
-BOOL_SUCCESS_FUNCS = {"imwrite", "imencode"}
+BOOL_SUCCESS_FUNCS = {"imwrite", "imencode", "imwritemulti"}
 
 # Tuple of output kinds -> (MoonBit return type, guard helper in cv/ffi.mbt)
 RETURN_SHAPES: dict[tuple[str, ...], tuple[str, str]] = {
@@ -156,8 +156,16 @@ def _clean_label(name: str, overrides_renames: dict[str, str], used: set[str]) -
 
 
 def _format_float_literal(s: str) -> str:
+    if s.startswith("."):
+        s = "0" + s
+    elif s.startswith("+."):
+        s = "+0" + s[1:]
+    elif s.startswith("-."):
+        s = "-0" + s[1:]
     if "." not in s and "e" not in s and "E" not in s:
         return s + ".0"
+    if s.endswith("."):
+        return s + "0"
     return s
 
 
@@ -190,7 +198,7 @@ def _parse_default(
         return None
     if _FLOAT_RE.match(raw):
         if kind in ("double", "float"):
-            return {"kind": "literal", "value": raw}
+            return {"kind": "literal", "value": _format_float_literal(raw)}
         return None
     m = _IDENT_RE.match(raw)
     if m:

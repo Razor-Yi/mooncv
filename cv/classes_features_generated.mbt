@@ -45,6 +45,50 @@ fn expect_SIFT(res : RawResult) -> SIFT raise CvError {
 }
 
 ///|
+/// OpenCV GFTTDetector 类句柄（由 cv::Ptr<cv::GFTTDetector> 持有）。
+pub type GFTTDetector
+
+///|
+#borrow(res)
+extern "C" fn raw_take_object_GFTTDetector(res : RawResult, slot : Int) -> GFTTDetector = "mbcv_mbt_result_take_object"
+
+///|
+fn expect_GFTTDetector(res : RawResult) -> GFTTDetector raise CvError {
+  if raw_result_status(res) != 0 {
+    fail_from(res)
+  }
+  if raw_result_kind(res, 0) != KIND_OBJECT {
+    raw_result_delete(res)
+    raise CvError(-1, "internal error: expected GFTTDetector object slot", "ffi.expect_GFTTDetector")
+  }
+  let obj = raw_take_object_GFTTDetector(res, 0)
+  raw_result_delete(res)
+  obj
+}
+
+///|
+/// OpenCV MSER 类句柄（由 cv::Ptr<cv::MSER> 持有）。
+pub type MSER
+
+///|
+#borrow(res)
+extern "C" fn raw_take_object_MSER(res : RawResult, slot : Int) -> MSER = "mbcv_mbt_result_take_object"
+
+///|
+fn expect_MSER(res : RawResult) -> MSER raise CvError {
+  if raw_result_status(res) != 0 {
+    fail_from(res)
+  }
+  if raw_result_kind(res, 0) != KIND_OBJECT {
+    raw_result_delete(res)
+    raise CvError(-1, "internal error: expected MSER object slot", "ffi.expect_MSER")
+  }
+  let obj = raw_take_object_MSER(res, 0)
+  raw_result_delete(res)
+  obj
+}
+
+///|
 extern "C" fn raw_orb_create(nfeatures : Int, scale_factor : Float, nlevels : Int, edge_threshold : Int, first_level : Int, wta_k : Int) -> RawResult = "mbcv_mbt_features_ORB_create"
 
 ///|
@@ -65,6 +109,26 @@ pub fn sift_create(nfeatures? : Int = 0, n_octave_layers? : Int = 3, contrast_th
 }
 
 ///|
+extern "C" fn raw_gftt_detector_create(max_corners : Int, quality_level : Double, min_distance : Double, block_size : Int, use_harris_detector : Int, k : Double) -> RawResult = "mbcv_mbt_features_GFTTDetector_create"
+
+///|
+/// cv2.GFTTDetector_create([, maxCorners[, qualityLevel[, minDistance[, blockSize[, useHarrisDetector[, k]]]]]]) -> retval
+pub fn gftt_detector_create(max_corners? : Int = 1000, quality_level? : Double = 0.01, min_distance? : Double = 1.0, block_size? : Int = 3, use_harris_detector? : Bool = false, k? : Double = 0.04) -> GFTTDetector raise CvError {
+  let res = raw_gftt_detector_create(max_corners, quality_level, min_distance, block_size, if use_harris_detector { 1 } else { 0 }, k)
+  expect_GFTTDetector(res)
+}
+
+///|
+extern "C" fn raw_mser_create(delta : Int, min_area : Int, max_area : Int, max_variation : Double, min_diversity : Double, max_evolution : Int, area_threshold : Double, min_margin : Double, edge_blur_size : Int) -> RawResult = "mbcv_mbt_features_MSER_create"
+
+///|
+/// cv2.MSER_create([, delta[, min_area[, max_area[, max_variation[, min_diversity[, max_evolution[, area_threshold[, min_margin[, edge_blur_size]]]]]]]]]) -> retval
+pub fn mser_create(delta? : Int = 5, min_area? : Int = 60, max_area? : Int = 14400, max_variation? : Double = 0.25, min_diversity? : Double = 0.2, max_evolution? : Int = 200, area_threshold? : Double = 1.01, min_margin? : Double = 0.003, edge_blur_size? : Int = 5) -> MSER raise CvError {
+  let res = raw_mser_create(delta, min_area, max_area, max_variation, min_diversity, max_evolution, area_threshold, min_margin, edge_blur_size)
+  expect_MSER(res)
+}
+
+///|
 #borrow(self, image, mask)
 extern "C" fn raw_ORB_detect_and_compute(self : ORB, image : Mat, mask : Mat, use_provided_keypoints : Int) -> RawResult = "mbcv_mbt_features_ORB_detectAndCompute"
 
@@ -73,6 +137,21 @@ extern "C" fn raw_ORB_detect_and_compute(self : ORB, image : Mat, mask : Mat, us
 pub fn ORB::detect_and_compute(self : ORB, image : Mat, mask : Mat, use_provided_keypoints? : Bool = false) -> (Array[KeyPoint], Mat) raise CvError {
   let res = raw_ORB_detect_and_compute(self, image, mask, if use_provided_keypoints { 1 } else { 0 })
   expect_keypoints_mat(res)
+}
+
+///|
+#borrow(self, image, mask)
+extern "C" fn raw_ORB_detect(self : ORB, image : Mat, mask : Mat) -> RawResult = "mbcv_mbt_features_ORB_detect"
+
+///|
+/// cv2.detect(image[, mask]) -> keypoints
+pub fn ORB::detect(self : ORB, image : Mat, mask? : Mat) -> Array[KeyPoint] raise CvError {
+  let mask_arg = match mask {
+    Some(m) => m
+    None => empty_mat()
+  }
+  let res = raw_ORB_detect(self, image, mask_arg)
+  expect_keypoints(res)
 }
 
 ///|
@@ -97,6 +176,61 @@ extern "C" fn raw_ORB_get_default_name(self : ORB) -> RawResult = "mbcv_mbt_feat
 pub fn ORB::get_default_name(self : ORB) -> String raise CvError {
   let res = raw_ORB_get_default_name(self)
   expect_string(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_ORB_descriptor_size(self : ORB) -> RawResult = "mbcv_mbt_features_ORB_descriptorSize"
+
+///|
+/// cv2.descriptorSize() -> retval
+pub fn ORB::descriptor_size(self : ORB) -> Int raise CvError {
+  let res = raw_ORB_descriptor_size(self)
+  expect_int(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_ORB_descriptor_type(self : ORB) -> RawResult = "mbcv_mbt_features_ORB_descriptorType"
+
+///|
+/// cv2.descriptorType() -> retval
+pub fn ORB::descriptor_type(self : ORB) -> Int raise CvError {
+  let res = raw_ORB_descriptor_type(self)
+  expect_int(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_ORB_default_norm(self : ORB) -> RawResult = "mbcv_mbt_features_ORB_defaultNorm"
+
+///|
+/// cv2.defaultNorm() -> retval
+pub fn ORB::default_norm(self : ORB) -> Int raise CvError {
+  let res = raw_ORB_default_norm(self)
+  expect_int(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_ORB_clear(self : ORB) -> RawResult = "mbcv_mbt_features_ORB_clear"
+
+///|
+/// cv2.clear() -> None
+pub fn ORB::clear(self : ORB) -> Unit raise CvError {
+  let res = raw_ORB_clear(self)
+  expect_unit(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_ORB_empty(self : ORB) -> RawResult = "mbcv_mbt_features_ORB_empty"
+
+///|
+/// cv2.empty() -> retval
+pub fn ORB::empty(self : ORB) -> Bool raise CvError {
+  let res = raw_ORB_empty(self)
+  expect_bool(res)
 }
 
 ///|
@@ -287,6 +421,21 @@ pub fn SIFT::detect_and_compute(self : SIFT, image : Mat, mask : Mat, use_provid
 }
 
 ///|
+#borrow(self, image, mask)
+extern "C" fn raw_SIFT_detect(self : SIFT, image : Mat, mask : Mat) -> RawResult = "mbcv_mbt_features_SIFT_detect"
+
+///|
+/// cv2.detect(image[, mask]) -> keypoints
+pub fn SIFT::detect(self : SIFT, image : Mat, mask? : Mat) -> Array[KeyPoint] raise CvError {
+  let mask_arg = match mask {
+    Some(m) => m
+    None => empty_mat()
+  }
+  let res = raw_SIFT_detect(self, image, mask_arg)
+  expect_keypoints(res)
+}
+
+///|
 #borrow(self, image, keypoints_in)
 extern "C" fn raw_SIFT_compute(self : SIFT, image : Mat, keypoints_in : KeyPointList) -> RawResult = "mbcv_mbt_features_SIFT_compute"
 
@@ -308,6 +457,61 @@ extern "C" fn raw_SIFT_get_default_name(self : SIFT) -> RawResult = "mbcv_mbt_fe
 pub fn SIFT::get_default_name(self : SIFT) -> String raise CvError {
   let res = raw_SIFT_get_default_name(self)
   expect_string(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_SIFT_descriptor_size(self : SIFT) -> RawResult = "mbcv_mbt_features_SIFT_descriptorSize"
+
+///|
+/// cv2.descriptorSize() -> retval
+pub fn SIFT::descriptor_size(self : SIFT) -> Int raise CvError {
+  let res = raw_SIFT_descriptor_size(self)
+  expect_int(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_SIFT_descriptor_type(self : SIFT) -> RawResult = "mbcv_mbt_features_SIFT_descriptorType"
+
+///|
+/// cv2.descriptorType() -> retval
+pub fn SIFT::descriptor_type(self : SIFT) -> Int raise CvError {
+  let res = raw_SIFT_descriptor_type(self)
+  expect_int(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_SIFT_default_norm(self : SIFT) -> RawResult = "mbcv_mbt_features_SIFT_defaultNorm"
+
+///|
+/// cv2.defaultNorm() -> retval
+pub fn SIFT::default_norm(self : SIFT) -> Int raise CvError {
+  let res = raw_SIFT_default_norm(self)
+  expect_int(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_SIFT_clear(self : SIFT) -> RawResult = "mbcv_mbt_features_SIFT_clear"
+
+///|
+/// cv2.clear() -> None
+pub fn SIFT::clear(self : SIFT) -> Unit raise CvError {
+  let res = raw_SIFT_clear(self)
+  expect_unit(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_SIFT_empty(self : SIFT) -> RawResult = "mbcv_mbt_features_SIFT_empty"
+
+///|
+/// cv2.empty() -> retval
+pub fn SIFT::empty(self : SIFT) -> Bool raise CvError {
+  let res = raw_SIFT_empty(self)
+  expect_bool(res)
 }
 
 ///|
@@ -418,4 +622,467 @@ extern "C" fn raw_SIFT_get_sigma(self : SIFT) -> RawResult = "mbcv_mbt_features_
 pub fn SIFT::get_sigma(self : SIFT) -> Double raise CvError {
   let res = raw_SIFT_get_sigma(self)
   expect_f64(res)
+}
+
+///|
+#borrow(self, image, mask)
+extern "C" fn raw_GFTTDetector_detect(self : GFTTDetector, image : Mat, mask : Mat) -> RawResult = "mbcv_mbt_features_GFTTDetector_detect"
+
+///|
+/// cv2.detect(image[, mask]) -> keypoints
+pub fn GFTTDetector::detect(self : GFTTDetector, image : Mat, mask? : Mat) -> Array[KeyPoint] raise CvError {
+  let mask_arg = match mask {
+    Some(m) => m
+    None => empty_mat()
+  }
+  let res = raw_GFTTDetector_detect(self, image, mask_arg)
+  expect_keypoints(res)
+}
+
+///|
+#borrow(self, image, mask)
+extern "C" fn raw_GFTTDetector_detect_and_compute(self : GFTTDetector, image : Mat, mask : Mat, use_provided_keypoints : Int) -> RawResult = "mbcv_mbt_features_GFTTDetector_detectAndCompute"
+
+///|
+/// cv2.detectAndCompute(image, mask[, descriptors[, useProvidedKeypoints]]) -> keypoints, descriptors
+pub fn GFTTDetector::detect_and_compute(self : GFTTDetector, image : Mat, mask : Mat, use_provided_keypoints? : Bool = false) -> (Array[KeyPoint], Mat) raise CvError {
+  let res = raw_GFTTDetector_detect_and_compute(self, image, mask, if use_provided_keypoints { 1 } else { 0 })
+  expect_keypoints_mat(res)
+}
+
+///|
+#borrow(self, image, keypoints_in)
+extern "C" fn raw_GFTTDetector_compute(self : GFTTDetector, image : Mat, keypoints_in : KeyPointList) -> RawResult = "mbcv_mbt_features_GFTTDetector_compute"
+
+///|
+/// cv2.compute(image, keypoints[, descriptors]) -> keypoints, descriptors
+pub fn GFTTDetector::compute(self : GFTTDetector, image : Mat, keypoints_in : Array[KeyPoint]) -> (Array[KeyPoint], Mat) raise CvError {
+  let keypoints_in_list = build_keypoint_list(keypoints_in)
+  let res = raw_GFTTDetector_compute(self, image, keypoints_in_list)
+  free_keypoint_list(keypoints_in_list)
+  expect_keypoints_mat(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_GFTTDetector_descriptor_size(self : GFTTDetector) -> RawResult = "mbcv_mbt_features_GFTTDetector_descriptorSize"
+
+///|
+/// cv2.descriptorSize() -> retval
+pub fn GFTTDetector::descriptor_size(self : GFTTDetector) -> Int raise CvError {
+  let res = raw_GFTTDetector_descriptor_size(self)
+  expect_int(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_GFTTDetector_descriptor_type(self : GFTTDetector) -> RawResult = "mbcv_mbt_features_GFTTDetector_descriptorType"
+
+///|
+/// cv2.descriptorType() -> retval
+pub fn GFTTDetector::descriptor_type(self : GFTTDetector) -> Int raise CvError {
+  let res = raw_GFTTDetector_descriptor_type(self)
+  expect_int(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_GFTTDetector_default_norm(self : GFTTDetector) -> RawResult = "mbcv_mbt_features_GFTTDetector_defaultNorm"
+
+///|
+/// cv2.defaultNorm() -> retval
+pub fn GFTTDetector::default_norm(self : GFTTDetector) -> Int raise CvError {
+  let res = raw_GFTTDetector_default_norm(self)
+  expect_int(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_GFTTDetector_get_max_features(self : GFTTDetector) -> RawResult = "mbcv_mbt_features_GFTTDetector_getMaxFeatures"
+
+///|
+/// cv2.getMaxFeatures() -> retval
+pub fn GFTTDetector::get_max_features(self : GFTTDetector) -> Int raise CvError {
+  let res = raw_GFTTDetector_get_max_features(self)
+  expect_int(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_GFTTDetector_set_max_features(self : GFTTDetector, max_features : Int) -> RawResult = "mbcv_mbt_features_GFTTDetector_setMaxFeatures"
+
+///|
+/// cv2.setMaxFeatures(maxFeatures) -> None
+pub fn GFTTDetector::set_max_features(self : GFTTDetector, max_features : Int) -> Unit raise CvError {
+  let res = raw_GFTTDetector_set_max_features(self, max_features)
+  expect_unit(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_GFTTDetector_get_quality_level(self : GFTTDetector) -> RawResult = "mbcv_mbt_features_GFTTDetector_getQualityLevel"
+
+///|
+/// cv2.getQualityLevel() -> retval
+pub fn GFTTDetector::get_quality_level(self : GFTTDetector) -> Double raise CvError {
+  let res = raw_GFTTDetector_get_quality_level(self)
+  expect_f64(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_GFTTDetector_set_quality_level(self : GFTTDetector, qlevel : Double) -> RawResult = "mbcv_mbt_features_GFTTDetector_setQualityLevel"
+
+///|
+/// cv2.setQualityLevel(qlevel) -> None
+pub fn GFTTDetector::set_quality_level(self : GFTTDetector, qlevel : Double) -> Unit raise CvError {
+  let res = raw_GFTTDetector_set_quality_level(self, qlevel)
+  expect_unit(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_GFTTDetector_get_min_distance(self : GFTTDetector) -> RawResult = "mbcv_mbt_features_GFTTDetector_getMinDistance"
+
+///|
+/// cv2.getMinDistance() -> retval
+pub fn GFTTDetector::get_min_distance(self : GFTTDetector) -> Double raise CvError {
+  let res = raw_GFTTDetector_get_min_distance(self)
+  expect_f64(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_GFTTDetector_set_min_distance(self : GFTTDetector, min_distance : Double) -> RawResult = "mbcv_mbt_features_GFTTDetector_setMinDistance"
+
+///|
+/// cv2.setMinDistance(minDistance) -> None
+pub fn GFTTDetector::set_min_distance(self : GFTTDetector, min_distance : Double) -> Unit raise CvError {
+  let res = raw_GFTTDetector_set_min_distance(self, min_distance)
+  expect_unit(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_GFTTDetector_get_block_size(self : GFTTDetector) -> RawResult = "mbcv_mbt_features_GFTTDetector_getBlockSize"
+
+///|
+/// cv2.getBlockSize() -> retval
+pub fn GFTTDetector::get_block_size(self : GFTTDetector) -> Int raise CvError {
+  let res = raw_GFTTDetector_get_block_size(self)
+  expect_int(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_GFTTDetector_set_block_size(self : GFTTDetector, block_size : Int) -> RawResult = "mbcv_mbt_features_GFTTDetector_setBlockSize"
+
+///|
+/// cv2.setBlockSize(blockSize) -> None
+pub fn GFTTDetector::set_block_size(self : GFTTDetector, block_size : Int) -> Unit raise CvError {
+  let res = raw_GFTTDetector_set_block_size(self, block_size)
+  expect_unit(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_GFTTDetector_get_harris_detector(self : GFTTDetector) -> RawResult = "mbcv_mbt_features_GFTTDetector_getHarrisDetector"
+
+///|
+/// cv2.getHarrisDetector() -> retval
+pub fn GFTTDetector::get_harris_detector(self : GFTTDetector) -> Bool raise CvError {
+  let res = raw_GFTTDetector_get_harris_detector(self)
+  expect_bool(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_GFTTDetector_set_harris_detector(self : GFTTDetector, val : Int) -> RawResult = "mbcv_mbt_features_GFTTDetector_setHarrisDetector"
+
+///|
+/// cv2.setHarrisDetector(val) -> None
+pub fn GFTTDetector::set_harris_detector(self : GFTTDetector, val : Bool) -> Unit raise CvError {
+  let res = raw_GFTTDetector_set_harris_detector(self, if val { 1 } else { 0 })
+  expect_unit(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_GFTTDetector_get_k(self : GFTTDetector) -> RawResult = "mbcv_mbt_features_GFTTDetector_getK"
+
+///|
+/// cv2.getK() -> retval
+pub fn GFTTDetector::get_k(self : GFTTDetector) -> Double raise CvError {
+  let res = raw_GFTTDetector_get_k(self)
+  expect_f64(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_GFTTDetector_set_k(self : GFTTDetector, k : Double) -> RawResult = "mbcv_mbt_features_GFTTDetector_setK"
+
+///|
+/// cv2.setK(k) -> None
+pub fn GFTTDetector::set_k(self : GFTTDetector, k : Double) -> Unit raise CvError {
+  let res = raw_GFTTDetector_set_k(self, k)
+  expect_unit(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_GFTTDetector_get_gradient_size(self : GFTTDetector) -> RawResult = "mbcv_mbt_features_GFTTDetector_getGradientSize"
+
+///|
+/// cv2.getGradientSize() -> retval
+pub fn GFTTDetector::get_gradient_size(self : GFTTDetector) -> Int raise CvError {
+  let res = raw_GFTTDetector_get_gradient_size(self)
+  expect_int(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_GFTTDetector_set_gradient_size(self : GFTTDetector, gradient_size_ : Int) -> RawResult = "mbcv_mbt_features_GFTTDetector_setGradientSize"
+
+///|
+/// cv2.setGradientSize(gradientSize_) -> None
+pub fn GFTTDetector::set_gradient_size(self : GFTTDetector, gradient_size_ : Int) -> Unit raise CvError {
+  let res = raw_GFTTDetector_set_gradient_size(self, gradient_size_)
+  expect_unit(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_GFTTDetector_clear(self : GFTTDetector) -> RawResult = "mbcv_mbt_features_GFTTDetector_clear"
+
+///|
+/// cv2.clear() -> None
+pub fn GFTTDetector::clear(self : GFTTDetector) -> Unit raise CvError {
+  let res = raw_GFTTDetector_clear(self)
+  expect_unit(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_GFTTDetector_empty(self : GFTTDetector) -> RawResult = "mbcv_mbt_features_GFTTDetector_empty"
+
+///|
+/// cv2.empty() -> retval
+pub fn GFTTDetector::empty(self : GFTTDetector) -> Bool raise CvError {
+  let res = raw_GFTTDetector_empty(self)
+  expect_bool(res)
+}
+
+///|
+#borrow(self, image, mask)
+extern "C" fn raw_MSER_detect(self : MSER, image : Mat, mask : Mat) -> RawResult = "mbcv_mbt_features_MSER_detect"
+
+///|
+/// cv2.detect(image[, mask]) -> keypoints
+pub fn MSER::detect(self : MSER, image : Mat, mask? : Mat) -> Array[KeyPoint] raise CvError {
+  let mask_arg = match mask {
+    Some(m) => m
+    None => empty_mat()
+  }
+  let res = raw_MSER_detect(self, image, mask_arg)
+  expect_keypoints(res)
+}
+
+///|
+#borrow(self, image, keypoints_in)
+extern "C" fn raw_MSER_compute(self : MSER, image : Mat, keypoints_in : KeyPointList) -> RawResult = "mbcv_mbt_features_MSER_compute"
+
+///|
+/// cv2.compute(image, keypoints[, descriptors]) -> keypoints, descriptors
+pub fn MSER::compute(self : MSER, image : Mat, keypoints_in : Array[KeyPoint]) -> (Array[KeyPoint], Mat) raise CvError {
+  let keypoints_in_list = build_keypoint_list(keypoints_in)
+  let res = raw_MSER_compute(self, image, keypoints_in_list)
+  free_keypoint_list(keypoints_in_list)
+  expect_keypoints_mat(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_MSER_descriptor_size(self : MSER) -> RawResult = "mbcv_mbt_features_MSER_descriptorSize"
+
+///|
+/// cv2.descriptorSize() -> retval
+pub fn MSER::descriptor_size(self : MSER) -> Int raise CvError {
+  let res = raw_MSER_descriptor_size(self)
+  expect_int(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_MSER_descriptor_type(self : MSER) -> RawResult = "mbcv_mbt_features_MSER_descriptorType"
+
+///|
+/// cv2.descriptorType() -> retval
+pub fn MSER::descriptor_type(self : MSER) -> Int raise CvError {
+  let res = raw_MSER_descriptor_type(self)
+  expect_int(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_MSER_default_norm(self : MSER) -> RawResult = "mbcv_mbt_features_MSER_defaultNorm"
+
+///|
+/// cv2.defaultNorm() -> retval
+pub fn MSER::default_norm(self : MSER) -> Int raise CvError {
+  let res = raw_MSER_default_norm(self)
+  expect_int(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_MSER_get_delta(self : MSER) -> RawResult = "mbcv_mbt_features_MSER_getDelta"
+
+///|
+/// cv2.getDelta() -> retval
+pub fn MSER::get_delta(self : MSER) -> Int raise CvError {
+  let res = raw_MSER_get_delta(self)
+  expect_int(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_MSER_set_delta(self : MSER, delta : Int) -> RawResult = "mbcv_mbt_features_MSER_setDelta"
+
+///|
+/// cv2.setDelta(delta) -> None
+pub fn MSER::set_delta(self : MSER, delta : Int) -> Unit raise CvError {
+  let res = raw_MSER_set_delta(self, delta)
+  expect_unit(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_MSER_get_min_area(self : MSER) -> RawResult = "mbcv_mbt_features_MSER_getMinArea"
+
+///|
+/// cv2.getMinArea() -> retval
+pub fn MSER::get_min_area(self : MSER) -> Int raise CvError {
+  let res = raw_MSER_get_min_area(self)
+  expect_int(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_MSER_set_min_area(self : MSER, min_area : Int) -> RawResult = "mbcv_mbt_features_MSER_setMinArea"
+
+///|
+/// cv2.setMinArea(minArea) -> None
+pub fn MSER::set_min_area(self : MSER, min_area : Int) -> Unit raise CvError {
+  let res = raw_MSER_set_min_area(self, min_area)
+  expect_unit(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_MSER_get_max_area(self : MSER) -> RawResult = "mbcv_mbt_features_MSER_getMaxArea"
+
+///|
+/// cv2.getMaxArea() -> retval
+pub fn MSER::get_max_area(self : MSER) -> Int raise CvError {
+  let res = raw_MSER_get_max_area(self)
+  expect_int(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_MSER_set_max_area(self : MSER, max_area : Int) -> RawResult = "mbcv_mbt_features_MSER_setMaxArea"
+
+///|
+/// cv2.setMaxArea(maxArea) -> None
+pub fn MSER::set_max_area(self : MSER, max_area : Int) -> Unit raise CvError {
+  let res = raw_MSER_set_max_area(self, max_area)
+  expect_unit(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_MSER_get_max_variation(self : MSER) -> RawResult = "mbcv_mbt_features_MSER_getMaxVariation"
+
+///|
+/// cv2.getMaxVariation() -> retval
+pub fn MSER::get_max_variation(self : MSER) -> Double raise CvError {
+  let res = raw_MSER_get_max_variation(self)
+  expect_f64(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_MSER_set_max_variation(self : MSER, max_variation : Double) -> RawResult = "mbcv_mbt_features_MSER_setMaxVariation"
+
+///|
+/// cv2.setMaxVariation(maxVariation) -> None
+pub fn MSER::set_max_variation(self : MSER, max_variation : Double) -> Unit raise CvError {
+  let res = raw_MSER_set_max_variation(self, max_variation)
+  expect_unit(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_MSER_get_min_diversity(self : MSER) -> RawResult = "mbcv_mbt_features_MSER_getMinDiversity"
+
+///|
+/// cv2.getMinDiversity() -> retval
+pub fn MSER::get_min_diversity(self : MSER) -> Double raise CvError {
+  let res = raw_MSER_get_min_diversity(self)
+  expect_f64(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_MSER_set_min_diversity(self : MSER, min_diversity : Double) -> RawResult = "mbcv_mbt_features_MSER_setMinDiversity"
+
+///|
+/// cv2.setMinDiversity(minDiversity) -> None
+pub fn MSER::set_min_diversity(self : MSER, min_diversity : Double) -> Unit raise CvError {
+  let res = raw_MSER_set_min_diversity(self, min_diversity)
+  expect_unit(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_MSER_get_pass2_only(self : MSER) -> RawResult = "mbcv_mbt_features_MSER_getPass2Only"
+
+///|
+/// cv2.getPass2Only() -> retval
+pub fn MSER::get_pass2_only(self : MSER) -> Bool raise CvError {
+  let res = raw_MSER_get_pass2_only(self)
+  expect_bool(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_MSER_set_pass2_only(self : MSER, f : Int) -> RawResult = "mbcv_mbt_features_MSER_setPass2Only"
+
+///|
+/// cv2.setPass2Only(f) -> None
+pub fn MSER::set_pass2_only(self : MSER, f : Bool) -> Unit raise CvError {
+  let res = raw_MSER_set_pass2_only(self, if f { 1 } else { 0 })
+  expect_unit(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_MSER_clear(self : MSER) -> RawResult = "mbcv_mbt_features_MSER_clear"
+
+///|
+/// cv2.clear() -> None
+pub fn MSER::clear(self : MSER) -> Unit raise CvError {
+  let res = raw_MSER_clear(self)
+  expect_unit(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_MSER_empty(self : MSER) -> RawResult = "mbcv_mbt_features_MSER_empty"
+
+///|
+/// cv2.empty() -> retval
+pub fn MSER::empty(self : MSER) -> Bool raise CvError {
+  let res = raw_MSER_empty(self)
+  expect_bool(res)
 }

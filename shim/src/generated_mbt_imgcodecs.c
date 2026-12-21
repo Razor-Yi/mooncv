@@ -5,61 +5,112 @@
 #include <stdint.h>
 #include <stdlib.h>
 
+int32_t mbcv_imgcodecs_imdecode(const mbcv_mat* buf, int32_t flags, mbcv_mat** out_retval, mbcv_error* err);
+int32_t mbcv_imgcodecs_haveImageReader(const uint8_t* filename, size_t filename_len, int32_t* out_retval, mbcv_error* err);
+int32_t mbcv_imgcodecs_haveImageWriter(const uint8_t* filename, size_t filename_len, int32_t* out_retval, mbcv_error* err);
+int32_t mbcv_imgcodecs_imwritemulti(const uint8_t* filename, size_t filename_len, const mbcv_mat_array* img, const mbcv_int_array* params, mbcv_error* err);
+
 void* mbcv_mbt_imgcodecs_imread(void* mb_filename, int32_t flags) {
-  mbt_result* r = mbt_result_new();
+  mbt_result* mbt_r = mbt_result_new();
   mbcv_mat* out_retval = NULL;
   size_t filename_len = 0;
   char* filename = mbcv_mbt_string_to_utf8(mb_filename, &filename_len);
-  if (!filename) { mbt_result_set_error(r, -1, "failed to convert string argument filename to UTF-8"); return mbt_result_wrap(r); }
-  int32_t rc = mbcv_imgcodecs_imread((const uint8_t*)filename, filename_len, flags, &out_retval, mbt_result_err(r));
+  if (!filename) { mbt_result_set_error(mbt_r, -1, "failed to convert string argument filename to UTF-8"); return mbt_result_wrap(mbt_r); }
+  int32_t rc = mbcv_imgcodecs_imread((const uint8_t*)filename, filename_len, flags, &out_retval, mbt_result_err(mbt_r));
   free(filename);
   if (rc != 0) {
-    mbt_result_mark_failed(r);
-    return mbt_result_wrap(r);
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
   }
-  mbt_result_put_mat(r, 0, out_retval);
-  return mbt_result_wrap(r);
+  mbt_result_put_mat(mbt_r, 0, out_retval);
+  return mbt_result_wrap(mbt_r);
 }
 
 void* mbcv_mbt_imgcodecs_imwrite(void* mb_filename, void* mb_img, void* mb_params) {
-  mbt_result* r = mbt_result_new();
+  mbt_result* mbt_r = mbt_result_new();
   size_t filename_len = 0;
   char* filename = mbcv_mbt_string_to_utf8(mb_filename, &filename_len);
-  if (!filename) { mbt_result_set_error(r, -1, "failed to convert string argument filename to UTF-8"); return mbt_result_wrap(r); }
-  int32_t rc = mbcv_imgcodecs_imwrite((const uint8_t*)filename, filename_len, mbcv_mbt_mat_unwrap(mb_img), mbcv_mbt_int_list_unwrap(mb_params), mbt_result_err(r));
+  if (!filename) { mbt_result_set_error(mbt_r, -1, "failed to convert string argument filename to UTF-8"); return mbt_result_wrap(mbt_r); }
+  int32_t rc = mbcv_imgcodecs_imwrite((const uint8_t*)filename, filename_len, mbcv_mbt_mat_unwrap(mb_img), mbcv_mbt_int_list_unwrap(mb_params), mbt_result_err(mbt_r));
   free(filename);
   if (rc != 0) {
-    mbt_result_mark_failed(r);
-    return mbt_result_wrap(r);
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
   }
-  return mbt_result_wrap(r);
+  return mbt_result_wrap(mbt_r);
 }
 
 void* mbcv_mbt_imgcodecs_imencode(void* mb_ext, void* mb_img, void* mb_params) {
-  mbt_result* r = mbt_result_new();
+  mbt_result* mbt_r = mbt_result_new();
   uint8_t* out_buf_data = NULL;
   size_t out_buf_len = 0;
   size_t ext_len = 0;
   char* ext = mbcv_mbt_string_to_utf8(mb_ext, &ext_len);
-  if (!ext) { mbt_result_set_error(r, -1, "failed to convert string argument ext to UTF-8"); return mbt_result_wrap(r); }
-  int32_t rc = mbcv_imgcodecs_imencode((const uint8_t*)ext, ext_len, mbcv_mbt_mat_unwrap(mb_img), mbcv_mbt_int_list_unwrap(mb_params), &out_buf_data, &out_buf_len, mbt_result_err(r));
+  if (!ext) { mbt_result_set_error(mbt_r, -1, "failed to convert string argument ext to UTF-8"); return mbt_result_wrap(mbt_r); }
+  int32_t rc = mbcv_imgcodecs_imencode((const uint8_t*)ext, ext_len, mbcv_mbt_mat_unwrap(mb_img), mbcv_mbt_int_list_unwrap(mb_params), &out_buf_data, &out_buf_len, mbt_result_err(mbt_r));
   free(ext);
   if (rc != 0) {
-    mbt_result_mark_failed(r);
-    return mbt_result_wrap(r);
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
   }
-  mbt_result_put_bytes(r, 0, out_buf_data, out_buf_len);
-  return mbt_result_wrap(r);
+  mbt_result_put_bytes(mbt_r, 0, out_buf_data, out_buf_len);
+  return mbt_result_wrap(mbt_r);
 }
 
 void* mbcv_mbt_imgcodecs_imdecode(void* mb_buf, int32_t flags) {
-  mbt_result* r = mbt_result_new();
+  mbt_result* mbt_r = mbt_result_new();
   mbcv_mat* out_retval = NULL;
-  int32_t rc = mbcv_imgcodecs_imdecode(mbcv_mbt_mat_unwrap(mb_buf), flags, &out_retval, mbt_result_err(r));
+  int32_t rc = mbcv_imgcodecs_imdecode(mbcv_mbt_mat_unwrap(mb_buf), flags, &out_retval, mbt_result_err(mbt_r));
   if (rc != 0) {
-    mbt_result_mark_failed(r);
-    return mbt_result_wrap(r);
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
   }
-  mbt_result_put_mat(r, 0, out_retval);
-  return mbt_result_wrap(r);
+  mbt_result_put_mat(mbt_r, 0, out_retval);
+  return mbt_result_wrap(mbt_r);
+}
+
+void* mbcv_mbt_imgcodecs_haveImageReader(void* mb_filename) {
+  mbt_result* mbt_r = mbt_result_new();
+  int32_t out_retval = 0;
+  size_t filename_len = 0;
+  char* filename = mbcv_mbt_string_to_utf8(mb_filename, &filename_len);
+  if (!filename) { mbt_result_set_error(mbt_r, -1, "failed to convert string argument filename to UTF-8"); return mbt_result_wrap(mbt_r); }
+  int32_t rc = mbcv_imgcodecs_haveImageReader((const uint8_t*)filename, filename_len, &out_retval, mbt_result_err(mbt_r));
+  free(filename);
+  if (rc != 0) {
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
+  }
+  mbt_result_put_i64(mbt_r, 0, (int64_t)out_retval);
+  return mbt_result_wrap(mbt_r);
+}
+
+void* mbcv_mbt_imgcodecs_haveImageWriter(void* mb_filename) {
+  mbt_result* mbt_r = mbt_result_new();
+  int32_t out_retval = 0;
+  size_t filename_len = 0;
+  char* filename = mbcv_mbt_string_to_utf8(mb_filename, &filename_len);
+  if (!filename) { mbt_result_set_error(mbt_r, -1, "failed to convert string argument filename to UTF-8"); return mbt_result_wrap(mbt_r); }
+  int32_t rc = mbcv_imgcodecs_haveImageWriter((const uint8_t*)filename, filename_len, &out_retval, mbt_result_err(mbt_r));
+  free(filename);
+  if (rc != 0) {
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
+  }
+  mbt_result_put_i64(mbt_r, 0, (int64_t)out_retval);
+  return mbt_result_wrap(mbt_r);
+}
+
+void* mbcv_mbt_imgcodecs_imwritemulti(void* mb_filename, void* mb_img, void* mb_params) {
+  mbt_result* mbt_r = mbt_result_new();
+  size_t filename_len = 0;
+  char* filename = mbcv_mbt_string_to_utf8(mb_filename, &filename_len);
+  if (!filename) { mbt_result_set_error(mbt_r, -1, "failed to convert string argument filename to UTF-8"); return mbt_result_wrap(mbt_r); }
+  int32_t rc = mbcv_imgcodecs_imwritemulti((const uint8_t*)filename, filename_len, mbcv_mbt_mat_list_unwrap(mb_img), mbcv_mbt_int_list_unwrap(mb_params), mbt_result_err(mbt_r));
+  free(filename);
+  if (rc != 0) {
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
+  }
+  return mbt_result_wrap(mbt_r);
 }

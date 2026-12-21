@@ -16,4 +16,36 @@ int32_t mbcv_imgcodecs_imdecode(const mbcv_mat* buf, int32_t flags, mbcv_mat** o
   });
 }
 
+int32_t mbcv_imgcodecs_haveImageReader(const uint8_t* filename, size_t filename_len, int32_t* out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_imgcodecs_haveImageReader", "out_retval must not be NULL");
+    if (!filename && filename_len != 0) mbcv_detail::bad_arg("mbcv_imgcodecs_haveImageReader", "filename must not be NULL");
+    std::string filename_s(reinterpret_cast<const char*>(filename), filename_len);
+    bool retval = cv::haveImageReader(filename_s);
+    *out_retval = retval ? 1 : 0;
+  });
+}
+
+int32_t mbcv_imgcodecs_haveImageWriter(const uint8_t* filename, size_t filename_len, int32_t* out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_imgcodecs_haveImageWriter", "out_retval must not be NULL");
+    if (!filename && filename_len != 0) mbcv_detail::bad_arg("mbcv_imgcodecs_haveImageWriter", "filename must not be NULL");
+    std::string filename_s(reinterpret_cast<const char*>(filename), filename_len);
+    bool retval = cv::haveImageWriter(filename_s);
+    *out_retval = retval ? 1 : 0;
+  });
+}
+
+int32_t mbcv_imgcodecs_imwritemulti(const uint8_t* filename, size_t filename_len, const mbcv_mat_array* img, const mbcv_int_array* params, mbcv_error* err) {
+  return mbcv_detail::guard(err, [&] {
+    if (!filename && filename_len != 0) mbcv_detail::bad_arg("mbcv_imgcodecs_imwritemulti", "filename must not be NULL");
+    std::string filename_s(reinterpret_cast<const char*>(filename), filename_len);
+    if (!img) mbcv_detail::bad_arg("mbcv_imgcodecs_imwritemulti", "img must not be NULL");
+    if (!params) mbcv_detail::bad_arg("mbcv_imgcodecs_imwritemulti", "params must not be NULL");
+    if (!cv::imwritemulti(filename_s, img->items, params->items)) mbcv_detail::bad_arg("mbcv_imgcodecs_imwritemulti", "imwritemulti returned false");
+  });
+}
+
 }  // extern "C"

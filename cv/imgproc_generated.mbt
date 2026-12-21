@@ -29,6 +29,27 @@ pub fn blur(src : Mat, ksize : Size) -> Mat raise CvError {
 }
 
 ///|
+/// cv2.boxFilter(src, ddepth, ksize[, dst[, anchor[, normalize[, borderType]]]]) -> dst
+pub fn box_filter(src : Mat, ddepth : Int, ksize : Size) -> Mat raise CvError {
+  let res = raw_box_filter(src, ddepth, ksize.width, ksize.height)
+  expect_mat(res)
+}
+
+///|
+/// cv2.sqrBoxFilter(src, ddepth, ksize[, dst[, anchor[, normalize[, borderType]]]]) -> dst
+pub fn sqr_box_filter(src : Mat, ddepth : Int, ksize : Size) -> Mat raise CvError {
+  let res = raw_sqr_box_filter(src, ddepth, ksize.width, ksize.height)
+  expect_mat(res)
+}
+
+///|
+/// cv2.sepFilter2D(src, ddepth, kernelX, kernelY[, dst[, anchor[, delta[, borderType]]]]) -> dst
+pub fn sep_filter2_d(src : Mat, ddepth : Int, kernel_x : Mat, kernel_y : Mat) -> Mat raise CvError {
+  let res = raw_sep_filter2_d(src, ddepth, kernel_x, kernel_y)
+  expect_mat(res)
+}
+
+///|
 /// cv2.medianBlur(src, ksize[, dst]) -> dst
 pub fn median_blur(src : Mat, ksize : Int) -> Mat raise CvError {
   let res = raw_median_blur(src, ksize)
@@ -39,6 +60,13 @@ pub fn median_blur(src : Mat, ksize : Int) -> Mat raise CvError {
 /// cv2.bilateralFilter(src, d, sigmaColor, sigmaSpace[, dst[, borderType]]) -> dst
 pub fn bilateral_filter(src : Mat, d : Int, sigma_color : Double, sigma_space : Double, border_type? : Int = BORDER_DEFAULT) -> Mat raise CvError {
   let res = raw_bilateral_filter(src, d, sigma_color, sigma_space, border_type)
+  expect_mat(res)
+}
+
+///|
+/// cv2.stackBlur(src, ksize[, dst]) -> dst
+pub fn stack_blur(src : Mat, ksize : Size) -> Mat raise CvError {
+  let res = raw_stack_blur(src, ksize.width, ksize.height)
   expect_mat(res)
 }
 
@@ -67,6 +95,13 @@ pub fn canny(image : Mat, threshold1 : Double, threshold2 : Double, aperture_siz
 /// cv2.Sobel(src, ddepth, dx, dy[, dst[, ksize[, scale[, delta[, borderType]]]]]) -> dst
 pub fn sobel(src : Mat, ddepth : Int, dx : Int, dy : Int, ksize? : Int = 3, scale? : Double = 1.0, delta? : Double = 0.0, border_type? : Int = BORDER_DEFAULT) -> Mat raise CvError {
   let res = raw_sobel(src, ddepth, dx, dy, ksize, scale, delta, border_type)
+  expect_mat(res)
+}
+
+///|
+/// cv2.Scharr(src, ddepth, dx, dy[, dst[, scale[, delta[, borderType]]]]) -> dst
+pub fn scharr(src : Mat, ddepth : Int, dx : Int, dy : Int, scale? : Double = 1.0, delta? : Double = 0.0, border_type? : Int = BORDER_DEFAULT) -> Mat raise CvError {
+  let res = raw_scharr(src, ddepth, dx, dy, scale, delta, border_type)
   expect_mat(res)
 }
 
@@ -106,6 +141,20 @@ pub fn get_structuring_element(shape : Int, ksize : Size) -> Mat raise CvError {
 }
 
 ///|
+/// cv2.getGaussianKernel(ksize, sigma[, ktype]) -> retval
+pub fn get_gaussian_kernel(ksize : Int, sigma : Double, ktype? : Int = CV_64F) -> Mat raise CvError {
+  let res = raw_get_gaussian_kernel(ksize, sigma, ktype)
+  expect_mat(res)
+}
+
+///|
+/// cv2.getGaborKernel(ksize, sigma, theta, lambd, gamma[, psi[, ktype]]) -> retval
+pub fn get_gabor_kernel(ksize : Size, sigma : Double, theta : Double, lambd : Double, gamma : Double) -> Mat raise CvError {
+  let res = raw_get_gabor_kernel(ksize.width, ksize.height, sigma, theta, lambd, gamma)
+  expect_mat(res)
+}
+
+///|
 /// cv2.equalizeHist(src[, dst]) -> dst
 pub fn equalize_hist(src : Mat) -> Mat raise CvError {
   let res = raw_equalize_hist(src)
@@ -123,6 +172,20 @@ pub fn warp_affine(src : Mat, m : Mat, dsize : Size, flags? : Int = INTER_LINEAR
 /// cv2.warpPerspective(src, M, dsize[, dst[, flags[, borderMode[, borderValue[, hint]]]]]) -> dst
 pub fn warp_perspective(src : Mat, m : Mat, dsize : Size, flags? : Int = INTER_LINEAR, border_mode? : Int = BORDER_CONSTANT) -> Mat raise CvError {
   let res = raw_warp_perspective(src, m, dsize.width, dsize.height, flags, border_mode)
+  expect_mat(res)
+}
+
+///|
+/// cv2.warpPolar(src, dsize, center, maxRadius, flags[, dst]) -> dst
+pub fn warp_polar(src : Mat, dsize : Size, center : Point2f, max_radius : Double, flags : Int) -> Mat raise CvError {
+  let res = raw_warp_polar(src, dsize.width, dsize.height, center.x, center.y, max_radius, flags)
+  expect_mat(res)
+}
+
+///|
+/// cv2.getRectSubPix(image, patchSize, center[, patch[, patchType]]) -> patch
+pub fn get_rect_sub_pix(image : Mat, patch_size : Size, center : Point2f, patch_type? : Int = -1) -> Mat raise CvError {
+  let res = raw_get_rect_sub_pix(image, patch_size.width, patch_size.height, center.x, center.y, patch_type)
   expect_mat(res)
 }
 
@@ -159,6 +222,48 @@ pub fn find_contours(image : Mat, mode : Int, method_ : Int) -> (Array[Mat], Mat
 }
 
 ///|
+/// cv2.findContoursLinkRuns(image[, contours[, hierarchy]]) -> contours, hierarchy
+pub fn find_contours_link_runs(image : Mat) -> (Array[Mat], Mat) raise CvError {
+  let res = raw_find_contours_link_runs(image)
+  expect_mat_array_mat(res)
+}
+
+///|
+/// cv2.connectedComponents(image[, labels[, connectivity[, ltype]]]) -> retval, labels
+pub fn connected_components(image : Mat, connectivity? : Int = 8, ltype? : Int = CV_32S) -> (Int, Mat) raise CvError {
+  let res = raw_connected_components(image, connectivity, ltype)
+  expect_int_mat(res)
+}
+
+///|
+/// cv2.distanceTransform(src, distanceType, maskSize[, dst[, dstType]]) -> dst
+pub fn distance_transform(src : Mat, distance_type : Int, mask_size : Int, dst_type? : Int = CV_32F) -> Mat raise CvError {
+  let res = raw_distance_transform(src, distance_type, mask_size, dst_type)
+  expect_mat(res)
+}
+
+///|
+/// cv2.integral(src[, sum[, sdepth]]) -> sum
+pub fn integral(src : Mat, sdepth? : Int = -1) -> Mat raise CvError {
+  let res = raw_integral(src, sdepth)
+  expect_mat(res)
+}
+
+///|
+/// cv2.pyrDown(src[, dst[, dstsize[, borderType]]]) -> dst
+pub fn pyr_down(src : Mat) -> Mat raise CvError {
+  let res = raw_pyr_down(src)
+  expect_mat(res)
+}
+
+///|
+/// cv2.pyrUp(src[, dst[, dstsize[, borderType]]]) -> dst
+pub fn pyr_up(src : Mat) -> Mat raise CvError {
+  let res = raw_pyr_up(src)
+  expect_mat(res)
+}
+
+///|
 /// cv2.calcHist(images, channels, mask, histSize, ranges[, hist[, accumulate]]) -> hist
 pub fn calc_hist(images : Array[Mat], channels : Array[Int], mask : Mat, hist_size : Array[Int], ranges : Array[Float], accumulate? : Bool = false) -> Mat raise CvError {
   let images_list = build_mat_list(images)
@@ -174,6 +279,26 @@ pub fn calc_hist(images : Array[Mat], channels : Array[Int], mask : Mat, hist_si
 }
 
 ///|
+/// cv2.calcBackProject(images, channels, hist, ranges, scale[, dst]) -> dst
+pub fn calc_back_project(images : Array[Mat], channels : Array[Int], hist : Mat, ranges : Array[Float], scale : Double) -> Mat raise CvError {
+  let images_list = build_mat_list(images)
+  let channels_list = build_int_list(channels)
+  let ranges_list = build_float_list(ranges)
+  let res = raw_calc_back_project(images_list, channels_list, hist, ranges_list, scale)
+  free_mat_list(images_list)
+  free_int_list(channels_list)
+  free_float_list(ranges_list)
+  expect_mat(res)
+}
+
+///|
+/// cv2.compareHist(H1, H2, method) -> retval
+pub fn compare_hist(h1 : Mat, h2 : Mat, method_ : Int) -> Double raise CvError {
+  let res = raw_compare_hist(h1, h2, method_)
+  expect_f64(res)
+}
+
+///|
 /// cv2.ellipse2Poly(center, axes, angle, arcStart, arcEnd, delta) -> pts
 pub fn ellipse2_poly(center : Point, axes : Size, angle : Int, arc_start : Int, arc_end : Int, delta : Int) -> Array[Point] raise CvError {
   let res = raw_ellipse2_poly(center.x, center.y, axes.width, axes.height, angle, arc_start, arc_end, delta)
@@ -185,4 +310,127 @@ pub fn ellipse2_poly(center : Point, axes : Size, angle : Int, arc_start : Int, 
 pub fn get_text_size(text : String, font_face : Int, font_scale : Double, thickness : Int) -> (Size, Int) raise CvError {
   let res = raw_get_text_size(text, font_face, font_scale, thickness)
   expect_size_int(res)
+}
+
+///|
+/// cv2.getFontScaleFromHeight(fontFace, pixelHeight[, thickness]) -> retval
+pub fn get_font_scale_from_height(font_face : Int, pixel_height : Int, thickness? : Int = 1) -> Double raise CvError {
+  let res = raw_get_font_scale_from_height(font_face, pixel_height, thickness)
+  expect_f64(res)
+}
+
+///|
+/// cv2.createHanningWindow(winSize, type[, dst]) -> dst
+pub fn create_hanning_window(win_size : Size, typ : Int) -> Mat raise CvError {
+  let res = raw_create_hanning_window(win_size.width, win_size.height, typ)
+  expect_mat(res)
+}
+
+///|
+/// cv2.applyColorMap(src, colormap[, dst]) -> dst
+pub fn apply_color_map(src : Mat, colormap : Int) -> Mat raise CvError {
+  let res = raw_apply_color_map(src, colormap)
+  expect_mat(res)
+}
+
+///|
+/// cv2.blendLinear(src1, src2, weights1, weights2[, dst]) -> dst
+pub fn blend_linear(src1 : Mat, src2 : Mat, weights1 : Mat, weights2 : Mat) -> Mat raise CvError {
+  let res = raw_blend_linear(src1, src2, weights1, weights2)
+  expect_mat(res)
+}
+
+///|
+/// cv2.alphaComposite(overlay, background[, dst[, op[, premultiplied]]]) -> dst
+pub fn alpha_composite(overlay : Mat, background : Mat, op? : Int = ALPHA_COMPOSITE_OVER, premultiplied? : Bool = false) -> Mat raise CvError {
+  let res = raw_alpha_composite(overlay, background, op, if premultiplied { 1 } else { 0 })
+  expect_mat(res)
+}
+
+///|
+/// cv2.demosaicing(src, code[, dst[, dstCn]]) -> dst
+pub fn demosaicing(src : Mat, code : Int, dst_cn? : Int = 0) -> Mat raise CvError {
+  let res = raw_demosaicing(src, code, dst_cn)
+  expect_mat(res)
+}
+
+///|
+/// cv2.cvtColorTwoPlane(src1, src2, code[, dst[, hint]]) -> dst
+pub fn cvt_color_two_plane(src1 : Mat, src2 : Mat, code : Int, hint? : Int = ALGO_HINT_DEFAULT) -> Mat raise CvError {
+  let res = raw_cvt_color_two_plane(src1, src2, code, hint)
+  expect_mat(res)
+}
+
+///|
+/// cv2.cornerHarris(src, blockSize, ksize, k[, dst[, borderType]]) -> dst
+pub fn corner_harris(src : Mat, block_size : Int, ksize : Int, k : Double, border_type? : Int = BORDER_DEFAULT) -> Mat raise CvError {
+  let res = raw_corner_harris(src, block_size, ksize, k, border_type)
+  expect_mat(res)
+}
+
+///|
+/// cv2.cornerMinEigenVal(src, blockSize[, dst[, ksize[, borderType]]]) -> dst
+pub fn corner_min_eigen_val(src : Mat, block_size : Int, ksize? : Int = 3, border_type? : Int = BORDER_DEFAULT) -> Mat raise CvError {
+  let res = raw_corner_min_eigen_val(src, block_size, ksize, border_type)
+  expect_mat(res)
+}
+
+///|
+/// cv2.cornerEigenValsAndVecs(src, blockSize, ksize[, dst[, borderType]]) -> dst
+pub fn corner_eigen_vals_and_vecs(src : Mat, block_size : Int, ksize : Int, border_type? : Int = BORDER_DEFAULT) -> Mat raise CvError {
+  let res = raw_corner_eigen_vals_and_vecs(src, block_size, ksize, border_type)
+  expect_mat(res)
+}
+
+///|
+/// cv2.preCornerDetect(src, ksize[, dst[, borderType]]) -> dst
+pub fn pre_corner_detect(src : Mat, ksize : Int, border_type? : Int = BORDER_DEFAULT) -> Mat raise CvError {
+  let res = raw_pre_corner_detect(src, ksize, border_type)
+  expect_mat(res)
+}
+
+///|
+/// cv2.HoughLines(image, rho, theta, threshold[, lines[, srn[, stn[, min_theta[, max_theta[, use_edgeval]]]]]]) -> lines
+pub fn hough_lines(image : Mat, rho : Double, theta : Double, threshold : Int, srn? : Double = 0.0, stn? : Double = 0.0, min_theta? : Double = 0.0) -> Mat raise CvError {
+  let res = raw_hough_lines(image, rho, theta, threshold, srn, stn, min_theta)
+  expect_mat(res)
+}
+
+///|
+/// cv2.HoughLinesP(image, rho, theta, threshold[, lines[, minLineLength[, maxLineGap]]]) -> lines
+pub fn hough_lines_p(image : Mat, rho : Double, theta : Double, threshold : Int, min_line_length? : Double = 0.0, max_line_gap? : Double = 0.0) -> Mat raise CvError {
+  let res = raw_hough_lines_p(image, rho, theta, threshold, min_line_length, max_line_gap)
+  expect_mat(res)
+}
+
+///|
+/// cv2.HoughCircles(image, method, dp, minDist[, circles[, param1[, param2[, minRadius[, maxRadius]]]]]) -> circles
+pub fn hough_circles(image : Mat, method_ : Int, dp : Double, min_dist : Double, param1? : Double = 100.0, param2? : Double = 100.0, min_radius? : Int = 0, max_radius? : Int = 0) -> Mat raise CvError {
+  let res = raw_hough_circles(image, method_, dp, min_dist, param1, param2, min_radius, max_radius)
+  expect_mat(res)
+}
+
+///|
+/// cv2.HoughLinesPointSet(point, lines_max, threshold, min_rho, max_rho, rho_step, min_theta, max_theta, theta_step[, lines]) -> lines
+pub fn hough_lines_point_set(point : Mat, lines_max : Int, threshold : Int, min_rho : Double, max_rho : Double, rho_step : Double, min_theta : Double, max_theta : Double, theta_step : Double) -> Mat raise CvError {
+  let res = raw_hough_lines_point_set(point, lines_max, threshold, min_rho, max_rho, rho_step, min_theta, max_theta, theta_step)
+  expect_mat(res)
+}
+
+///|
+/// cv2.pyrMeanShiftFiltering(src, sp, sr[, dst[, maxLevel[, termcrit]]]) -> dst
+pub fn pyr_mean_shift_filtering(src : Mat, sp : Double, sr : Double, max_level? : Int = 1) -> Mat raise CvError {
+  let res = raw_pyr_mean_shift_filtering(src, sp, sr, max_level)
+  expect_mat(res)
+}
+
+///|
+/// cv2.undistort(src, cameraMatrix, distCoeffs[, dst[, newCameraMatrix]]) -> dst
+pub fn undistort(src : Mat, camera_matrix : Mat, dist_coeffs : Mat, new_camera_matrix? : Mat) -> Mat raise CvError {
+  let new_camera_matrix_arg = match new_camera_matrix {
+    Some(m) => m
+    None => empty_mat()
+  }
+  let res = raw_undistort(src, camera_matrix, dist_coeffs, new_camera_matrix_arg)
+  expect_mat(res)
 }

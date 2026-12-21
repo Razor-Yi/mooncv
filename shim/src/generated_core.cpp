@@ -6,6 +6,126 @@
 
 extern "C" {
 
+int32_t mbcv_core_absdiff(const mbcv_mat* src1, const mbcv_mat* src2, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_core_absdiff", "out_dst must not be NULL");
+    if (!src1) mbcv_detail::bad_arg("mbcv_core_absdiff", "src1 must not be NULL");
+    if (!src2) mbcv_detail::bad_arg("mbcv_core_absdiff", "src2 must not be NULL");
+    cv::Mat dst;
+    cv::absdiff(src1->m, src2->m, dst);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_core_add(const mbcv_mat* src1, const mbcv_mat* src2, const mbcv_mat* mask, int32_t dtype, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_core_add", "out_dst must not be NULL");
+    if (!src1) mbcv_detail::bad_arg("mbcv_core_add", "src1 must not be NULL");
+    if (!src2) mbcv_detail::bad_arg("mbcv_core_add", "src2 must not be NULL");
+    if (!mask) mbcv_detail::bad_arg("mbcv_core_add", "mask must not be NULL");
+    cv::Mat dst;
+    cv::add(src1->m, src2->m, dst, mask->m, dtype);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_core_addWeighted(const mbcv_mat* src1, double alpha, const mbcv_mat* src2, double beta, double gamma, int32_t dtype, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_core_addWeighted", "out_dst must not be NULL");
+    if (!src1) mbcv_detail::bad_arg("mbcv_core_addWeighted", "src1 must not be NULL");
+    if (!src2) mbcv_detail::bad_arg("mbcv_core_addWeighted", "src2 must not be NULL");
+    cv::Mat dst;
+    cv::addWeighted(src1->m, alpha, src2->m, beta, gamma, dst, dtype);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_core_bitwise_and(const mbcv_mat* src1, const mbcv_mat* src2, const mbcv_mat* mask, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_core_bitwise_and", "out_dst must not be NULL");
+    if (!src1) mbcv_detail::bad_arg("mbcv_core_bitwise_and", "src1 must not be NULL");
+    if (!src2) mbcv_detail::bad_arg("mbcv_core_bitwise_and", "src2 must not be NULL");
+    if (!mask) mbcv_detail::bad_arg("mbcv_core_bitwise_and", "mask must not be NULL");
+    cv::Mat dst;
+    cv::bitwise_and(src1->m, src2->m, dst, mask->m);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_core_bitwise_not(const mbcv_mat* src, const mbcv_mat* mask, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_core_bitwise_not", "out_dst must not be NULL");
+    if (!src) mbcv_detail::bad_arg("mbcv_core_bitwise_not", "src must not be NULL");
+    if (!mask) mbcv_detail::bad_arg("mbcv_core_bitwise_not", "mask must not be NULL");
+    cv::Mat dst;
+    cv::bitwise_not(src->m, dst, mask->m);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_core_bitwise_or(const mbcv_mat* src1, const mbcv_mat* src2, const mbcv_mat* mask, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_core_bitwise_or", "out_dst must not be NULL");
+    if (!src1) mbcv_detail::bad_arg("mbcv_core_bitwise_or", "src1 must not be NULL");
+    if (!src2) mbcv_detail::bad_arg("mbcv_core_bitwise_or", "src2 must not be NULL");
+    if (!mask) mbcv_detail::bad_arg("mbcv_core_bitwise_or", "mask must not be NULL");
+    cv::Mat dst;
+    cv::bitwise_or(src1->m, src2->m, dst, mask->m);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_core_bitwise_xor(const mbcv_mat* src1, const mbcv_mat* src2, const mbcv_mat* mask, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_core_bitwise_xor", "out_dst must not be NULL");
+    if (!src1) mbcv_detail::bad_arg("mbcv_core_bitwise_xor", "src1 must not be NULL");
+    if (!src2) mbcv_detail::bad_arg("mbcv_core_bitwise_xor", "src2 must not be NULL");
+    if (!mask) mbcv_detail::bad_arg("mbcv_core_bitwise_xor", "mask must not be NULL");
+    cv::Mat dst;
+    cv::bitwise_xor(src1->m, src2->m, dst, mask->m);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_core_borderInterpolate(int32_t p, int32_t len, int32_t border_type, int32_t* out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_core_borderInterpolate", "out_retval must not be NULL");
+    int retval = cv::borderInterpolate(p, len, border_type);
+    *out_retval = static_cast<int32_t>(retval);
+  });
+}
+
+int32_t mbcv_core_compare(const mbcv_mat* src1, const mbcv_mat* src2, int32_t cmpop, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_core_compare", "out_dst must not be NULL");
+    if (!src1) mbcv_detail::bad_arg("mbcv_core_compare", "src1 must not be NULL");
+    if (!src2) mbcv_detail::bad_arg("mbcv_core_compare", "src2 must not be NULL");
+    cv::Mat dst;
+    cv::compare(src1->m, src2->m, dst, cmpop);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_core_concat(const mbcv_mat_array* src, int32_t axis, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_core_concat", "out_dst must not be NULL");
+    if (!src) mbcv_detail::bad_arg("mbcv_core_concat", "src must not be NULL");
+    cv::Mat dst;
+    cv::concat(src->items, axis, dst);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
 int32_t mbcv_core_convertScaleAbs(const mbcv_mat* src, double alpha, double beta, mbcv_mat** out_dst, mbcv_error* err) {
   if (out_dst) *out_dst = nullptr;
   return mbcv_detail::guard(err, [&] {
@@ -28,14 +148,289 @@ int32_t mbcv_core_copyMakeBorder(const mbcv_mat* src, int32_t top, int32_t botto
   });
 }
 
-int32_t mbcv_core_split(const mbcv_mat* m, mbcv_mat_array** out_mv, mbcv_error* err) {
-  if (out_mv) *out_mv = nullptr;
+int32_t mbcv_core_copyTo(const mbcv_mat* src, const mbcv_mat* mask, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
   return mbcv_detail::guard(err, [&] {
-    if (!out_mv) mbcv_detail::bad_arg("mbcv_core_split", "out_mv must not be NULL");
-    if (!m) mbcv_detail::bad_arg("mbcv_core_split", "m must not be NULL");
-    std::vector<cv::Mat> mv;
-    cv::split(m->m, mv);
-    *out_mv = mbcv_detail::make_mat_array(std::move(mv));
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_core_copyTo", "out_dst must not be NULL");
+    if (!src) mbcv_detail::bad_arg("mbcv_core_copyTo", "src must not be NULL");
+    if (!mask) mbcv_detail::bad_arg("mbcv_core_copyTo", "mask must not be NULL");
+    cv::Mat dst;
+    cv::copyTo(src->m, dst, mask->m);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_core_countNonZero(const mbcv_mat* src, int32_t* out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_core_countNonZero", "out_retval must not be NULL");
+    if (!src) mbcv_detail::bad_arg("mbcv_core_countNonZero", "src must not be NULL");
+    int retval = cv::countNonZero(src->m);
+    *out_retval = static_cast<int32_t>(retval);
+  });
+}
+
+int32_t mbcv_core_dct(const mbcv_mat* src, int32_t flags, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_core_dct", "out_dst must not be NULL");
+    if (!src) mbcv_detail::bad_arg("mbcv_core_dct", "src must not be NULL");
+    cv::Mat dst;
+    cv::dct(src->m, dst, flags);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_core_determinant(const mbcv_mat* mtx, double* out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_core_determinant", "out_retval must not be NULL");
+    if (!mtx) mbcv_detail::bad_arg("mbcv_core_determinant", "mtx must not be NULL");
+    double retval = cv::determinant(mtx->m);
+    *out_retval = static_cast<double>(retval);
+  });
+}
+
+int32_t mbcv_core_dft(const mbcv_mat* src, int32_t flags, int32_t nonzero_rows, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_core_dft", "out_dst must not be NULL");
+    if (!src) mbcv_detail::bad_arg("mbcv_core_dft", "src must not be NULL");
+    cv::Mat dst;
+    cv::dft(src->m, dst, flags, nonzero_rows);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_core_divSpectrums(const mbcv_mat* a, const mbcv_mat* b, int32_t flags, int32_t conj_b, mbcv_mat** out_c, mbcv_error* err) {
+  if (out_c) *out_c = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_c) mbcv_detail::bad_arg("mbcv_core_divSpectrums", "out_c must not be NULL");
+    if (!a) mbcv_detail::bad_arg("mbcv_core_divSpectrums", "a must not be NULL");
+    if (!b) mbcv_detail::bad_arg("mbcv_core_divSpectrums", "b must not be NULL");
+    cv::Mat c;
+    cv::divSpectrums(a->m, b->m, c, flags, (conj_b != 0));
+    *out_c = new mbcv_mat{std::move(c)};
+  });
+}
+
+int32_t mbcv_core_divide(const mbcv_mat* src1, const mbcv_mat* src2, double scale, int32_t dtype, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_core_divide", "out_dst must not be NULL");
+    if (!src1) mbcv_detail::bad_arg("mbcv_core_divide", "src1 must not be NULL");
+    if (!src2) mbcv_detail::bad_arg("mbcv_core_divide", "src2 must not be NULL");
+    cv::Mat dst;
+    cv::divide(src1->m, src2->m, dst, scale, dtype);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_core_exp(const mbcv_mat* src, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_core_exp", "out_dst must not be NULL");
+    if (!src) mbcv_detail::bad_arg("mbcv_core_exp", "src must not be NULL");
+    cv::Mat dst;
+    cv::exp(src->m, dst);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_core_extractChannel(const mbcv_mat* src, int32_t coi, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_core_extractChannel", "out_dst must not be NULL");
+    if (!src) mbcv_detail::bad_arg("mbcv_core_extractChannel", "src must not be NULL");
+    cv::Mat dst;
+    cv::extractChannel(src->m, dst, coi);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_core_findNonZero(const mbcv_mat* src, mbcv_mat** out_idx, mbcv_error* err) {
+  if (out_idx) *out_idx = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_idx) mbcv_detail::bad_arg("mbcv_core_findNonZero", "out_idx must not be NULL");
+    if (!src) mbcv_detail::bad_arg("mbcv_core_findNonZero", "src must not be NULL");
+    cv::Mat idx;
+    cv::findNonZero(src->m, idx);
+    *out_idx = new mbcv_mat{std::move(idx)};
+  });
+}
+
+int32_t mbcv_core_flip(const mbcv_mat* src, int32_t flip_code, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_core_flip", "out_dst must not be NULL");
+    if (!src) mbcv_detail::bad_arg("mbcv_core_flip", "src must not be NULL");
+    cv::Mat dst;
+    cv::flip(src->m, dst, flip_code);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_core_gemm(const mbcv_mat* src1, const mbcv_mat* src2, double alpha, const mbcv_mat* src3, double beta, int32_t flags, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_core_gemm", "out_dst must not be NULL");
+    if (!src1) mbcv_detail::bad_arg("mbcv_core_gemm", "src1 must not be NULL");
+    if (!src2) mbcv_detail::bad_arg("mbcv_core_gemm", "src2 must not be NULL");
+    if (!src3) mbcv_detail::bad_arg("mbcv_core_gemm", "src3 must not be NULL");
+    cv::Mat dst;
+    cv::gemm(src1->m, src2->m, alpha, src3->m, beta, dst, flags);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_core_getOptimalDFTSize(int32_t vecsize, int32_t* out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_core_getOptimalDFTSize", "out_retval must not be NULL");
+    int retval = cv::getOptimalDFTSize(vecsize);
+    *out_retval = static_cast<int32_t>(retval);
+  });
+}
+
+int32_t mbcv_core_hconcat(const mbcv_mat_array* src, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_core_hconcat", "out_dst must not be NULL");
+    if (!src) mbcv_detail::bad_arg("mbcv_core_hconcat", "src must not be NULL");
+    cv::Mat dst;
+    cv::hconcat(src->items, dst);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_core_idct(const mbcv_mat* src, int32_t flags, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_core_idct", "out_dst must not be NULL");
+    if (!src) mbcv_detail::bad_arg("mbcv_core_idct", "src must not be NULL");
+    cv::Mat dst;
+    cv::idct(src->m, dst, flags);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_core_idft(const mbcv_mat* src, int32_t flags, int32_t nonzero_rows, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_core_idft", "out_dst must not be NULL");
+    if (!src) mbcv_detail::bad_arg("mbcv_core_idft", "src must not be NULL");
+    cv::Mat dst;
+    cv::idft(src->m, dst, flags, nonzero_rows);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_core_inRange(const mbcv_mat* src, const mbcv_mat* lowerb, const mbcv_mat* upperb, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_core_inRange", "out_dst must not be NULL");
+    if (!src) mbcv_detail::bad_arg("mbcv_core_inRange", "src must not be NULL");
+    if (!lowerb) mbcv_detail::bad_arg("mbcv_core_inRange", "lowerb must not be NULL");
+    if (!upperb) mbcv_detail::bad_arg("mbcv_core_inRange", "upperb must not be NULL");
+    cv::Mat dst;
+    cv::inRange(src->m, lowerb->m, upperb->m, dst);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_core_invert(const mbcv_mat* src, int32_t flags, double* out_retval, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_core_invert", "out_retval must not be NULL");
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_core_invert", "out_dst must not be NULL");
+    if (!src) mbcv_detail::bad_arg("mbcv_core_invert", "src must not be NULL");
+    cv::Mat dst;
+    double retval = cv::invert(src->m, dst, flags);
+    *out_retval = static_cast<double>(retval);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_core_log(const mbcv_mat* src, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_core_log", "out_dst must not be NULL");
+    if (!src) mbcv_detail::bad_arg("mbcv_core_log", "src must not be NULL");
+    cv::Mat dst;
+    cv::log(src->m, dst);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_core_LUT(const mbcv_mat* src, const mbcv_mat* lut, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_core_LUT", "out_dst must not be NULL");
+    if (!src) mbcv_detail::bad_arg("mbcv_core_LUT", "src must not be NULL");
+    if (!lut) mbcv_detail::bad_arg("mbcv_core_LUT", "lut must not be NULL");
+    cv::Mat dst;
+    cv::LUT(src->m, lut->m, dst);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_core_Mahalanobis(const mbcv_mat* v1, const mbcv_mat* v2, const mbcv_mat* icovar, double* out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_core_Mahalanobis", "out_retval must not be NULL");
+    if (!v1) mbcv_detail::bad_arg("mbcv_core_Mahalanobis", "v1 must not be NULL");
+    if (!v2) mbcv_detail::bad_arg("mbcv_core_Mahalanobis", "v2 must not be NULL");
+    if (!icovar) mbcv_detail::bad_arg("mbcv_core_Mahalanobis", "icovar must not be NULL");
+    double retval = cv::Mahalanobis(v1->m, v2->m, icovar->m);
+    *out_retval = static_cast<double>(retval);
+  });
+}
+
+int32_t mbcv_core_magnitude(const mbcv_mat* x, const mbcv_mat* y, mbcv_mat** out_magnitude, mbcv_error* err) {
+  if (out_magnitude) *out_magnitude = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_magnitude) mbcv_detail::bad_arg("mbcv_core_magnitude", "out_magnitude must not be NULL");
+    if (!x) mbcv_detail::bad_arg("mbcv_core_magnitude", "x must not be NULL");
+    if (!y) mbcv_detail::bad_arg("mbcv_core_magnitude", "y must not be NULL");
+    cv::Mat magnitude;
+    cv::magnitude(x->m, y->m, magnitude);
+    *out_magnitude = new mbcv_mat{std::move(magnitude)};
+  });
+}
+
+int32_t mbcv_core_max(const mbcv_mat* src1, const mbcv_mat* src2, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_core_max", "out_dst must not be NULL");
+    if (!src1) mbcv_detail::bad_arg("mbcv_core_max", "src1 must not be NULL");
+    if (!src2) mbcv_detail::bad_arg("mbcv_core_max", "src2 must not be NULL");
+    cv::Mat dst;
+    cv::max(src1->m, src2->m, dst);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_core_merge(const mbcv_mat_array* mv, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_core_merge", "out_dst must not be NULL");
+    if (!mv) mbcv_detail::bad_arg("mbcv_core_merge", "mv must not be NULL");
+    cv::Mat dst;
+    cv::merge(mv->items, dst);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_core_min(const mbcv_mat* src1, const mbcv_mat* src2, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_core_min", "out_dst must not be NULL");
+    if (!src1) mbcv_detail::bad_arg("mbcv_core_min", "src1 must not be NULL");
+    if (!src2) mbcv_detail::bad_arg("mbcv_core_min", "src2 must not be NULL");
+    cv::Mat dst;
+    cv::min(src1->m, src2->m, dst);
+    *out_dst = new mbcv_mat{std::move(dst)};
   });
 }
 
@@ -67,13 +462,326 @@ int32_t mbcv_core_minMaxLoc(const mbcv_mat* src, const mbcv_mat* mask, double* o
   });
 }
 
-int32_t mbcv_core_merge(const mbcv_mat_array* mv, mbcv_mat** out_dst, mbcv_error* err) {
+int32_t mbcv_core_mulSpectrums(const mbcv_mat* a, const mbcv_mat* b, int32_t flags, int32_t conj_b, mbcv_mat** out_c, mbcv_error* err) {
+  if (out_c) *out_c = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_c) mbcv_detail::bad_arg("mbcv_core_mulSpectrums", "out_c must not be NULL");
+    if (!a) mbcv_detail::bad_arg("mbcv_core_mulSpectrums", "a must not be NULL");
+    if (!b) mbcv_detail::bad_arg("mbcv_core_mulSpectrums", "b must not be NULL");
+    cv::Mat c;
+    cv::mulSpectrums(a->m, b->m, c, flags, (conj_b != 0));
+    *out_c = new mbcv_mat{std::move(c)};
+  });
+}
+
+int32_t mbcv_core_mulTransposed(const mbcv_mat* src, int32_t a_ta, const mbcv_mat* delta, double scale, int32_t dtype, mbcv_mat** out_dst, mbcv_error* err) {
   if (out_dst) *out_dst = nullptr;
   return mbcv_detail::guard(err, [&] {
-    if (!out_dst) mbcv_detail::bad_arg("mbcv_core_merge", "out_dst must not be NULL");
-    if (!mv) mbcv_detail::bad_arg("mbcv_core_merge", "mv must not be NULL");
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_core_mulTransposed", "out_dst must not be NULL");
+    if (!src) mbcv_detail::bad_arg("mbcv_core_mulTransposed", "src must not be NULL");
+    if (!delta) mbcv_detail::bad_arg("mbcv_core_mulTransposed", "delta must not be NULL");
     cv::Mat dst;
-    cv::merge(mv->items, dst);
+    cv::mulTransposed(src->m, dst, (a_ta != 0), delta->m, scale, dtype);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_core_multiply(const mbcv_mat* src1, const mbcv_mat* src2, double scale, int32_t dtype, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_core_multiply", "out_dst must not be NULL");
+    if (!src1) mbcv_detail::bad_arg("mbcv_core_multiply", "src1 must not be NULL");
+    if (!src2) mbcv_detail::bad_arg("mbcv_core_multiply", "src2 must not be NULL");
+    cv::Mat dst;
+    cv::multiply(src1->m, src2->m, dst, scale, dtype);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_core_norm(const mbcv_mat* src1, int32_t norm_type, const mbcv_mat* mask, double* out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_core_norm", "out_retval must not be NULL");
+    if (!src1) mbcv_detail::bad_arg("mbcv_core_norm", "src1 must not be NULL");
+    if (!mask) mbcv_detail::bad_arg("mbcv_core_norm", "mask must not be NULL");
+    double retval = cv::norm(src1->m, norm_type, mask->m);
+    *out_retval = static_cast<double>(retval);
+  });
+}
+
+int32_t mbcv_core_PCABackProject(const mbcv_mat* data, const mbcv_mat* mean, const mbcv_mat* eigenvectors, mbcv_mat** out_result, mbcv_error* err) {
+  if (out_result) *out_result = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_result) mbcv_detail::bad_arg("mbcv_core_PCABackProject", "out_result must not be NULL");
+    if (!data) mbcv_detail::bad_arg("mbcv_core_PCABackProject", "data must not be NULL");
+    if (!mean) mbcv_detail::bad_arg("mbcv_core_PCABackProject", "mean must not be NULL");
+    if (!eigenvectors) mbcv_detail::bad_arg("mbcv_core_PCABackProject", "eigenvectors must not be NULL");
+    cv::Mat result;
+    cv::PCABackProject(data->m, mean->m, eigenvectors->m, result);
+    *out_result = new mbcv_mat{std::move(result)};
+  });
+}
+
+int32_t mbcv_core_PCAProject(const mbcv_mat* data, const mbcv_mat* mean, const mbcv_mat* eigenvectors, mbcv_mat** out_result, mbcv_error* err) {
+  if (out_result) *out_result = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_result) mbcv_detail::bad_arg("mbcv_core_PCAProject", "out_result must not be NULL");
+    if (!data) mbcv_detail::bad_arg("mbcv_core_PCAProject", "data must not be NULL");
+    if (!mean) mbcv_detail::bad_arg("mbcv_core_PCAProject", "mean must not be NULL");
+    if (!eigenvectors) mbcv_detail::bad_arg("mbcv_core_PCAProject", "eigenvectors must not be NULL");
+    cv::Mat result;
+    cv::PCAProject(data->m, mean->m, eigenvectors->m, result);
+    *out_result = new mbcv_mat{std::move(result)};
+  });
+}
+
+int32_t mbcv_core_perspectiveTransform(const mbcv_mat* src, const mbcv_mat* m, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_core_perspectiveTransform", "out_dst must not be NULL");
+    if (!src) mbcv_detail::bad_arg("mbcv_core_perspectiveTransform", "src must not be NULL");
+    if (!m) mbcv_detail::bad_arg("mbcv_core_perspectiveTransform", "m must not be NULL");
+    cv::Mat dst;
+    cv::perspectiveTransform(src->m, dst, m->m);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_core_phase(const mbcv_mat* x, const mbcv_mat* y, int32_t angle_in_degrees, mbcv_mat** out_angle, mbcv_error* err) {
+  if (out_angle) *out_angle = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_angle) mbcv_detail::bad_arg("mbcv_core_phase", "out_angle must not be NULL");
+    if (!x) mbcv_detail::bad_arg("mbcv_core_phase", "x must not be NULL");
+    if (!y) mbcv_detail::bad_arg("mbcv_core_phase", "y must not be NULL");
+    cv::Mat angle;
+    cv::phase(x->m, y->m, angle, (angle_in_degrees != 0));
+    *out_angle = new mbcv_mat{std::move(angle)};
+  });
+}
+
+int32_t mbcv_core_pow(const mbcv_mat* src, double power, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_core_pow", "out_dst must not be NULL");
+    if (!src) mbcv_detail::bad_arg("mbcv_core_pow", "src must not be NULL");
+    cv::Mat dst;
+    cv::pow(src->m, power, dst);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_core_PSNR(const mbcv_mat* src1, const mbcv_mat* src2, double r, double* out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_core_PSNR", "out_retval must not be NULL");
+    if (!src1) mbcv_detail::bad_arg("mbcv_core_PSNR", "src1 must not be NULL");
+    if (!src2) mbcv_detail::bad_arg("mbcv_core_PSNR", "src2 must not be NULL");
+    double retval = cv::PSNR(src1->m, src2->m, r);
+    *out_retval = static_cast<double>(retval);
+  });
+}
+
+int32_t mbcv_core_reduce(const mbcv_mat* src, int32_t dim, int32_t rtype, int32_t dtype, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_core_reduce", "out_dst must not be NULL");
+    if (!src) mbcv_detail::bad_arg("mbcv_core_reduce", "src must not be NULL");
+    cv::Mat dst;
+    cv::reduce(src->m, dst, dim, rtype, dtype);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_core_reduceArgMax(const mbcv_mat* src, int32_t axis, int32_t last_index, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_core_reduceArgMax", "out_dst must not be NULL");
+    if (!src) mbcv_detail::bad_arg("mbcv_core_reduceArgMax", "src must not be NULL");
+    cv::Mat dst;
+    cv::reduceArgMax(src->m, dst, axis, (last_index != 0));
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_core_reduceArgMin(const mbcv_mat* src, int32_t axis, int32_t last_index, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_core_reduceArgMin", "out_dst must not be NULL");
+    if (!src) mbcv_detail::bad_arg("mbcv_core_reduceArgMin", "src must not be NULL");
+    cv::Mat dst;
+    cv::reduceArgMin(src->m, dst, axis, (last_index != 0));
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_core_repeat(const mbcv_mat* src, int32_t ny, int32_t nx, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_core_repeat", "out_dst must not be NULL");
+    if (!src) mbcv_detail::bad_arg("mbcv_core_repeat", "src must not be NULL");
+    cv::Mat dst;
+    cv::repeat(src->m, ny, nx, dst);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_core_reshape(const mbcv_mat* src, const mbcv_int_array* new_shape, int32_t allow_zero, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_core_reshape", "out_dst must not be NULL");
+    if (!src) mbcv_detail::bad_arg("mbcv_core_reshape", "src must not be NULL");
+    if (!new_shape) mbcv_detail::bad_arg("mbcv_core_reshape", "new_shape must not be NULL");
+    cv::Mat dst;
+    cv::reshape(src->m, dst, new_shape->items, (allow_zero != 0));
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_core_rotate(const mbcv_mat* src, int32_t rotate_code, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_core_rotate", "out_dst must not be NULL");
+    if (!src) mbcv_detail::bad_arg("mbcv_core_rotate", "src must not be NULL");
+    cv::Mat dst;
+    cv::rotate(src->m, dst, rotate_code);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_core_scaleAdd(const mbcv_mat* src1, double alpha, const mbcv_mat* src2, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_core_scaleAdd", "out_dst must not be NULL");
+    if (!src1) mbcv_detail::bad_arg("mbcv_core_scaleAdd", "src1 must not be NULL");
+    if (!src2) mbcv_detail::bad_arg("mbcv_core_scaleAdd", "src2 must not be NULL");
+    cv::Mat dst;
+    cv::scaleAdd(src1->m, alpha, src2->m, dst);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_core_solve(const mbcv_mat* src1, const mbcv_mat* src2, int32_t flags, int32_t* out_retval, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_core_solve", "out_retval must not be NULL");
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_core_solve", "out_dst must not be NULL");
+    if (!src1) mbcv_detail::bad_arg("mbcv_core_solve", "src1 must not be NULL");
+    if (!src2) mbcv_detail::bad_arg("mbcv_core_solve", "src2 must not be NULL");
+    cv::Mat dst;
+    bool retval = cv::solve(src1->m, src2->m, dst, flags);
+    *out_retval = retval ? 1 : 0;
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_core_solveCubic(const mbcv_mat* coeffs, int32_t* out_retval, mbcv_mat** out_roots, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  if (out_roots) *out_roots = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_core_solveCubic", "out_retval must not be NULL");
+    if (!out_roots) mbcv_detail::bad_arg("mbcv_core_solveCubic", "out_roots must not be NULL");
+    if (!coeffs) mbcv_detail::bad_arg("mbcv_core_solveCubic", "coeffs must not be NULL");
+    cv::Mat roots;
+    int retval = cv::solveCubic(coeffs->m, roots);
+    *out_retval = static_cast<int32_t>(retval);
+    *out_roots = new mbcv_mat{std::move(roots)};
+  });
+}
+
+int32_t mbcv_core_solvePoly(const mbcv_mat* coeffs, int32_t max_iters, double* out_retval, mbcv_mat** out_roots, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  if (out_roots) *out_roots = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_core_solvePoly", "out_retval must not be NULL");
+    if (!out_roots) mbcv_detail::bad_arg("mbcv_core_solvePoly", "out_roots must not be NULL");
+    if (!coeffs) mbcv_detail::bad_arg("mbcv_core_solvePoly", "coeffs must not be NULL");
+    cv::Mat roots;
+    double retval = cv::solvePoly(coeffs->m, roots, max_iters);
+    *out_retval = static_cast<double>(retval);
+    *out_roots = new mbcv_mat{std::move(roots)};
+  });
+}
+
+int32_t mbcv_core_split(const mbcv_mat* m, mbcv_mat_array** out_mv, mbcv_error* err) {
+  if (out_mv) *out_mv = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_mv) mbcv_detail::bad_arg("mbcv_core_split", "out_mv must not be NULL");
+    if (!m) mbcv_detail::bad_arg("mbcv_core_split", "m must not be NULL");
+    std::vector<cv::Mat> mv;
+    cv::split(m->m, mv);
+    *out_mv = mbcv_detail::make_mat_array(std::move(mv));
+  });
+}
+
+int32_t mbcv_core_sqrt(const mbcv_mat* src, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_core_sqrt", "out_dst must not be NULL");
+    if (!src) mbcv_detail::bad_arg("mbcv_core_sqrt", "src must not be NULL");
+    cv::Mat dst;
+    cv::sqrt(src->m, dst);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_core_subtract(const mbcv_mat* src1, const mbcv_mat* src2, const mbcv_mat* mask, int32_t dtype, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_core_subtract", "out_dst must not be NULL");
+    if (!src1) mbcv_detail::bad_arg("mbcv_core_subtract", "src1 must not be NULL");
+    if (!src2) mbcv_detail::bad_arg("mbcv_core_subtract", "src2 must not be NULL");
+    if (!mask) mbcv_detail::bad_arg("mbcv_core_subtract", "mask must not be NULL");
+    cv::Mat dst;
+    cv::subtract(src1->m, src2->m, dst, mask->m, dtype);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_core_SVBackSubst(const mbcv_mat* w, const mbcv_mat* u, const mbcv_mat* vt, const mbcv_mat* rhs, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_core_SVBackSubst", "out_dst must not be NULL");
+    if (!w) mbcv_detail::bad_arg("mbcv_core_SVBackSubst", "w must not be NULL");
+    if (!u) mbcv_detail::bad_arg("mbcv_core_SVBackSubst", "u must not be NULL");
+    if (!vt) mbcv_detail::bad_arg("mbcv_core_SVBackSubst", "vt must not be NULL");
+    if (!rhs) mbcv_detail::bad_arg("mbcv_core_SVBackSubst", "rhs must not be NULL");
+    cv::Mat dst;
+    cv::SVBackSubst(w->m, u->m, vt->m, rhs->m, dst);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_core_transform(const mbcv_mat* src, const mbcv_mat* m, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_core_transform", "out_dst must not be NULL");
+    if (!src) mbcv_detail::bad_arg("mbcv_core_transform", "src must not be NULL");
+    if (!m) mbcv_detail::bad_arg("mbcv_core_transform", "m must not be NULL");
+    cv::Mat dst;
+    cv::transform(src->m, dst, m->m);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_core_transpose(const mbcv_mat* src, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_core_transpose", "out_dst must not be NULL");
+    if (!src) mbcv_detail::bad_arg("mbcv_core_transpose", "src must not be NULL");
+    cv::Mat dst;
+    cv::transpose(src->m, dst);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_core_vconcat(const mbcv_mat_array* src, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_core_vconcat", "out_dst must not be NULL");
+    if (!src) mbcv_detail::bad_arg("mbcv_core_vconcat", "src must not be NULL");
+    cv::Mat dst;
+    cv::vconcat(src->items, dst);
     *out_dst = new mbcv_mat{std::move(dst)};
   });
 }

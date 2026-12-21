@@ -323,7 +323,100 @@ pub fn set(self : VideoCapture, prop_id : Int, value : Double) -> Bool raise CvE
 pub fn release(self : VideoCapture) -> Unit raise CvError
 ```
 
-## 9. 使用建议与注意事项
+## 9. 扩展 API 与类示例
+
+当前生成范围已扩展到 **152 个模块函数 / 12 个类 / 209 个方法**（完整签名见 [api_mapping.md](api_mapping.md)）。以下为新增能力的代表性用法。
+
+### 核心算术与矩阵运算
+
+```moonbit
+test "core ops" {
+  let a = try! @cv.Mat::from_bytes(2, 2, @cv.CV_8UC1, b"\x01\x02\x03\x04")
+  let b = try! @cv.Mat::from_bytes(2, 2, @cv.CV_8UC1, b"\x04\x03\x02\x01")
+  let sum = try! @cv.add(a, b)
+  let diff = try! @cv.absdiff(a, b)
+  let mask = try! @cv.compare(a, b, @cv.CMP_LT)
+  assert_eq(try! sum.to_bytes(), b"\x05\x05\x05\x05")
+  assert_eq(try! diff.to_bytes(), b"\x03\x01\x01\x03")
+  assert_eq(@cv.count_non_zero(mask), 2)
+
+  let transposed = try! @cv.transpose(a)
+  let rotated = try! @cv.rotate(a, @cv.ROTATE_90_CLOCKWISE)
+  let n = try! @cv.norm(a)
+  println("norm=\{n}, transposed rows=\{transposed.rows()}, rotated rows=\{rotated.rows()}")
+}
+```
+
+### 连通域、积分图与距离变换
+
+```moonbit
+test "imgproc advanced" {
+  let bin_data : Bytes = b"\x00\x00\x00\x00\x00\xff\xff\x00\x00\xff\xff\x00\x00\x00\x00\x00"
+  let bin = try! @cv.Mat::from_bytes(4, 4, @cv.CV_8UC1, bin_data)
+  let (n, labels) = try! @cv.connected_components(bin, connectivity=4)
+  assert_eq(n, 2)
+  assert_eq(labels.typ(), @cv.CV_32S)
+  let integ = try! @cv.integral(bin)
+  assert_eq(integ.rows(), 5)
+  let dist = try! @cv.distance_transform(bin, @cv.DIST_L2, @cv.DIST_MASK_3)
+  assert_eq(dist.typ(), @cv.CV_32F)
+}
+```
+
+### 几何：轮廓近似、凸包与仿射矩阵
+
+```moonbit
+test "geometry advanced" {
+  let bin_data : Bytes = b"\x00\x00\x00\x00\x00\xff\xff\x00\x00\xff\xff\x00\x00\x00\x00\x00"
+  let img = try! @cv.Mat::from_bytes(4, 4, @cv.CV_8UC1, bin_data)
+  let (contours, _) = try! @cv.find_contours(img, @cv.RETR_EXTERNAL, @cv.CHAIN_APPROX_SIMPLE)
+  let contour = contours[0]
+  let hull = try! @cv.convex_hull(contour)
+  assert_true(try! @cv.is_contour_convex(contour))
+  let approx = try! @cv.approx_poly_dp(contour, 1.0, true)
+  assert_true(approx.rows() > 0)
+  let dist = try! @cv.point_polygon_test(contour, { x: 1.5, y: 1.5 }, true)
+  assert_true(dist > 0.0)
+  let _ = hull
+}
+```
+
+### 背景减除、光流参数、特征检测器与 VideoWriter
+
+```moonbit
+test "classes advanced" {
+  let img = try! @cv.Mat::zeros(16, 16, @cv.CV_8UC1)
+  let mog2 = try! @cv.create_background_subtractor_mog2(history=100, detect_shadows=false)
+  let fg = try! mog2.apply(img)
+  assert_eq(fg.rows(), 16)
+
+  let dis = try! @cv.dis_optical_flow_create()
+  try! dis.set_patch_size(12)
+  assert_eq(try! dis.get_patch_size(), 12)
+
+  let fb = try! @cv.farneback_optical_flow_create(num_levels=4, pyr_scale=0.5)
+  assert_eq(try! fb.get_num_levels(), 4)
+
+  let gftt = try! @cv.gftt_detector_create(max_corners=50)
+  assert_eq(try! gftt.get_max_features(), 50)
+  let kps = try! gftt.detect(img)
+
+  let bm = try! @cv.stereo_bm_create(num_disparities=16, block_size=15)
+  assert_eq(try! bm.get_block_size(), 15)
+
+  let writer = try! @cv.VideoWriter::new()
+  assert_eq(try! writer.is_opened(), false)
+  try! writer.release()
+  let _ = kps
+}
+```
+
+说明：
+
+- 新增类工厂名均为蛇形（如 `create_background_subtractor_mog2`、`gftt_detector_create`、`stereo_bm_create`）；`VideoWriter` 提供 `VideoWriter::new()` 与 `VideoWriter::new_from_file(filename, fourcc, fps, frame_size, is_color?)`。
+- `Unsigned`/`UMat` 输出、`vector_Rect`/`vector_DMatch` 等复杂容器与 highgui 窗口交互函数尚未纳入生成范围。
+
+## 10. 使用建议与注意事项
 
 - **释放**：大图循环中及时 `Mat::release()` 或限制临时 Mat 数量，避免 GC 回收不及时。
 - **零拷贝视图**：`Mat::from_bytes_view` 是只读视图，Mat 持有源 `Bytes` 引用直到 `release()`/被回收；需要修改或长期独立持有数据时用 `from_bytes`/`clone`。

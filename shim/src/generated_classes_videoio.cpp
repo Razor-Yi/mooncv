@@ -5,10 +5,13 @@
 #include <opencv2/videoio.hpp>
 
 struct mbcv_VideoCapture { cv::VideoCapture obj; };
+struct mbcv_VideoWriter { cv::VideoWriter obj; };
 
 extern "C" {
 
 void mbcv_videoio_VideoCapture_delete(void* p) { delete static_cast<mbcv_VideoCapture*>(p); }
+
+void mbcv_videoio_VideoWriter_delete(void* p) { delete static_cast<mbcv_VideoWriter*>(p); }
 
 int32_t mbcv_videoio_VideoCapture_new(void** out_retval, mbcv_error* err) {
   if (out_retval) *out_retval = nullptr;
@@ -35,6 +38,26 @@ int32_t mbcv_videoio_VideoCapture_new_from_index(int32_t index, int32_t api_pref
   return mbcv_detail::guard(err, [&] {
     if (!out_retval) mbcv_detail::bad_arg("mbcv_videoio_VideoCapture_new_from_index", "out_retval must not be NULL");
     auto* h = new mbcv_VideoCapture{ cv::VideoCapture(index, api_preference) };
+    *out_retval = static_cast<void*>(h);
+  });
+}
+
+int32_t mbcv_videoio_VideoWriter_new(void** out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_videoio_VideoWriter_new", "out_retval must not be NULL");
+    auto* h = new mbcv_VideoWriter{ cv::VideoWriter() };
+    *out_retval = static_cast<void*>(h);
+  });
+}
+
+int32_t mbcv_videoio_VideoWriter_new_from_file(const uint8_t* filename, size_t filename_len, int32_t fourcc, double fps, int32_t frame_size_w, int32_t frame_size_h, int32_t is_color, void** out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_videoio_VideoWriter_new_from_file", "out_retval must not be NULL");
+    if (!filename && filename_len != 0) mbcv_detail::bad_arg("mbcv_videoio_VideoWriter_new_from_file", "filename must not be NULL");
+    std::string filename_s(reinterpret_cast<const char*>(filename), filename_len);
+    auto* h = new mbcv_VideoWriter{ cv::VideoWriter(filename_s, fourcc, fps, cv::Size(frame_size_w, frame_size_h), (is_color != 0)) };
     *out_retval = static_cast<void*>(h);
   });
 }
@@ -109,6 +132,102 @@ int32_t mbcv_videoio_VideoCapture_set(mbcv_VideoCapture* self, int32_t prop_id, 
     if (!out_retval) mbcv_detail::bad_arg("mbcv_videoio_VideoCapture_set", "out_retval must not be NULL");
     bool retval = self->obj.set(prop_id, value);
     *out_retval = retval ? 1 : 0;
+  });
+}
+
+int32_t mbcv_videoio_VideoCapture_getBackendName(mbcv_VideoCapture* self, uint8_t** out_retval_data, size_t* out_retval_len, mbcv_error* err) {
+  if (out_retval_data) *out_retval_data = nullptr;
+  if (out_retval_len) *out_retval_len = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!self) mbcv_detail::bad_arg("mbcv_videoio_VideoCapture_getBackendName", "self must not be NULL");
+    if (!out_retval_data || !out_retval_len) mbcv_detail::bad_arg("mbcv_videoio_VideoCapture_getBackendName", "out_retval pointers must not be NULL");
+    std::string retval = self->obj.getBackendName();
+    if (!retval.empty()) {
+      const size_t n = retval.size();
+      uint8_t* b = static_cast<uint8_t*>(std::malloc(n));
+      if (!b) mbcv_detail::bad_arg("mbcv_videoio_VideoCapture_getBackendName", "out of memory for string output");
+      std::memcpy(b, retval.data(), n);
+      *out_retval_data = b;
+      *out_retval_len = n;
+    }
+  });
+}
+
+int32_t mbcv_videoio_VideoWriter_open(mbcv_VideoWriter* self, const uint8_t* filename, size_t filename_len, int32_t fourcc, double fps, int32_t frame_size_w, int32_t frame_size_h, int32_t is_color, int32_t* out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!self) mbcv_detail::bad_arg("mbcv_videoio_VideoWriter_open", "self must not be NULL");
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_videoio_VideoWriter_open", "out_retval must not be NULL");
+    if (!filename && filename_len != 0) mbcv_detail::bad_arg("mbcv_videoio_VideoWriter_open", "filename must not be NULL");
+    std::string filename_s(reinterpret_cast<const char*>(filename), filename_len);
+    bool retval = self->obj.open(filename_s, fourcc, fps, cv::Size(frame_size_w, frame_size_h), (is_color != 0));
+    *out_retval = retval ? 1 : 0;
+  });
+}
+
+int32_t mbcv_videoio_VideoWriter_isOpened(mbcv_VideoWriter* self, int32_t* out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!self) mbcv_detail::bad_arg("mbcv_videoio_VideoWriter_isOpened", "self must not be NULL");
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_videoio_VideoWriter_isOpened", "out_retval must not be NULL");
+    bool retval = self->obj.isOpened();
+    *out_retval = retval ? 1 : 0;
+  });
+}
+
+int32_t mbcv_videoio_VideoWriter_write(mbcv_VideoWriter* self, const mbcv_mat* image, int32_t* out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!self) mbcv_detail::bad_arg("mbcv_videoio_VideoWriter_write", "self must not be NULL");
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_videoio_VideoWriter_write", "out_retval must not be NULL");
+    if (!image) mbcv_detail::bad_arg("mbcv_videoio_VideoWriter_write", "image must not be NULL");
+    bool retval = self->obj.write(image->m);
+    *out_retval = retval ? 1 : 0;
+  });
+}
+
+int32_t mbcv_videoio_VideoWriter_get(mbcv_VideoWriter* self, int32_t prop_id, double* out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!self) mbcv_detail::bad_arg("mbcv_videoio_VideoWriter_get", "self must not be NULL");
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_videoio_VideoWriter_get", "out_retval must not be NULL");
+    double retval = self->obj.get(prop_id);
+    *out_retval = static_cast<double>(retval);
+  });
+}
+
+int32_t mbcv_videoio_VideoWriter_set(mbcv_VideoWriter* self, int32_t prop_id, double value, int32_t* out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!self) mbcv_detail::bad_arg("mbcv_videoio_VideoWriter_set", "self must not be NULL");
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_videoio_VideoWriter_set", "out_retval must not be NULL");
+    bool retval = self->obj.set(prop_id, value);
+    *out_retval = retval ? 1 : 0;
+  });
+}
+
+int32_t mbcv_videoio_VideoWriter_release(mbcv_VideoWriter* self, mbcv_error* err) {
+  return mbcv_detail::guard(err, [&] {
+    if (!self) mbcv_detail::bad_arg("mbcv_videoio_VideoWriter_release", "self must not be NULL");
+    self->obj.release();
+  });
+}
+
+int32_t mbcv_videoio_VideoWriter_getBackendName(mbcv_VideoWriter* self, uint8_t** out_retval_data, size_t* out_retval_len, mbcv_error* err) {
+  if (out_retval_data) *out_retval_data = nullptr;
+  if (out_retval_len) *out_retval_len = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!self) mbcv_detail::bad_arg("mbcv_videoio_VideoWriter_getBackendName", "self must not be NULL");
+    if (!out_retval_data || !out_retval_len) mbcv_detail::bad_arg("mbcv_videoio_VideoWriter_getBackendName", "out_retval pointers must not be NULL");
+    std::string retval = self->obj.getBackendName();
+    if (!retval.empty()) {
+      const size_t n = retval.size();
+      uint8_t* b = static_cast<uint8_t*>(std::malloc(n));
+      if (!b) mbcv_detail::bad_arg("mbcv_videoio_VideoWriter_getBackendName", "out of memory for string output");
+      std::memcpy(b, retval.data(), n);
+      *out_retval_data = b;
+      *out_retval_len = n;
+    }
   });
 }
 

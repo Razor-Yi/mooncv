@@ -108,3 +108,58 @@ pub fn CLAHE::get_bit_shift(self : CLAHE) -> Int raise CvError {
   let res = raw_CLAHE_get_bit_shift(self)
   expect_int(res)
 }
+
+///|
+#borrow(self)
+extern "C" fn raw_CLAHE_clear(self : CLAHE) -> RawResult = "mbcv_mbt_imgproc_CLAHE_clear"
+
+///|
+/// cv2.clear() -> None
+pub fn CLAHE::clear(self : CLAHE) -> Unit raise CvError {
+  let res = raw_CLAHE_clear(self)
+  expect_unit(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_CLAHE_empty(self : CLAHE) -> RawResult = "mbcv_mbt_imgproc_CLAHE_empty"
+
+///|
+/// cv2.empty() -> retval
+pub fn CLAHE::empty(self : CLAHE) -> Bool raise CvError {
+  let res = raw_CLAHE_empty(self)
+  expect_bool(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_CLAHE_collect_garbage(self : CLAHE) -> RawResult = "mbcv_mbt_imgproc_CLAHE_collectGarbage"
+
+///|
+/// cv2.collectGarbage() -> None
+pub fn CLAHE::collect_garbage(self : CLAHE) -> Unit raise CvError {
+  let res = raw_CLAHE_collect_garbage(self)
+  expect_unit(res)
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_CLAHE_get_default_name(self : CLAHE) -> RawResult = "mbcv_mbt_imgproc_CLAHE_getDefaultName"
+
+///|
+/// cv2.getDefaultName() -> retval
+pub fn CLAHE::get_default_name(self : CLAHE) -> String raise CvError {
+  let res = raw_CLAHE_get_default_name(self)
+  expect_string(res)
+}
+
+///|
+#borrow(self, filename)
+extern "C" fn raw_CLAHE_save(self : CLAHE, filename : String) -> RawResult = "mbcv_mbt_imgproc_CLAHE_save"
+
+///|
+/// cv2.save(filename) -> None
+pub fn CLAHE::save(self : CLAHE, filename : String) -> Unit raise CvError {
+  let res = raw_CLAHE_save(self, filename)
+  expect_unit(res)
+}

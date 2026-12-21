@@ -42,6 +42,73 @@ int32_t mbcv_geometry_arcLength(const mbcv_mat* curve, int32_t closed, double* o
   });
 }
 
+int32_t mbcv_geometry_approxPolyDP(const mbcv_mat* curve, double epsilon, int32_t closed, mbcv_mat** out_approxCurve, mbcv_error* err) {
+  if (out_approxCurve) *out_approxCurve = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_approxCurve) mbcv_detail::bad_arg("mbcv_geometry_approxPolyDP", "out_approxCurve must not be NULL");
+    if (!curve) mbcv_detail::bad_arg("mbcv_geometry_approxPolyDP", "curve must not be NULL");
+    cv::Mat approxCurve;
+    cv::approxPolyDP(curve->m, approxCurve, epsilon, (closed != 0));
+    *out_approxCurve = new mbcv_mat{std::move(approxCurve)};
+  });
+}
+
+int32_t mbcv_geometry_approxPolyN(const mbcv_mat* curve, int32_t nsides, float epsilon_percentage, int32_t ensure_convex, mbcv_mat** out_approxCurve, mbcv_error* err) {
+  if (out_approxCurve) *out_approxCurve = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_approxCurve) mbcv_detail::bad_arg("mbcv_geometry_approxPolyN", "out_approxCurve must not be NULL");
+    if (!curve) mbcv_detail::bad_arg("mbcv_geometry_approxPolyN", "curve must not be NULL");
+    cv::Mat approxCurve;
+    cv::approxPolyN(curve->m, approxCurve, nsides, epsilon_percentage, (ensure_convex != 0));
+    *out_approxCurve = new mbcv_mat{std::move(approxCurve)};
+  });
+}
+
+int32_t mbcv_geometry_convexHull(const mbcv_mat* points, int32_t clockwise, int32_t return_points, mbcv_mat** out_hull, mbcv_error* err) {
+  if (out_hull) *out_hull = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_hull) mbcv_detail::bad_arg("mbcv_geometry_convexHull", "out_hull must not be NULL");
+    if (!points) mbcv_detail::bad_arg("mbcv_geometry_convexHull", "points must not be NULL");
+    cv::Mat hull;
+    cv::convexHull(points->m, hull, (clockwise != 0), (return_points != 0));
+    *out_hull = new mbcv_mat{std::move(hull)};
+  });
+}
+
+int32_t mbcv_geometry_convexityDefects(const mbcv_mat* contour, const mbcv_mat* convexhull, mbcv_mat** out_convexityDefects, mbcv_error* err) {
+  if (out_convexityDefects) *out_convexityDefects = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_convexityDefects) mbcv_detail::bad_arg("mbcv_geometry_convexityDefects", "out_convexityDefects must not be NULL");
+    if (!contour) mbcv_detail::bad_arg("mbcv_geometry_convexityDefects", "contour must not be NULL");
+    if (!convexhull) mbcv_detail::bad_arg("mbcv_geometry_convexityDefects", "convexhull must not be NULL");
+    cv::Mat convexityDefects;
+    cv::convexityDefects(contour->m, convexhull->m, convexityDefects);
+    *out_convexityDefects = new mbcv_mat{std::move(convexityDefects)};
+  });
+}
+
+int32_t mbcv_geometry_fitLine(const mbcv_mat* points, int32_t dist_type, double param, double reps, double aeps, mbcv_mat** out_line, mbcv_error* err) {
+  if (out_line) *out_line = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_line) mbcv_detail::bad_arg("mbcv_geometry_fitLine", "out_line must not be NULL");
+    if (!points) mbcv_detail::bad_arg("mbcv_geometry_fitLine", "points must not be NULL");
+    cv::Mat line;
+    cv::fitLine(points->m, line, dist_type, param, reps, aeps);
+    *out_line = new mbcv_mat{std::move(line)};
+  });
+}
+
+int32_t mbcv_geometry_getAffineTransform(const mbcv_mat* src, const mbcv_mat* dst, mbcv_mat** out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_geometry_getAffineTransform", "out_retval must not be NULL");
+    if (!src) mbcv_detail::bad_arg("mbcv_geometry_getAffineTransform", "src must not be NULL");
+    if (!dst) mbcv_detail::bad_arg("mbcv_geometry_getAffineTransform", "dst must not be NULL");
+    cv::Mat retval = cv::getAffineTransform(src->m, dst->m);
+    *out_retval = new mbcv_mat{std::move(retval)};
+  });
+}
+
 int32_t mbcv_geometry_getRotationMatrix2D(double center_x, double center_y, double angle, double scale, mbcv_mat** out_retval, mbcv_error* err) {
   if (out_retval) *out_retval = nullptr;
   return mbcv_detail::guard(err, [&] {
@@ -59,6 +126,38 @@ int32_t mbcv_geometry_getPerspectiveTransform(const mbcv_mat* src, const mbcv_ma
     if (!dst) mbcv_detail::bad_arg("mbcv_geometry_getPerspectiveTransform", "dst must not be NULL");
     cv::Mat retval = cv::getPerspectiveTransform(src->m, dst->m, solve_method);
     *out_retval = new mbcv_mat{std::move(retval)};
+  });
+}
+
+int32_t mbcv_geometry_invertAffineTransform(const mbcv_mat* m, mbcv_mat** out_iM, mbcv_error* err) {
+  if (out_iM) *out_iM = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_iM) mbcv_detail::bad_arg("mbcv_geometry_invertAffineTransform", "out_iM must not be NULL");
+    if (!m) mbcv_detail::bad_arg("mbcv_geometry_invertAffineTransform", "m must not be NULL");
+    cv::Mat iM;
+    cv::invertAffineTransform(m->m, iM);
+    *out_iM = new mbcv_mat{std::move(iM)};
+  });
+}
+
+int32_t mbcv_geometry_isContourConvex(const mbcv_mat* contour, int32_t* out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_geometry_isContourConvex", "out_retval must not be NULL");
+    if (!contour) mbcv_detail::bad_arg("mbcv_geometry_isContourConvex", "contour must not be NULL");
+    bool retval = cv::isContourConvex(contour->m);
+    *out_retval = retval ? 1 : 0;
+  });
+}
+
+int32_t mbcv_geometry_matchShapes(const mbcv_mat* contour1, const mbcv_mat* contour2, int32_t method_, double parameter, double* out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_geometry_matchShapes", "out_retval must not be NULL");
+    if (!contour1) mbcv_detail::bad_arg("mbcv_geometry_matchShapes", "contour1 must not be NULL");
+    if (!contour2) mbcv_detail::bad_arg("mbcv_geometry_matchShapes", "contour2 must not be NULL");
+    double retval = cv::matchShapes(contour1->m, contour2->m, method_, parameter);
+    *out_retval = static_cast<double>(retval);
   });
 }
 
@@ -108,6 +207,44 @@ int32_t mbcv_geometry_minEnclosingCircle(const mbcv_mat* points, double* out_cen
     *out_center_x = static_cast<double>(center.x);
     *out_center_y = static_cast<double>(center.y);
     *out_radius = static_cast<float>(radius);
+  });
+}
+
+int32_t mbcv_geometry_minEnclosingConvexPolygon(const mbcv_mat* points, int32_t k, double* out_retval, mbcv_mat** out_polygon, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  if (out_polygon) *out_polygon = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_geometry_minEnclosingConvexPolygon", "out_retval must not be NULL");
+    if (!out_polygon) mbcv_detail::bad_arg("mbcv_geometry_minEnclosingConvexPolygon", "out_polygon must not be NULL");
+    if (!points) mbcv_detail::bad_arg("mbcv_geometry_minEnclosingConvexPolygon", "points must not be NULL");
+    cv::Mat polygon;
+    double retval = cv::minEnclosingConvexPolygon(points->m, polygon, k);
+    *out_retval = static_cast<double>(retval);
+    *out_polygon = new mbcv_mat{std::move(polygon)};
+  });
+}
+
+int32_t mbcv_geometry_minEnclosingTriangle(const mbcv_mat* points, double* out_retval, mbcv_mat** out_triangle, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  if (out_triangle) *out_triangle = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_geometry_minEnclosingTriangle", "out_retval must not be NULL");
+    if (!out_triangle) mbcv_detail::bad_arg("mbcv_geometry_minEnclosingTriangle", "out_triangle must not be NULL");
+    if (!points) mbcv_detail::bad_arg("mbcv_geometry_minEnclosingTriangle", "points must not be NULL");
+    cv::Mat triangle;
+    double retval = cv::minEnclosingTriangle(points->m, triangle);
+    *out_retval = static_cast<double>(retval);
+    *out_triangle = new mbcv_mat{std::move(triangle)};
+  });
+}
+
+int32_t mbcv_geometry_pointPolygonTest(const mbcv_mat* contour, double pt_x, double pt_y, int32_t measure_dist, double* out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_geometry_pointPolygonTest", "out_retval must not be NULL");
+    if (!contour) mbcv_detail::bad_arg("mbcv_geometry_pointPolygonTest", "contour must not be NULL");
+    double retval = cv::pointPolygonTest(contour->m, cv::Point2f(pt_x, pt_y), (measure_dist != 0));
+    *out_retval = static_cast<double>(retval);
   });
 }
 

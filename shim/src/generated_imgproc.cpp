@@ -50,6 +50,41 @@ int32_t mbcv_imgproc_blur(const mbcv_mat* src, int32_t ksize_w, int32_t ksize_h,
   });
 }
 
+int32_t mbcv_imgproc_boxFilter(const mbcv_mat* src, int32_t ddepth, int32_t ksize_w, int32_t ksize_h, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_imgproc_boxFilter", "out_dst must not be NULL");
+    if (!src) mbcv_detail::bad_arg("mbcv_imgproc_boxFilter", "src must not be NULL");
+    cv::Mat dst;
+    cv::boxFilter(src->m, dst, ddepth, cv::Size(ksize_w, ksize_h));
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_imgproc_sqrBoxFilter(const mbcv_mat* src, int32_t ddepth, int32_t ksize_w, int32_t ksize_h, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_imgproc_sqrBoxFilter", "out_dst must not be NULL");
+    if (!src) mbcv_detail::bad_arg("mbcv_imgproc_sqrBoxFilter", "src must not be NULL");
+    cv::Mat dst;
+    cv::sqrBoxFilter(src->m, dst, ddepth, cv::Size(ksize_w, ksize_h));
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_imgproc_sepFilter2D(const mbcv_mat* src, int32_t ddepth, const mbcv_mat* kernel_x, const mbcv_mat* kernel_y, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_imgproc_sepFilter2D", "out_dst must not be NULL");
+    if (!src) mbcv_detail::bad_arg("mbcv_imgproc_sepFilter2D", "src must not be NULL");
+    if (!kernel_x) mbcv_detail::bad_arg("mbcv_imgproc_sepFilter2D", "kernel_x must not be NULL");
+    if (!kernel_y) mbcv_detail::bad_arg("mbcv_imgproc_sepFilter2D", "kernel_y must not be NULL");
+    cv::Mat dst;
+    cv::sepFilter2D(src->m, dst, ddepth, kernel_x->m, kernel_y->m);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
 int32_t mbcv_imgproc_medianBlur(const mbcv_mat* src, int32_t ksize, mbcv_mat** out_dst, mbcv_error* err) {
   if (out_dst) *out_dst = nullptr;
   return mbcv_detail::guard(err, [&] {
@@ -68,6 +103,17 @@ int32_t mbcv_imgproc_bilateralFilter(const mbcv_mat* src, int32_t d, double sigm
     if (!src) mbcv_detail::bad_arg("mbcv_imgproc_bilateralFilter", "src must not be NULL");
     cv::Mat dst;
     cv::bilateralFilter(src->m, dst, d, sigma_color, sigma_space, border_type);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_imgproc_stackBlur(const mbcv_mat* src, int32_t ksize_w, int32_t ksize_h, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_imgproc_stackBlur", "out_dst must not be NULL");
+    if (!src) mbcv_detail::bad_arg("mbcv_imgproc_stackBlur", "src must not be NULL");
+    cv::Mat dst;
+    cv::stackBlur(src->m, dst, cv::Size(ksize_w, ksize_h));
     *out_dst = new mbcv_mat{std::move(dst)};
   });
 }
@@ -115,6 +161,17 @@ int32_t mbcv_imgproc_Sobel(const mbcv_mat* src, int32_t ddepth, int32_t dx, int3
     if (!src) mbcv_detail::bad_arg("mbcv_imgproc_Sobel", "src must not be NULL");
     cv::Mat dst;
     cv::Sobel(src->m, dst, ddepth, dx, dy, ksize, scale, delta, border_type);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_imgproc_Scharr(const mbcv_mat* src, int32_t ddepth, int32_t dx, int32_t dy, double scale, double delta, int32_t border_type, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_imgproc_Scharr", "out_dst must not be NULL");
+    if (!src) mbcv_detail::bad_arg("mbcv_imgproc_Scharr", "src must not be NULL");
+    cv::Mat dst;
+    cv::Scharr(src->m, dst, ddepth, dx, dy, scale, delta, border_type);
     *out_dst = new mbcv_mat{std::move(dst)};
   });
 }
@@ -175,6 +232,24 @@ int32_t mbcv_imgproc_getStructuringElement(int32_t shape, int32_t ksize_w, int32
   });
 }
 
+int32_t mbcv_imgproc_getGaussianKernel(int32_t ksize, double sigma, int32_t ktype, mbcv_mat** out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_imgproc_getGaussianKernel", "out_retval must not be NULL");
+    cv::Mat retval = cv::getGaussianKernel(ksize, sigma, ktype);
+    *out_retval = new mbcv_mat{std::move(retval)};
+  });
+}
+
+int32_t mbcv_imgproc_getGaborKernel(int32_t ksize_w, int32_t ksize_h, double sigma, double theta, double lambd, double gamma, mbcv_mat** out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_imgproc_getGaborKernel", "out_retval must not be NULL");
+    cv::Mat retval = cv::getGaborKernel(cv::Size(ksize_w, ksize_h), sigma, theta, lambd, gamma);
+    *out_retval = new mbcv_mat{std::move(retval)};
+  });
+}
+
 int32_t mbcv_imgproc_equalizeHist(const mbcv_mat* src, mbcv_mat** out_dst, mbcv_error* err) {
   if (out_dst) *out_dst = nullptr;
   return mbcv_detail::guard(err, [&] {
@@ -207,6 +282,28 @@ int32_t mbcv_imgproc_warpPerspective(const mbcv_mat* src, const mbcv_mat* m, int
     cv::Mat dst;
     cv::warpPerspective(src->m, dst, m->m, cv::Size(dsize_w, dsize_h), flags, border_mode);
     *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_imgproc_warpPolar(const mbcv_mat* src, int32_t dsize_w, int32_t dsize_h, double center_x, double center_y, double max_radius, int32_t flags, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_imgproc_warpPolar", "out_dst must not be NULL");
+    if (!src) mbcv_detail::bad_arg("mbcv_imgproc_warpPolar", "src must not be NULL");
+    cv::Mat dst;
+    cv::warpPolar(src->m, dst, cv::Size(dsize_w, dsize_h), cv::Point2f(center_x, center_y), max_radius, flags);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_imgproc_getRectSubPix(const mbcv_mat* image, int32_t patch_size_w, int32_t patch_size_h, double center_x, double center_y, int32_t patch_type, mbcv_mat** out_patch, mbcv_error* err) {
+  if (out_patch) *out_patch = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_patch) mbcv_detail::bad_arg("mbcv_imgproc_getRectSubPix", "out_patch must not be NULL");
+    if (!image) mbcv_detail::bad_arg("mbcv_imgproc_getRectSubPix", "image must not be NULL");
+    cv::Mat patch;
+    cv::getRectSubPix(image->m, cv::Size(patch_size_w, patch_size_h), cv::Point2f(center_x, center_y), patch, patch_type);
+    *out_patch = new mbcv_mat{std::move(patch)};
   });
 }
 
@@ -263,6 +360,79 @@ int32_t mbcv_imgproc_findContours(const mbcv_mat* image, int32_t mode, int32_t m
   });
 }
 
+int32_t mbcv_imgproc_findContoursLinkRuns(const mbcv_mat* image, mbcv_mat_array** out_contours, mbcv_mat** out_hierarchy, mbcv_error* err) {
+  if (out_contours) *out_contours = nullptr;
+  if (out_hierarchy) *out_hierarchy = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_contours) mbcv_detail::bad_arg("mbcv_imgproc_findContoursLinkRuns", "out_contours must not be NULL");
+    if (!out_hierarchy) mbcv_detail::bad_arg("mbcv_imgproc_findContoursLinkRuns", "out_hierarchy must not be NULL");
+    if (!image) mbcv_detail::bad_arg("mbcv_imgproc_findContoursLinkRuns", "image must not be NULL");
+    std::vector<cv::Mat> contours;
+    cv::Mat hierarchy;
+    cv::findContoursLinkRuns(image->m, contours, hierarchy);
+    *out_contours = mbcv_detail::make_mat_array(std::move(contours));
+    *out_hierarchy = new mbcv_mat{std::move(hierarchy)};
+  });
+}
+
+int32_t mbcv_imgproc_connectedComponents(const mbcv_mat* image, int32_t connectivity, int32_t ltype, int32_t* out_retval, mbcv_mat** out_labels, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  if (out_labels) *out_labels = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_imgproc_connectedComponents", "out_retval must not be NULL");
+    if (!out_labels) mbcv_detail::bad_arg("mbcv_imgproc_connectedComponents", "out_labels must not be NULL");
+    if (!image) mbcv_detail::bad_arg("mbcv_imgproc_connectedComponents", "image must not be NULL");
+    cv::Mat labels;
+    int retval = cv::connectedComponents(image->m, labels, connectivity, ltype);
+    *out_retval = static_cast<int32_t>(retval);
+    *out_labels = new mbcv_mat{std::move(labels)};
+  });
+}
+
+int32_t mbcv_imgproc_distanceTransform(const mbcv_mat* src, int32_t distance_type, int32_t mask_size, int32_t dst_type, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_imgproc_distanceTransform", "out_dst must not be NULL");
+    if (!src) mbcv_detail::bad_arg("mbcv_imgproc_distanceTransform", "src must not be NULL");
+    cv::Mat dst;
+    cv::distanceTransform(src->m, dst, distance_type, mask_size, dst_type);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_imgproc_integral(const mbcv_mat* src, int32_t sdepth, mbcv_mat** out_sum, mbcv_error* err) {
+  if (out_sum) *out_sum = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_sum) mbcv_detail::bad_arg("mbcv_imgproc_integral", "out_sum must not be NULL");
+    if (!src) mbcv_detail::bad_arg("mbcv_imgproc_integral", "src must not be NULL");
+    cv::Mat sum;
+    cv::integral(src->m, sum, sdepth);
+    *out_sum = new mbcv_mat{std::move(sum)};
+  });
+}
+
+int32_t mbcv_imgproc_pyrDown(const mbcv_mat* src, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_imgproc_pyrDown", "out_dst must not be NULL");
+    if (!src) mbcv_detail::bad_arg("mbcv_imgproc_pyrDown", "src must not be NULL");
+    cv::Mat dst;
+    cv::pyrDown(src->m, dst);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_imgproc_pyrUp(const mbcv_mat* src, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_imgproc_pyrUp", "out_dst must not be NULL");
+    if (!src) mbcv_detail::bad_arg("mbcv_imgproc_pyrUp", "src must not be NULL");
+    cv::Mat dst;
+    cv::pyrUp(src->m, dst);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
 int32_t mbcv_imgproc_calcHist(const mbcv_mat_array* images, const mbcv_int_array* channels, const mbcv_mat* mask, const mbcv_int_array* hist_size, const mbcv_float_array* ranges, int32_t accumulate, mbcv_mat** out_hist, mbcv_error* err) {
   if (out_hist) *out_hist = nullptr;
   return mbcv_detail::guard(err, [&] {
@@ -275,6 +445,31 @@ int32_t mbcv_imgproc_calcHist(const mbcv_mat_array* images, const mbcv_int_array
     cv::Mat hist;
     cv::calcHist(images->items, channels->items, mask->m, hist, hist_size->items, ranges->items, (accumulate != 0));
     *out_hist = new mbcv_mat{std::move(hist)};
+  });
+}
+
+int32_t mbcv_imgproc_calcBackProject(const mbcv_mat_array* images, const mbcv_int_array* channels, const mbcv_mat* hist, const mbcv_float_array* ranges, double scale, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_imgproc_calcBackProject", "out_dst must not be NULL");
+    if (!images) mbcv_detail::bad_arg("mbcv_imgproc_calcBackProject", "images must not be NULL");
+    if (!channels) mbcv_detail::bad_arg("mbcv_imgproc_calcBackProject", "channels must not be NULL");
+    if (!hist) mbcv_detail::bad_arg("mbcv_imgproc_calcBackProject", "hist must not be NULL");
+    if (!ranges) mbcv_detail::bad_arg("mbcv_imgproc_calcBackProject", "ranges must not be NULL");
+    cv::Mat dst;
+    cv::calcBackProject(images->items, channels->items, hist->m, dst, ranges->items, scale);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_imgproc_compareHist(const mbcv_mat* h1, const mbcv_mat* h2, int32_t method_, double* out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_imgproc_compareHist", "out_retval must not be NULL");
+    if (!h1) mbcv_detail::bad_arg("mbcv_imgproc_compareHist", "h1 must not be NULL");
+    if (!h2) mbcv_detail::bad_arg("mbcv_imgproc_compareHist", "h2 must not be NULL");
+    double retval = cv::compareHist(h1->m, h2->m, method_);
+    *out_retval = static_cast<double>(retval);
   });
 }
 
@@ -306,6 +501,198 @@ int32_t mbcv_imgproc_getTextSize(const uint8_t* text, size_t text_len, int32_t f
     *out_retval_w = retval.width;
     *out_retval_h = retval.height;
     *out_baseLine = static_cast<int32_t>(baseLine);
+  });
+}
+
+int32_t mbcv_imgproc_getFontScaleFromHeight(int32_t font_face, int32_t pixel_height, int32_t thickness, double* out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_imgproc_getFontScaleFromHeight", "out_retval must not be NULL");
+    double retval = cv::getFontScaleFromHeight(font_face, pixel_height, thickness);
+    *out_retval = static_cast<double>(retval);
+  });
+}
+
+int32_t mbcv_imgproc_createHanningWindow(int32_t win_size_w, int32_t win_size_h, int32_t typ, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_imgproc_createHanningWindow", "out_dst must not be NULL");
+    cv::Mat dst;
+    cv::createHanningWindow(dst, cv::Size(win_size_w, win_size_h), typ);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_imgproc_applyColorMap(const mbcv_mat* src, int32_t colormap, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_imgproc_applyColorMap", "out_dst must not be NULL");
+    if (!src) mbcv_detail::bad_arg("mbcv_imgproc_applyColorMap", "src must not be NULL");
+    cv::Mat dst;
+    cv::applyColorMap(src->m, dst, colormap);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_imgproc_blendLinear(const mbcv_mat* src1, const mbcv_mat* src2, const mbcv_mat* weights1, const mbcv_mat* weights2, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_imgproc_blendLinear", "out_dst must not be NULL");
+    if (!src1) mbcv_detail::bad_arg("mbcv_imgproc_blendLinear", "src1 must not be NULL");
+    if (!src2) mbcv_detail::bad_arg("mbcv_imgproc_blendLinear", "src2 must not be NULL");
+    if (!weights1) mbcv_detail::bad_arg("mbcv_imgproc_blendLinear", "weights1 must not be NULL");
+    if (!weights2) mbcv_detail::bad_arg("mbcv_imgproc_blendLinear", "weights2 must not be NULL");
+    cv::Mat dst;
+    cv::blendLinear(src1->m, src2->m, weights1->m, weights2->m, dst);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_imgproc_alphaComposite(const mbcv_mat* overlay, const mbcv_mat* background, int32_t op, int32_t premultiplied, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_imgproc_alphaComposite", "out_dst must not be NULL");
+    if (!overlay) mbcv_detail::bad_arg("mbcv_imgproc_alphaComposite", "overlay must not be NULL");
+    if (!background) mbcv_detail::bad_arg("mbcv_imgproc_alphaComposite", "background must not be NULL");
+    cv::Mat dst;
+    cv::alphaComposite(overlay->m, background->m, dst, op, (premultiplied != 0));
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_imgproc_demosaicing(const mbcv_mat* src, int32_t code, int32_t dst_cn, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_imgproc_demosaicing", "out_dst must not be NULL");
+    if (!src) mbcv_detail::bad_arg("mbcv_imgproc_demosaicing", "src must not be NULL");
+    cv::Mat dst;
+    cv::demosaicing(src->m, dst, code, dst_cn);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_imgproc_cvtColorTwoPlane(const mbcv_mat* src1, const mbcv_mat* src2, int32_t code, int32_t hint, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_imgproc_cvtColorTwoPlane", "out_dst must not be NULL");
+    if (!src1) mbcv_detail::bad_arg("mbcv_imgproc_cvtColorTwoPlane", "src1 must not be NULL");
+    if (!src2) mbcv_detail::bad_arg("mbcv_imgproc_cvtColorTwoPlane", "src2 must not be NULL");
+    cv::Mat dst;
+    cv::cvtColorTwoPlane(src1->m, src2->m, dst, code, static_cast<cv::AlgorithmHint>(hint));
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_imgproc_cornerHarris(const mbcv_mat* src, int32_t block_size, int32_t ksize, double k, int32_t border_type, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_imgproc_cornerHarris", "out_dst must not be NULL");
+    if (!src) mbcv_detail::bad_arg("mbcv_imgproc_cornerHarris", "src must not be NULL");
+    cv::Mat dst;
+    cv::cornerHarris(src->m, dst, block_size, ksize, k, border_type);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_imgproc_cornerMinEigenVal(const mbcv_mat* src, int32_t block_size, int32_t ksize, int32_t border_type, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_imgproc_cornerMinEigenVal", "out_dst must not be NULL");
+    if (!src) mbcv_detail::bad_arg("mbcv_imgproc_cornerMinEigenVal", "src must not be NULL");
+    cv::Mat dst;
+    cv::cornerMinEigenVal(src->m, dst, block_size, ksize, border_type);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_imgproc_cornerEigenValsAndVecs(const mbcv_mat* src, int32_t block_size, int32_t ksize, int32_t border_type, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_imgproc_cornerEigenValsAndVecs", "out_dst must not be NULL");
+    if (!src) mbcv_detail::bad_arg("mbcv_imgproc_cornerEigenValsAndVecs", "src must not be NULL");
+    cv::Mat dst;
+    cv::cornerEigenValsAndVecs(src->m, dst, block_size, ksize, border_type);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_imgproc_preCornerDetect(const mbcv_mat* src, int32_t ksize, int32_t border_type, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_imgproc_preCornerDetect", "out_dst must not be NULL");
+    if (!src) mbcv_detail::bad_arg("mbcv_imgproc_preCornerDetect", "src must not be NULL");
+    cv::Mat dst;
+    cv::preCornerDetect(src->m, dst, ksize, border_type);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_imgproc_HoughLines(const mbcv_mat* image, double rho, double theta, int32_t threshold, double srn, double stn, double min_theta, mbcv_mat** out_lines, mbcv_error* err) {
+  if (out_lines) *out_lines = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_lines) mbcv_detail::bad_arg("mbcv_imgproc_HoughLines", "out_lines must not be NULL");
+    if (!image) mbcv_detail::bad_arg("mbcv_imgproc_HoughLines", "image must not be NULL");
+    cv::Mat lines;
+    cv::HoughLines(image->m, lines, rho, theta, threshold, srn, stn, min_theta);
+    *out_lines = new mbcv_mat{std::move(lines)};
+  });
+}
+
+int32_t mbcv_imgproc_HoughLinesP(const mbcv_mat* image, double rho, double theta, int32_t threshold, double min_line_length, double max_line_gap, mbcv_mat** out_lines, mbcv_error* err) {
+  if (out_lines) *out_lines = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_lines) mbcv_detail::bad_arg("mbcv_imgproc_HoughLinesP", "out_lines must not be NULL");
+    if (!image) mbcv_detail::bad_arg("mbcv_imgproc_HoughLinesP", "image must not be NULL");
+    cv::Mat lines;
+    cv::HoughLinesP(image->m, lines, rho, theta, threshold, min_line_length, max_line_gap);
+    *out_lines = new mbcv_mat{std::move(lines)};
+  });
+}
+
+int32_t mbcv_imgproc_HoughCircles(const mbcv_mat* image, int32_t method_, double dp, double min_dist, double param1, double param2, int32_t min_radius, int32_t max_radius, mbcv_mat** out_circles, mbcv_error* err) {
+  if (out_circles) *out_circles = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_circles) mbcv_detail::bad_arg("mbcv_imgproc_HoughCircles", "out_circles must not be NULL");
+    if (!image) mbcv_detail::bad_arg("mbcv_imgproc_HoughCircles", "image must not be NULL");
+    cv::Mat circles;
+    cv::HoughCircles(image->m, circles, method_, dp, min_dist, param1, param2, min_radius, max_radius);
+    *out_circles = new mbcv_mat{std::move(circles)};
+  });
+}
+
+int32_t mbcv_imgproc_HoughLinesPointSet(const mbcv_mat* point, int32_t lines_max, int32_t threshold, double min_rho, double max_rho, double rho_step, double min_theta, double max_theta, double theta_step, mbcv_mat** out_lines, mbcv_error* err) {
+  if (out_lines) *out_lines = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_lines) mbcv_detail::bad_arg("mbcv_imgproc_HoughLinesPointSet", "out_lines must not be NULL");
+    if (!point) mbcv_detail::bad_arg("mbcv_imgproc_HoughLinesPointSet", "point must not be NULL");
+    cv::Mat lines;
+    cv::HoughLinesPointSet(point->m, lines, lines_max, threshold, min_rho, max_rho, rho_step, min_theta, max_theta, theta_step);
+    *out_lines = new mbcv_mat{std::move(lines)};
+  });
+}
+
+int32_t mbcv_imgproc_pyrMeanShiftFiltering(const mbcv_mat* src, double sp, double sr, int32_t max_level, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_imgproc_pyrMeanShiftFiltering", "out_dst must not be NULL");
+    if (!src) mbcv_detail::bad_arg("mbcv_imgproc_pyrMeanShiftFiltering", "src must not be NULL");
+    cv::Mat dst;
+    cv::pyrMeanShiftFiltering(src->m, dst, sp, sr, max_level);
+    *out_dst = new mbcv_mat{std::move(dst)};
+  });
+}
+
+int32_t mbcv_imgproc_undistort(const mbcv_mat* src, const mbcv_mat* camera_matrix, const mbcv_mat* dist_coeffs, const mbcv_mat* new_camera_matrix, mbcv_mat** out_dst, mbcv_error* err) {
+  if (out_dst) *out_dst = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_dst) mbcv_detail::bad_arg("mbcv_imgproc_undistort", "out_dst must not be NULL");
+    if (!src) mbcv_detail::bad_arg("mbcv_imgproc_undistort", "src must not be NULL");
+    if (!camera_matrix) mbcv_detail::bad_arg("mbcv_imgproc_undistort", "camera_matrix must not be NULL");
+    if (!dist_coeffs) mbcv_detail::bad_arg("mbcv_imgproc_undistort", "dist_coeffs must not be NULL");
+    if (!new_camera_matrix) mbcv_detail::bad_arg("mbcv_imgproc_undistort", "new_camera_matrix must not be NULL");
+    cv::Mat dst;
+    cv::undistort(src->m, dst, camera_matrix->m, dist_coeffs->m, new_camera_matrix->m);
+    *out_dst = new mbcv_mat{std::move(dst)};
   });
 }
 

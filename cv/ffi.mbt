@@ -599,3 +599,19 @@ fn build_contours_list(items : Array[Array[Point]]) -> ContoursList {
 fn free_contours_list(list : ContoursList) -> Unit {
   raw_contours_list_delete(list)
 }
+
+///|
+/// 期望 (Int, Mat) 两个输出槽（如 connectedComponents 返回 (labels_count, labels)）。
+fn expect_int_mat(res : RawResult) -> (Int, Mat) raise CvError {
+  if raw_result_status(res) != 0 {
+    fail_from(res)
+  }
+  if raw_result_kind(res, 0) != KIND_I64 || raw_result_kind(res, 1) != KIND_MAT {
+    raw_result_delete(res)
+    raise CvError(-1, "internal error: expected (Int, Mat) output slots", "ffi.expect_int_mat")
+  }
+  let n = raw_result_take_i64(res, 0).to_int()
+  let m = raw_result_take_mat(res, 1)
+  raw_result_delete(res)
+  (n, m)
+}
