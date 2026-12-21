@@ -370,3 +370,44 @@ fn expect_int(res : RawResult) -> Int raise CvError {
   raw_result_delete(res)
   v
 }
+
+///|
+fn expect_keypoints(res : RawResult) -> Array[KeyPoint] raise CvError {
+  if raw_result_status(res) != 0 {
+    fail_from(res)
+  }
+  if raw_result_kind(res, 0) != KIND_KEYPOINT_ARRAY {
+    raw_result_delete(res)
+    raise CvError(-1, "internal error: expected KeyPoint array output slot 0", "ffi.expect_keypoints")
+  }
+  let n = raw_result_len(res, 0)
+  let keypoints : Array[KeyPoint] = []
+  for i = 0; i < n; i = i + 1 {
+    keypoints.push({
+      x: raw_result_keypoint_field(res, 0, i, 0),
+      y: raw_result_keypoint_field(res, 0, i, 1),
+      size: raw_result_keypoint_field(res, 0, i, 2),
+      angle: raw_result_keypoint_field(res, 0, i, 3),
+      response: raw_result_keypoint_field(res, 0, i, 4),
+      octave: raw_result_keypoint_field(res, 0, i, 5).to_int(),
+      class_id: raw_result_keypoint_field(res, 0, i, 6).to_int(),
+    })
+  }
+  raw_result_delete(res)
+  keypoints
+}
+
+///|
+fn expect_bool_mat(res : RawResult) -> (Bool, Mat) raise CvError {
+  if raw_result_status(res) != 0 {
+    fail_from(res)
+  }
+  if raw_result_kind(res, 0) != KIND_I64 || raw_result_kind(res, 1) != KIND_MAT {
+    raw_result_delete(res)
+    raise CvError(-1, "internal error: expected (Bool, Mat) output slots", "ffi.expect_bool_mat")
+  }
+  let ok = raw_result_take_i64(res, 0).to_int() != 0
+  let m = raw_result_take_mat(res, 1)
+  raw_result_delete(res)
+  (ok, m)
+}

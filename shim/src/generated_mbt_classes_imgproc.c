@@ -9,7 +9,8 @@ extern void mbcv_imgproc_CLAHE_delete(void* p);
 void* mbcv_mbt_imgproc_createCLAHE(double clipLimit) {
   mbt_result* r = mbt_result_new();
   void* out_retval = NULL;
-  if (mbcv_imgproc_createCLAHE(clipLimit, &out_retval, mbt_result_err(r)) != 0) {
+  int32_t rc = mbcv_imgproc_createCLAHE(clipLimit, &out_retval, mbt_result_err(r));
+  if (rc != 0) {
     mbt_result_mark_failed(r);
     return mbt_result_wrap(r);
   }
@@ -20,7 +21,8 @@ void* mbcv_mbt_imgproc_createCLAHE(double clipLimit) {
 void* mbcv_mbt_imgproc_CLAHE_apply(void* mb_self, void* mb_src) {
   mbt_result* r = mbt_result_new();
   void* out_dst = NULL;
-  if (mbcv_imgproc_CLAHE_apply(mbcv_mbt_class_unwrap(mb_self), mbcv_mbt_mat_unwrap(mb_src), &out_dst, mbt_result_err(r)) != 0) {
+  int32_t rc = mbcv_imgproc_CLAHE_apply(mbcv_mbt_class_unwrap(mb_self), mbcv_mbt_mat_unwrap(mb_src), &out_dst, mbt_result_err(r));
+  if (rc != 0) {
     mbt_result_mark_failed(r);
     return mbt_result_wrap(r);
   }
@@ -30,7 +32,8 @@ void* mbcv_mbt_imgproc_CLAHE_apply(void* mb_self, void* mb_src) {
 
 void* mbcv_mbt_imgproc_CLAHE_setClipLimit(void* mb_self, double clipLimit) {
   mbt_result* r = mbt_result_new();
-  if (mbcv_imgproc_CLAHE_setClipLimit(mbcv_mbt_class_unwrap(mb_self), clipLimit, mbt_result_err(r)) != 0) {
+  int32_t rc = mbcv_imgproc_CLAHE_setClipLimit(mbcv_mbt_class_unwrap(mb_self), clipLimit, mbt_result_err(r));
+  if (rc != 0) {
     mbt_result_mark_failed(r);
     return mbt_result_wrap(r);
   }
@@ -40,7 +43,8 @@ void* mbcv_mbt_imgproc_CLAHE_setClipLimit(void* mb_self, double clipLimit) {
 void* mbcv_mbt_imgproc_CLAHE_getClipLimit(void* mb_self) {
   mbt_result* r = mbt_result_new();
   double out_retval = 0;
-  if (mbcv_imgproc_CLAHE_getClipLimit(mbcv_mbt_class_unwrap(mb_self), &out_retval, mbt_result_err(r)) != 0) {
+  int32_t rc = mbcv_imgproc_CLAHE_getClipLimit(mbcv_mbt_class_unwrap(mb_self), &out_retval, mbt_result_err(r));
+  if (rc != 0) {
     mbt_result_mark_failed(r);
     return mbt_result_wrap(r);
   }
@@ -50,7 +54,8 @@ void* mbcv_mbt_imgproc_CLAHE_getClipLimit(void* mb_self) {
 
 void* mbcv_mbt_imgproc_CLAHE_setTilesGridSize(void* mb_self, int32_t tileGridSize_w, int32_t tileGridSize_h) {
   mbt_result* r = mbt_result_new();
-  if (mbcv_imgproc_CLAHE_setTilesGridSize(mbcv_mbt_class_unwrap(mb_self), tileGridSize_w, tileGridSize_h, mbt_result_err(r)) != 0) {
+  int32_t rc = mbcv_imgproc_CLAHE_setTilesGridSize(mbcv_mbt_class_unwrap(mb_self), tileGridSize_w, tileGridSize_h, mbt_result_err(r));
+  if (rc != 0) {
     mbt_result_mark_failed(r);
     return mbt_result_wrap(r);
   }
@@ -59,7 +64,8 @@ void* mbcv_mbt_imgproc_CLAHE_setTilesGridSize(void* mb_self, int32_t tileGridSiz
 
 void* mbcv_mbt_imgproc_CLAHE_setBitShift(void* mb_self, int32_t bitShift) {
   mbt_result* r = mbt_result_new();
-  if (mbcv_imgproc_CLAHE_setBitShift(mbcv_mbt_class_unwrap(mb_self), bitShift, mbt_result_err(r)) != 0) {
+  int32_t rc = mbcv_imgproc_CLAHE_setBitShift(mbcv_mbt_class_unwrap(mb_self), bitShift, mbt_result_err(r));
+  if (rc != 0) {
     mbt_result_mark_failed(r);
     return mbt_result_wrap(r);
   }
@@ -69,7 +75,8 @@ void* mbcv_mbt_imgproc_CLAHE_setBitShift(void* mb_self, int32_t bitShift) {
 void* mbcv_mbt_imgproc_CLAHE_getBitShift(void* mb_self) {
   mbt_result* r = mbt_result_new();
   int32_t out_retval = 0;
-  if (mbcv_imgproc_CLAHE_getBitShift(mbcv_mbt_class_unwrap(mb_self), &out_retval, mbt_result_err(r)) != 0) {
+  int32_t rc = mbcv_imgproc_CLAHE_getBitShift(mbcv_mbt_class_unwrap(mb_self), &out_retval, mbt_result_err(r));
+  if (rc != 0) {
     mbt_result_mark_failed(r);
     return mbt_result_wrap(r);
   }

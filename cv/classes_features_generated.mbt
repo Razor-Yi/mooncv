@@ -23,12 +23,53 @@ fn expect_ORB(res : RawResult) -> ORB raise CvError {
 }
 
 ///|
+/// OpenCV SIFT 类句柄（由 cv::Ptr<cv::SIFT> 持有）。
+pub type SIFT
+
+///|
+#borrow(res)
+extern "C" fn raw_take_object_SIFT(res : RawResult, slot : Int) -> SIFT = "mbcv_mbt_result_take_object"
+
+///|
+fn expect_SIFT(res : RawResult) -> SIFT raise CvError {
+  if raw_result_status(res) != 0 {
+    fail_from(res)
+  }
+  if raw_result_kind(res, 0) != KIND_OBJECT {
+    raw_result_delete(res)
+    raise CvError(-1, "internal error: expected SIFT object slot", "ffi.expect_SIFT")
+  }
+  let obj = raw_take_object_SIFT(res, 0)
+  raw_result_delete(res)
+  obj
+}
+
+///|
 extern "C" fn raw_orb_create(nfeatures : Int, scaleFactor : Float, nlevels : Int, edgeThreshold : Int, firstLevel : Int, wTA_K : Int) -> RawResult = "mbcv_mbt_features_ORB_create"
 
 ///|
 /// cv2.ORB_create([, nfeatures[, scaleFactor[, nlevels[, edgeThreshold[, firstLevel[, WTA_K[, scoreType[, patchSize[, fastThreshold]]]]]]]]]) -> retval
 pub fn orb_create(nfeatures? : Int = 500, scaleFactor? : Float = 1.2, nlevels? : Int = 8, edgeThreshold? : Int = 31, firstLevel? : Int = 0, wTA_K? : Int = 2) -> ORB raise CvError {
   expect_ORB(raw_orb_create(nfeatures, scaleFactor, nlevels, edgeThreshold, firstLevel, wTA_K))
+}
+
+///|
+extern "C" fn raw_sift_create(nfeatures : Int, nOctaveLayers : Int, contrastThreshold : Double, edgeThreshold : Double, sigma : Double, enable_precise_upscale : Int) -> RawResult = "mbcv_mbt_features_SIFT_create"
+
+///|
+/// cv2.SIFT_create([, nfeatures[, nOctaveLayers[, contrastThreshold[, edgeThreshold[, sigma[, enable_precise_upscale]]]]]]) -> retval
+pub fn sift_create(nfeatures? : Int = 0, nOctaveLayers? : Int = 3, contrastThreshold? : Double = 0.04, edgeThreshold? : Double = 10.0, sigma? : Double = 1.6, enable_precise_upscale? : Bool = false) -> SIFT raise CvError {
+  expect_SIFT(raw_sift_create(nfeatures, nOctaveLayers, contrastThreshold, edgeThreshold, sigma, if enable_precise_upscale { 1 } else { 0 }))
+}
+
+///|
+#borrow(self, image, mask)
+extern "C" fn raw_ORB_detectAndCompute(self : ORB, image : Mat, mask : Mat, useProvidedKeypoints : Int) -> RawResult = "mbcv_mbt_features_ORB_detectAndCompute"
+
+///|
+/// cv2.detectAndCompute(image, mask[, descriptors[, useProvidedKeypoints]]) -> keypoints, descriptors
+pub fn ORB::detectAndCompute(self : ORB, image : Mat, mask : Mat, useProvidedKeypoints? : Bool = false) -> (Array[KeyPoint], Mat) raise CvError {
+  expect_keypoints_mat(raw_ORB_detectAndCompute(self, image, mask, if useProvidedKeypoints { 1 } else { 0 }))
 }
 
 ///|
@@ -189,4 +230,114 @@ extern "C" fn raw_ORB_getFastThreshold(self : ORB) -> RawResult = "mbcv_mbt_feat
 /// cv2.getFastThreshold() -> retval
 pub fn ORB::getFastThreshold(self : ORB) -> Int raise CvError {
   expect_int(raw_ORB_getFastThreshold(self))
+}
+
+///|
+#borrow(self, image, mask)
+extern "C" fn raw_SIFT_detectAndCompute(self : SIFT, image : Mat, mask : Mat, useProvidedKeypoints : Int) -> RawResult = "mbcv_mbt_features_SIFT_detectAndCompute"
+
+///|
+/// cv2.detectAndCompute(image, mask[, descriptors[, useProvidedKeypoints]]) -> keypoints, descriptors
+pub fn SIFT::detectAndCompute(self : SIFT, image : Mat, mask : Mat, useProvidedKeypoints? : Bool = false) -> (Array[KeyPoint], Mat) raise CvError {
+  expect_keypoints_mat(raw_SIFT_detectAndCompute(self, image, mask, if useProvidedKeypoints { 1 } else { 0 }))
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_SIFT_setNFeatures(self : SIFT, maxFeatures : Int) -> RawResult = "mbcv_mbt_features_SIFT_setNFeatures"
+
+///|
+/// cv2.setNFeatures(maxFeatures) -> None
+pub fn SIFT::setNFeatures(self : SIFT, maxFeatures : Int) -> Unit raise CvError {
+  expect_unit(raw_SIFT_setNFeatures(self, maxFeatures))
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_SIFT_getNFeatures(self : SIFT) -> RawResult = "mbcv_mbt_features_SIFT_getNFeatures"
+
+///|
+/// cv2.getNFeatures() -> retval
+pub fn SIFT::getNFeatures(self : SIFT) -> Int raise CvError {
+  expect_int(raw_SIFT_getNFeatures(self))
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_SIFT_setNOctaveLayers(self : SIFT, nOctaveLayers : Int) -> RawResult = "mbcv_mbt_features_SIFT_setNOctaveLayers"
+
+///|
+/// cv2.setNOctaveLayers(nOctaveLayers) -> None
+pub fn SIFT::setNOctaveLayers(self : SIFT, nOctaveLayers : Int) -> Unit raise CvError {
+  expect_unit(raw_SIFT_setNOctaveLayers(self, nOctaveLayers))
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_SIFT_getNOctaveLayers(self : SIFT) -> RawResult = "mbcv_mbt_features_SIFT_getNOctaveLayers"
+
+///|
+/// cv2.getNOctaveLayers() -> retval
+pub fn SIFT::getNOctaveLayers(self : SIFT) -> Int raise CvError {
+  expect_int(raw_SIFT_getNOctaveLayers(self))
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_SIFT_setContrastThreshold(self : SIFT, contrastThreshold : Double) -> RawResult = "mbcv_mbt_features_SIFT_setContrastThreshold"
+
+///|
+/// cv2.setContrastThreshold(contrastThreshold) -> None
+pub fn SIFT::setContrastThreshold(self : SIFT, contrastThreshold : Double) -> Unit raise CvError {
+  expect_unit(raw_SIFT_setContrastThreshold(self, contrastThreshold))
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_SIFT_getContrastThreshold(self : SIFT) -> RawResult = "mbcv_mbt_features_SIFT_getContrastThreshold"
+
+///|
+/// cv2.getContrastThreshold() -> retval
+pub fn SIFT::getContrastThreshold(self : SIFT) -> Double raise CvError {
+  expect_f64(raw_SIFT_getContrastThreshold(self))
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_SIFT_setEdgeThreshold(self : SIFT, edgeThreshold : Double) -> RawResult = "mbcv_mbt_features_SIFT_setEdgeThreshold"
+
+///|
+/// cv2.setEdgeThreshold(edgeThreshold) -> None
+pub fn SIFT::setEdgeThreshold(self : SIFT, edgeThreshold : Double) -> Unit raise CvError {
+  expect_unit(raw_SIFT_setEdgeThreshold(self, edgeThreshold))
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_SIFT_getEdgeThreshold(self : SIFT) -> RawResult = "mbcv_mbt_features_SIFT_getEdgeThreshold"
+
+///|
+/// cv2.getEdgeThreshold() -> retval
+pub fn SIFT::getEdgeThreshold(self : SIFT) -> Double raise CvError {
+  expect_f64(raw_SIFT_getEdgeThreshold(self))
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_SIFT_setSigma(self : SIFT, sigma : Double) -> RawResult = "mbcv_mbt_features_SIFT_setSigma"
+
+///|
+/// cv2.setSigma(sigma) -> None
+pub fn SIFT::setSigma(self : SIFT, sigma : Double) -> Unit raise CvError {
+  expect_unit(raw_SIFT_setSigma(self, sigma))
+}
+
+///|
+#borrow(self)
+extern "C" fn raw_SIFT_getSigma(self : SIFT) -> RawResult = "mbcv_mbt_features_SIFT_getSigma"
+
+///|
+/// cv2.getSigma() -> retval
+pub fn SIFT::getSigma(self : SIFT) -> Double raise CvError {
+  expect_f64(raw_SIFT_getSigma(self))
 }

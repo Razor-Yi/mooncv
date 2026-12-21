@@ -5,10 +5,13 @@
 #include <opencv2/features.hpp>
 
 struct mbcv_ORB { cv::Ptr<cv::ORB> ptr; };
+struct mbcv_SIFT { cv::Ptr<cv::SIFT> ptr; };
 
 extern "C" {
 
 void mbcv_features_ORB_delete(void* p) { delete static_cast<mbcv_ORB*>(p); }
+
+void mbcv_features_SIFT_delete(void* p) { delete static_cast<mbcv_SIFT*>(p); }
 
 int32_t mbcv_features_ORB_create(int32_t nfeatures, float scaleFactor, int32_t nlevels, int32_t edgeThreshold, int32_t firstLevel, int32_t wTA_K, void** out_retval, mbcv_error* err) {
   if (out_retval) *out_retval = nullptr;
@@ -18,6 +21,38 @@ int32_t mbcv_features_ORB_create(int32_t nfeatures, float scaleFactor, int32_t n
     auto* h = new mbcv_ORB();
     h->ptr = retval;
     *out_retval = static_cast<void*>(h);
+  });
+}
+
+int32_t mbcv_features_SIFT_create(int32_t nfeatures, int32_t nOctaveLayers, double contrastThreshold, double edgeThreshold, double sigma, int32_t enable_precise_upscale, void** out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_features_SIFT_create", "out_retval must not be NULL");
+    cv::Ptr<cv::SIFT> retval = cv::SIFT::create(nfeatures, nOctaveLayers, contrastThreshold, edgeThreshold, sigma, (enable_precise_upscale != 0));
+    auto* h = new mbcv_SIFT();
+    h->ptr = retval;
+    *out_retval = static_cast<void*>(h);
+  });
+}
+
+int32_t mbcv_features_ORB_detectAndCompute(const mbcv_ORB* self, const mbcv_mat* image, const mbcv_mat* mask, int32_t useProvidedKeypoints, mbcv_keypoint_array** out_keypoints, mbcv_mat** out_descriptors, mbcv_error* err) {
+  if (out_keypoints) *out_keypoints = nullptr;
+  if (out_descriptors) *out_descriptors = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_ORB_detectAndCompute", "self must not be NULL");
+    if (!out_keypoints) mbcv_detail::bad_arg("mbcv_features_ORB_detectAndCompute", "out_keypoints must not be NULL");
+    if (!out_descriptors) mbcv_detail::bad_arg("mbcv_features_ORB_detectAndCompute", "out_descriptors must not be NULL");
+    if (!image) mbcv_detail::bad_arg("mbcv_features_ORB_detectAndCompute", "image must not be NULL");
+    if (!mask) mbcv_detail::bad_arg("mbcv_features_ORB_detectAndCompute", "mask must not be NULL");
+    std::vector<cv::KeyPoint> keypoints;
+    cv::Mat descriptors;
+    self->ptr->detectAndCompute(image->m, mask->m, keypoints, descriptors, (useProvidedKeypoints != 0));
+    mbcv_keypoint_array* kp_arr = mbcv_keypoint_array_new();
+    for (const auto& k : keypoints) {
+      mbcv_keypoint_array_push(kp_arr, k.pt.x, k.pt.y, k.size, k.angle, k.response, k.octave, k.class_id);
+    }
+    *out_keypoints = kp_arr;
+    *out_descriptors = new mbcv_mat{std::move(descriptors)};
   });
 }
 
@@ -154,6 +189,112 @@ int32_t mbcv_features_ORB_getFastThreshold(const mbcv_ORB* self, int32_t* out_re
     if (!out_retval) mbcv_detail::bad_arg("mbcv_features_ORB_getFastThreshold", "out_retval must not be NULL");
     int retval = self->ptr->getFastThreshold();
     *out_retval = static_cast<int32_t>(retval);
+  });
+}
+
+int32_t mbcv_features_SIFT_detectAndCompute(const mbcv_SIFT* self, const mbcv_mat* image, const mbcv_mat* mask, int32_t useProvidedKeypoints, mbcv_keypoint_array** out_keypoints, mbcv_mat** out_descriptors, mbcv_error* err) {
+  if (out_keypoints) *out_keypoints = nullptr;
+  if (out_descriptors) *out_descriptors = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_SIFT_detectAndCompute", "self must not be NULL");
+    if (!out_keypoints) mbcv_detail::bad_arg("mbcv_features_SIFT_detectAndCompute", "out_keypoints must not be NULL");
+    if (!out_descriptors) mbcv_detail::bad_arg("mbcv_features_SIFT_detectAndCompute", "out_descriptors must not be NULL");
+    if (!image) mbcv_detail::bad_arg("mbcv_features_SIFT_detectAndCompute", "image must not be NULL");
+    if (!mask) mbcv_detail::bad_arg("mbcv_features_SIFT_detectAndCompute", "mask must not be NULL");
+    std::vector<cv::KeyPoint> keypoints;
+    cv::Mat descriptors;
+    self->ptr->detectAndCompute(image->m, mask->m, keypoints, descriptors, (useProvidedKeypoints != 0));
+    mbcv_keypoint_array* kp_arr = mbcv_keypoint_array_new();
+    for (const auto& k : keypoints) {
+      mbcv_keypoint_array_push(kp_arr, k.pt.x, k.pt.y, k.size, k.angle, k.response, k.octave, k.class_id);
+    }
+    *out_keypoints = kp_arr;
+    *out_descriptors = new mbcv_mat{std::move(descriptors)};
+  });
+}
+
+int32_t mbcv_features_SIFT_setNFeatures(const mbcv_SIFT* self, int32_t maxFeatures, mbcv_error* err) {
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_SIFT_setNFeatures", "self must not be NULL");
+    self->ptr->setNFeatures(maxFeatures);
+  });
+}
+
+int32_t mbcv_features_SIFT_getNFeatures(const mbcv_SIFT* self, int32_t* out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_SIFT_getNFeatures", "self must not be NULL");
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_features_SIFT_getNFeatures", "out_retval must not be NULL");
+    int retval = self->ptr->getNFeatures();
+    *out_retval = static_cast<int32_t>(retval);
+  });
+}
+
+int32_t mbcv_features_SIFT_setNOctaveLayers(const mbcv_SIFT* self, int32_t nOctaveLayers, mbcv_error* err) {
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_SIFT_setNOctaveLayers", "self must not be NULL");
+    self->ptr->setNOctaveLayers(nOctaveLayers);
+  });
+}
+
+int32_t mbcv_features_SIFT_getNOctaveLayers(const mbcv_SIFT* self, int32_t* out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_SIFT_getNOctaveLayers", "self must not be NULL");
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_features_SIFT_getNOctaveLayers", "out_retval must not be NULL");
+    int retval = self->ptr->getNOctaveLayers();
+    *out_retval = static_cast<int32_t>(retval);
+  });
+}
+
+int32_t mbcv_features_SIFT_setContrastThreshold(const mbcv_SIFT* self, double contrastThreshold, mbcv_error* err) {
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_SIFT_setContrastThreshold", "self must not be NULL");
+    self->ptr->setContrastThreshold(contrastThreshold);
+  });
+}
+
+int32_t mbcv_features_SIFT_getContrastThreshold(const mbcv_SIFT* self, double* out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_SIFT_getContrastThreshold", "self must not be NULL");
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_features_SIFT_getContrastThreshold", "out_retval must not be NULL");
+    double retval = self->ptr->getContrastThreshold();
+    *out_retval = static_cast<double>(retval);
+  });
+}
+
+int32_t mbcv_features_SIFT_setEdgeThreshold(const mbcv_SIFT* self, double edgeThreshold, mbcv_error* err) {
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_SIFT_setEdgeThreshold", "self must not be NULL");
+    self->ptr->setEdgeThreshold(edgeThreshold);
+  });
+}
+
+int32_t mbcv_features_SIFT_getEdgeThreshold(const mbcv_SIFT* self, double* out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_SIFT_getEdgeThreshold", "self must not be NULL");
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_features_SIFT_getEdgeThreshold", "out_retval must not be NULL");
+    double retval = self->ptr->getEdgeThreshold();
+    *out_retval = static_cast<double>(retval);
+  });
+}
+
+int32_t mbcv_features_SIFT_setSigma(const mbcv_SIFT* self, double sigma, mbcv_error* err) {
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_SIFT_setSigma", "self must not be NULL");
+    self->ptr->setSigma(sigma);
+  });
+}
+
+int32_t mbcv_features_SIFT_getSigma(const mbcv_SIFT* self, double* out_retval, mbcv_error* err) {
+  if (out_retval) *out_retval = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_SIFT_getSigma", "self must not be NULL");
+    if (!out_retval) mbcv_detail::bad_arg("mbcv_features_SIFT_getSigma", "out_retval must not be NULL");
+    double retval = self->ptr->getSigma();
+    *out_retval = static_cast<double>(retval);
   });
 }
 

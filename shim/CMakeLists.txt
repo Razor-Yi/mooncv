@@ -28,7 +28,6 @@ add_library(mbcv STATIC
   src/mbcv_internal.hpp
   src/core.cpp
   src/imgcodecs.cpp
-  src/videoio.cpp
   src/features.cpp
   ${MBCV_GENERATED_SHIM_SOURCES}
 )
@@ -50,8 +49,6 @@ if(MBCV_BUILD_MBT)
   add_library(mbcv_mbt STATIC
     src/mbt_support.c
     src/mbt_core.c
-    src/mbt_videoio.c
-    src/mbt_features.c
     ${MBCV_GENERATED_MBT_SOURCES}
   )
   target_include_directories(mbcv_mbt PRIVATE

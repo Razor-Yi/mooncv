@@ -133,40 +133,6 @@ extern "C" fn raw_int_list_push(list : IntList, value : Int) -> Unit = "mbcv_mbt
 #borrow(list)
 extern "C" fn raw_int_list_delete(list : IntList) -> Unit = "mbcv_mbt_int_list_delete"
 
-// ---------- VideoCapture 类（手写类协议示例） ----------
-
-///|
-extern "C" fn raw_video_capture_new() -> VideoCapture = "mbcv_mbt_videoio_capture_new"
-
-///|
-#borrow(cap, filename)
-extern "C" fn raw_video_capture_open(cap : VideoCapture, filename : String) -> RawResult = "mbcv_mbt_videoio_capture_open"
-
-///|
-#borrow(cap)
-extern "C" fn raw_video_capture_is_opened(cap : VideoCapture) -> RawResult = "mbcv_mbt_videoio_capture_is_opened"
-
-///|
-#borrow(cap)
-extern "C" fn raw_video_capture_read(cap : VideoCapture) -> RawResult = "mbcv_mbt_videoio_capture_read"
-
-///|
-#borrow(cap)
-extern "C" fn raw_video_capture_release(cap : VideoCapture) -> RawResult = "mbcv_mbt_videoio_capture_release"
-
-// ---------- SIFT 工厂与 KeyPoint（手写类/工厂协议示例） ----------
-
-///|
-extern "C" fn raw_sift_create(nfeatures : Int, nOctaveLayers : Int, contrastThreshold : Double, edgeThreshold : Double, sigma : Double, enable_precise_upscale : Int) -> SIFT = "mbcv_mbt_features_sift_create"
-
-///|
-#borrow(sift, image, mask)
-extern "C" fn raw_sift_detect_and_compute(sift : SIFT, image : Mat, mask : Mat) -> RawResult = "mbcv_mbt_features_sift_detect_and_compute"
-
-///|
-#borrow(sift, image)
-extern "C" fn raw_sift_detect_and_compute_no_mask(sift : SIFT, image : Mat) -> RawResult = "mbcv_mbt_features_sift_detect_and_compute_no_mask"
-
 ///|
 #borrow(res)
 extern "C" fn raw_result_keypoint_field(res : RawResult, slot : Int, index : Int, field : Int) -> Double = "mbcv_mbt_result_keypoint_field"

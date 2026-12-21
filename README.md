@@ -9,7 +9,7 @@ MoonBit 封装 OpenCV 5.1 的工程：**函数/类/常量名对齐 `cv2`，调�
   - `mbcv_smoke.exe`：**通过**（`mbcv smoke OK`）
   - 与 Python `opencv-python 5.1.0.95` 的自动像素对照 `tests/parity.py`：**5/5 通过**
   - `codegen/generate.py --check`：**generated files are up to date**（幂等）
-  - 生成器产出：**39 个模块级函数**（5 个模块）+ **2 个类（2 个工厂 + 22 个方法）** + **1893 个常量**
+  - 生成器产出：**39 个模块级函数**（5 个模块）+ **4 个类（3 个工厂 + 3 个构造 + 41 个方法）** + **1893 个常量**
 
 ---
 
@@ -27,24 +27,27 @@ MoonBit 封装 OpenCV 5.1 的工程：**函数/类/常量名对齐 `cv2`，调�
 
 完整 cv2 ↔ MoonBit 签名对照见自动生成的 [docs/api_mapping.md](docs/api_mapping.md)（`codegen/generate.py` 每次运行都会刷新）。
 
-### 类与工厂
+### 类与工厂（全部由 codegen 自动生成）
 
-**自动生成（`codegen/emit_classes.py`）**
+自动生成（`codegen/emit_classes.py` + `allowlist.toml` 的 `[classes.X]`）：
 
-- `CLAHE`：`createCLAHE(clipLimit? : Double = 40.0) -> CLAHE`；方法 `apply(src) -> Mat`、`setClipLimit`/`getClipLimit`、`setTilesGridSize(Size)`、`setBitShift`/`getBitShift`
-- `ORB`：`orb_create(nfeatures? = 500, scaleFactor? = 1.2, nlevels? = 8, edgeThreshold? = 31, firstLevel? = 0, wTA_K? = 2) -> ORB`；16 个 getter/setter 方法（`setMaxFeatures`/`getMaxFeatures`、`setScaleFactor`/`getScaleFactor`、`setNLevels`/`getNLevels` 等）
-- 协议：`struct mbcv_<Class> { cv::Ptr<cv::Class> ptr; }`；工厂返回值通过信封槽 `MBT_KIND_OBJECT` 转成 MoonBit 不透明类句柄，finalizer 释放 `cv::Ptr<T>`；方法首参 `self`
+- `CLAHE`（`imgproc`）：工厂 `createCLAHE(clipLimit? : Double = 40.0) -> CLAHE`；方法 `apply(src) -> Mat`、`setClipLimit`/`getClipLimit`、`setTilesGridSize(Size)`、`setBitShift`/`getBitShift`
+- `ORB`（`features`）：工厂 `orb_create(nfeatures? = 500, scaleFactor? = 1.2, nlevels? = 8, edgeThreshold? = 31, firstLevel? = 0, wTA_K? = 2) -> ORB`；方法 `detectAndCompute(image, mask, useProvidedKeypoints?) -> (Array[KeyPoint], Mat)` + 16 个 getter/setter
+- `SIFT`（`features`）：工厂 `sift_create(nfeatures? = 0, nOctaveLayers? = 3, contrastThreshold? = 0.04, edgeThreshold? : Double = 10.0, sigma? : Double = 1.6, enable_precise_upscale? : Bool = false) -> SIFT`；方法 `detectAndCompute(image, mask, useProvidedKeypoints?) -> (Array[KeyPoint], Mat)` + 10 个 getter/setter
+- `VideoCapture`（`videoio`）：构造函数 `VideoCapture::new()`、`VideoCapture::new_from_file(filename, apiPreference?)`、`VideoCapture::new_from_index(index, apiPreference?)`（`[classes.VideoCapture] constructors = { new = 0, new_from_file = 1, new_from_index = 3 }` 对应 gen2 构造变体序号）；方法 `open(filename, apiPreference?) -> Bool`、`isOpened() -> Bool`、`read() -> (Bool, Mat)`、`grab() -> Bool`、`get(propId) -> Double`、`set(propId, value) -> Bool`、`release() -> Unit`
 
-**手写协议示例（尚未迁入 codegen）**
+协议要点：
 
-- `VideoCapture`：[cv/videoio.mbt](cv/videoio.mbt) — `VideoCapture::new()`、`new_from_file(filename)`、`open(filename) -> Bool`、`isOpened() -> Bool`、`read() -> Mat?`（EOF → `None`）、`release() -> Unit`
-- `SIFT`：[cv/features.mbt](cv/features.mbt) — `SIFT::create(...)` / `sift_create(...)`、`SIFT::detectAndCompute(image, mask?) -> (Array[KeyPoint], Mat)`（`cv::Ptr<cv::SIFT>` + `KeyPoint` 数组槽 `MBT_KIND_KEYPOINT_ARRAY`）
+- `Ptr<Class>` 工厂类（CLAHE/ORB/SIFT）：`struct mbcv_<Class> { cv::Ptr<cv::Class> ptr; }`，工厂返回值通过信封槽 `MBT_KIND_OBJECT` 转成不透明类句柄，finalizer 释放 `cv::Ptr<T>`
+- 构造类（VideoCapture）：`struct mbcv_<Class> { cv::Class obj; }`，构造函数 shim 直接 `new mbcv_<Class>{ cv::VideoCapture(args...) }`，方法调用 `self->obj.method(...)`
+- 方法首参隐式 `self`（raw shim/适配器首参，MoonBit 生成 `Type::method(self, ...)`）；`vector_KeyPoint` 输出映射为 `Array[KeyPoint]`（槽 `MBT_KIND_KEYPOINT_ARRAY`），C++ 侧用 `mbcv_keypoint_array_new/push` 转为 `mbcv_keypoint_array`
+- 基类方法（如 `Feature2D::detectAndCompute`）在 `extract.py` 中按继承链合并进具体类；工厂名 `X_create` → `x_create`（`ORB_create` → `orb_create`、`SIFT_create` → `sift_create`）
 
 ### 类型与容器支持
 
 - **输入类型**：`Mat`、`Int`、`Double`、`Float`、`Bool`、`Size`、`Point`、`Point2f`、`Scalar`、`String`（UTF-8 传递）、`AlgorithmHint`
-- **输出槽**：`Mat`、`Double`、`Int`、`Bool`、`Point`（2 个 I64 槽）、`Rect`（4 个 I64 槽）、`Moments`（24 个 double 的 `F64_ARRAY` 槽）、`Bytes`、`MAT_ARRAY`、`KEYPOINT_ARRAY`、`OBJECT`
-- **输入容器**：`Array[Mat]`（`merge` 等）、`Array[Int]`（`imwrite`/`imencode` 的 `params`、`calcHist` 的 `channels`/`histSize`）、`Array[Float]`（`calcHist` 的 `ranges`）
+- **输出槽**：`Mat`、`Double`、`Int`、`Bool`、`Point`（2 个 I64 槽）、`Rect`（4 个 I64 槽）、`Moments`（24 个 double 的 `F64_ARRAY` 槽）、`Bytes`、`MAT_ARRAY`、`KEYPOINT_ARRAY`（`vector<KeyPoint>` → `Array[KeyPoint]`）、`OBJECT`（类句柄）
+- **输入容器**：`Array[Mat]`（`merge` 等）、`Array[Int]`（`imwrite`/`imencode` 的 `params`、`calcHist` 的 `channels`/`histSize`）、`Array[Float]`（`calcHist` 的 `ranges`）；输入 `vector<KeyPoint>`（如 `Feature2D::compute`）尚未支持
 - **零拷贝视图**：`Mat::from_bytes_view(rows, cols, typ, data : Bytes)` 直接引用 MoonBit `Bytes` 内存，`moonbit_incref` 保持源缓冲存活，`release()`/finalizer 时 `moonbit_decref`（`Mat` 应作为只读输入）
 - **错误模型**：统一 `raise CvError(code, message, func)`；`cv::Exception` 在 shim 边界内转成 `mbcv_error`，绝不跨 C ABI
 - **提前释放**：`Mat::release()` 可提前释放；类句柄由外部对象 finalizer 回收
@@ -106,26 +109,24 @@ E:\Study\cv2\
 │  ├─ extract.py                         # 复用 OpenCV hdr_parser/gen2 抽取函数/类/常量元数据
 │  ├─ normalize.py                       # allowlist/重载选择/类型与返回形状归一化、类与工厂归一化
 │  ├─ emit.py                            # 函数：C++ shim + C 适配器 + MoonBit sys/包装 + 常量 + API 文档
-│  ├─ emit_classes.py                    # 类/工厂：shim + 适配器 + MoonBit 类包装 + 文档类表
+│  ├─ emit_classes.py                    # 类/工厂/构造：shim + 适配器 + MoonBit 类包装 + 文档类表
 │  ├─ generate.py                        # 总入口；--check 幂等检查
 │  ├─ allowlist.toml                     # 模块函数 + [classes.X] 允许清单
 │  ├─ overrides.toml                     # 参数重命名、skip_shim 等手工规则
 │  └─ out/                               # 中间产物（已 gitignore）
 ├─ shim/                                 # C++ 胶水层（纯 C ABI + MoonBit 适配器）
-│  ├─ include/mbcv.h                     # 纯 C ABI 声明（含手写类/工厂协议）
+│  ├─ include/mbcv.h                     # 纯 C ABI 声明（手写 raw + 生成器函数/类）
 │  ├─ include/mbcv_mbt_support.h         # 适配器/信封/外部对象支撑声明
 │  ├─ src/core.cpp                       # 手写：mbcv_mat 生命周期、错误守卫、容器、零拷贝 owner 回调
-│  ├─ src/imgcodecs.cpp                  # 手写：UTF-8 路径安全的 imread/imwrite raw shim
-│  ├─ src/videoio.cpp / mbt_videoio.c    # 手写：VideoCapture 类协议
-│  ├─ src/features.cpp / mbt_features.c  # 手写：SIFT + KeyPoint 数组
+│  ├─ src/imgcodecs.cpp                  # 手写：imread/imwrite/imencode 的路径安全 + 临时文件编码 raw shim
+│  ├─ src/features.cpp                   # 手写：KeyPoint 数组容器辅助（mbcv_keypoint_array_*）
 │  ├─ src/mbt_support.c                  # 手写：唯一 include moonbit.h 的支撑层
 │  ├─ src/generated_*.cpp                # 生成器产出：函数/类 raw C ABI shim
 │  ├─ src/generated_mbt_*.c              # 生成器产出：RawResult 适配器
 │  └─ tests/smoke.c                      # 纯 C ABI 冒烟测试
 ├─ cv/                                   # MoonBit 包 `cv`（导入为 @cv）
 │  ├─ types.mbt / ffi.mbt / sys.mbt      # 手写核心：类型、guard helpers、extern 声明
-│  ├─ mat.mbt / videoio.mbt / features.mbt
-│  ├─ *_generated.mbt / classes_*_generated.mbt / constants_generated.mbt
+│  ├─ mat.mbt
 │  └─ *_test.mbt                         # 测试（32 个）
 ├─ tests/parity.py                       # 自动像素对照脚本
 └─ scripts/build_native.ps1 / .cmd       # 一键构建/测试脚本
@@ -138,10 +139,10 @@ E:\Study\cv2\
 1. **抽取（`extract.py`）**：从 OpenCV 源码 `modules/python/src2` 导入 `hdr_parser.py`/`gen2.py`，解析 `hdr_parser.opencv_hdr_list`（额外显式解析 `geometry/include/opencv2/geometry/2d.hpp`，它被 `geometry.hpp` include 但不在默认列表里），得到函数/类/重载/参数/默认值与 Python 可见名；常量值用 `.venv` 里 `cv2` 解析。输出 `codegen/out/raw_ir.json`。
 2. **归一化（`normalize.py`）**：
    - 模块函数：读取 `allowlist.toml` 与 `overrides.toml`；丢弃 UMat 变体与不支持的类型/返回形状；丢弃 `dst` 类输出入参并按 Python 顺序放回返回值；可选参数转带标签可选参数；遇到复合默认值（`Point(-1,-1)`、`Scalar()`、`Mat()` 等）则停止暴露该参数及之后的参数（由 C++ 默认值补齐，记录在 `skipped_optional`）；
-   - 类/工厂：`normalize_classes()` 读取 `[classes.X]` 的 `factory` + `methods`，支持 `Ptr<Class>` 返回值与绑定方法。
+   - 类/工厂/构造：`normalize_classes()` 读取 `[classes.X]` 的 `factory` + `methods` + `constructors`（`{ 名称 = gen2 构造变体序号 }`），支持 `Ptr<Class>` 工厂、隐式 `self` 绑定方法、`vector_KeyPoint` 输出；`extract.py` 按继承链合并基类方法（如 `Feature2D::detectAndCompute`）。
 3. **发射**：
    - `emit.py`：`shim/src/generated_<module>.cpp`（raw C ABI）、`shim/src/generated_mbt_<module>.c`（适配器）、`cv/sys_generated.mbt`、`cv/<module>_generated.mbt`、`cv/constants_generated.mbt`、`docs/api_mapping.md`；
-   - `emit_classes.py`：`shim/src/generated_classes_<module>.cpp`、`shim/src/generated_mbt_classes_<module>.c`、`cv/classes_<module>_generated.mbt`，并追加 `docs/api_mapping.md` 的类/工厂表。
+   - `emit_classes.py`：`shim/src/generated_classes_<module>.cpp`、`shim/src/generated_mbt_classes_<module>.c`、`cv/classes_<module>_generated.mbt`（Ptr 工厂类用 `ptr` 存储，构造类用 `obj` 值存储），并追加 `docs/api_mapping.md` 的类/工厂/构造表。
 4. **幂等检查**：`generate.py --check` 重新生成并比较所有生成文件，有差异则还原并退出 1。`CMakeLists.txt` 用 GLOB 自动纳入 `generated_*.cpp` / `generated_mbt_*.c`。
 
 ---
@@ -152,7 +153,7 @@ E:\Study\cv2\
 |---|---|---|
 | 命名空间 | `cv2.foo` | `@cv.foo`（单包 `cv`） |
 | 函数名 | `imread`、`cvtColor`、`matchTemplate` | 小写开头规则：`Canny/GaussianBlur/Sobel/Laplacian` → `canny/gaussianBlur/sobel/laplacian`，其余同名 |
-| 类/工厂名 | `CLAHE`、`ORB_create`、`createCLAHE` | `CLAHE`、`orb_create`（`X_create` → `x_create`）、`createCLAHE`；`SIFT::create()`/`sift_create()` |
+| 类/工厂名 | `CLAHE`、`ORB_create`、`SIFT_create`、`createCLAHE`、`VideoCapture()` | `CLAHE`、`orb_create`、`sift_create`（`X_create` → `x_create`）、`createCLAHE`；`VideoCapture::new()`/`new_from_file`/`new_from_index` |
 | 常量 | `cv2.COLOR_BGR2GRAY` | 同名 `@cv.COLOR_BGR2GRAY`（`Int`） |
 | 失败处理 | 返回 `None`/`False` 或 `cv2.error` | 统一 `raise CvError(code, message, func)`，用 `try!`/`catch`；`imwrite`/`imencode` 的 bool 成功标志转 `Unit`/`Bytes` + `raise` |
 | 可选参数 | kwargs | 带标签可选参数 + 头文件默认值 |
@@ -187,8 +188,8 @@ E:\Study\cv2\
 - `cv/moments_perspective_test.mbt`：`moments`、`getPerspectiveTransform`
 - `cv/calc_hist_test.mbt`：`calcHist` 容器输入
 - `cv/classes_generated_test.mbt`：自动生成的 `CLAHE` 与 `ORB` 工厂/方法
-- `cv/features_test.mbt`：手写 `SIFT::create` + `detectAndCompute`
-- `cv/videoio_test.mbt`：手写 `VideoCapture` 类协议
+- `cv/features_test.mbt`：自动生成的 `SIFT` 工厂 `sift_create` + `detectAndCompute`（KeyPoint 数组 + 描述子）
+- `cv/videoio_test.mbt`：自动生成的 `VideoCapture` 构造（`new`/`new_from_file`）与方法（`open`/`isOpened`/`read`/`release`）
 - `cv/zerocopy_test.mbt`：`Mat::from_bytes_view` 源缓冲保活与释放
 - `cv/parity_export_test.mbt`：导出 `_parity_*.png` 供 `tests/parity.py` 对照（脚本结束时清理）
 
@@ -196,8 +197,8 @@ E:\Study\cv2\
 
 ## 已知注意点 / 后续
 
-- `mbcv.lib` 以 `/MT` 构建，而 OpenCV 官方 DLL 是 `/MD`；`imwrite`/`imencode` 的 `std::vector<uchar>` 跨边界由 OpenCV 扩容、shim 析构。当前 20 次往返测试正常，后续可改为在 shim 内统一管理缓冲以彻底规避跨 CRT STL 传递。
-- **类/工厂**：`CLAHE`、`ORB` 已由 codegen 自动生成；`SIFT` 与 `VideoCapture` 仍是手写协议示例。后续可将 SIFT 迁移进 codegen（需要把 `KeyPoint` 输出类型槽 `vector_KeyPoint` 接入 normalize/emitter）以及为 `VideoCapture` 增加构造重载规则（`X_create` 之外的 `new`/`open` 模式）。
-- ORB 继承自 `Feature2D` 的 `detect`/`compute`/`detectAndCompute` 尚未生成（依赖 KeyPoint 输出类型）；目前 ORB 提供工厂与全部 getter/setter。
-- 更多可扩：`allowlist.toml` 增加更多 `imgproc`/`core`/`features` 函数与类；`calcHist` 已支持 `vector_float` 与容器输入；`getPerspectiveTransform` 在 OpenCV 5 直接接受 Mat。
-- 仅支持 MoonBit native（MSVC x64）；Wasm/JS 未支持；`.venv` 的 `uv python install 3.12` 曾因本机 aliyun 镜像 404 失败，当前使用已装的 uv 托管 CPython 3.15.3（opencv-python 5.1.0.95 有 wheel）。
+- **跨 CRT STL 归属已规避**：`mbcv.lib` 以 `/MT` 构建、OpenCV 官方 DLL 以 `/MD` 构建。`imwrite`/`imencode` 不再让 OpenCV 以 `/MD` 扩容 `std::vector<uchar>` 再由 shim `/MT` 析构，而是统一在 `shim/src/imgcodecs.cpp` 内经 ASCII 临时文件调用 `cv::imwrite`（编码与缓冲全部在 OpenCV DLL 内完成），再用 shim 自己的 CRT 文件流读回字节（`imencode` 输出用 `malloc` 复制给 C ABI；`imwrite` 用宽路径 `std::ofstream` 写入目标）。`imread` 用 `Mat` 头引用 shim 自己的文件缓冲后调用 `cv::imdecode`。非空 `params` 仍以只读 `const std::vector<int>&` 传入（OpenCV 不接管所有权）。
+- **类/工厂已全部接入 codegen**：`CLAHE`、`ORB`、`SIFT`（`Ptr<Class>` 工厂）、`VideoCapture`（构造重载 + 值存储）均为自动生成；不再有手写的类协议文件。仅 `shim/src/features.cpp` 保留 `KeyPoint` 数组容器辅助函数。
+- **尚未支持**：输入 `vector<KeyPoint>`（`Feature2D::compute`），`getDefaultName() -> String` 这类 String 返回值，更多类/模块（当前 allowlist 为 CLAHE/ORB/SIFT/VideoCapture 与 39 个模块级函数）；可继续在 `allowlist.toml` 扩充并在 `overrides.toml` 调整。
+- 仅支持 MoonBit native（Windows MSVC x64）；Wasm/JS 未支持。`.venv` 的 `uv python install 3.12` 曾因本机 aliyun 镜像 404 失败，当前使用 uv 托管 CPython 3.15.3（opencv-python 5.1.0.95 有 wheel）。
+

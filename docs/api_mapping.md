@@ -51,12 +51,17 @@ an uppercase letter have their first letter lowercased (`cv2.Canny` -> `@cv.cann
 |---|---|---|
 | `cv2.createCLAHE([, clipLimit[, tileGridSize]]) -> retval` | `@cv.createCLAHE(clipLimit? : Double = 40.0) -> CLAHE` | class factory |
 | `cv2.ORB_create([, nfeatures[, scaleFactor[, nlevels[, edgeThreshold[, firstLevel[, WTA_K[, scoreType[, patchSize[, fastThreshold]]]]]]]]]) -> retval` | `@cv.orb_create(nfeatures? : Int = 500, scaleFactor? : Float = 1.2, nlevels? : Int = 8, edgeThreshold? : Int = 31, firstLevel? : Int = 0, wTA_K? : Int = 2) -> ORB` | class factory |
+| `cv2.SIFT_create([, nfeatures[, nOctaveLayers[, contrastThreshold[, edgeThreshold[, sigma[, enable_precise_upscale]]]]]]) -> retval` | `@cv.sift_create(nfeatures? : Int = 0, nOctaveLayers? : Int = 3, contrastThreshold? : Double = 0.04, edgeThreshold? : Double = 10.0, sigma? : Double = 1.6, enable_precise_upscale? : Bool = false) -> SIFT` | class factory |
+| `cv2.VideoCapture() -> <VideoCapture object>` | `@cv.VideoCapture::new() -> VideoCapture` | constructor |
+| `cv2.VideoCapture(filename[, apiPreference]) -> <VideoCapture object>` | `@cv.VideoCapture::new_from_file(filename : String, apiPreference? : Int = CAP_ANY) -> VideoCapture` | constructor |
+| `cv2.VideoCapture(index[, apiPreference]) -> <VideoCapture object>` | `@cv.VideoCapture::new_from_index(index : Int, apiPreference? : Int = CAP_ANY) -> VideoCapture` | constructor |
 | `cv2.apply(src[, dst]) -> dst` | `@cv.CLAHE::apply(self : CLAHE, src : Mat) -> Mat` | |
 | `cv2.setClipLimit(clipLimit) -> None` | `@cv.CLAHE::setClipLimit(self : CLAHE, clipLimit : Double) -> Unit` | |
 | `cv2.getClipLimit() -> retval` | `@cv.CLAHE::getClipLimit(self : CLAHE) -> Double` | |
 | `cv2.setTilesGridSize(tileGridSize) -> None` | `@cv.CLAHE::setTilesGridSize(self : CLAHE, tileGridSize : Size) -> Unit` | |
 | `cv2.setBitShift(bitShift) -> None` | `@cv.CLAHE::setBitShift(self : CLAHE, bitShift : Int) -> Unit` | |
 | `cv2.getBitShift() -> retval` | `@cv.CLAHE::getBitShift(self : CLAHE) -> Int` | |
+| `cv2.detectAndCompute(image, mask[, descriptors[, useProvidedKeypoints]]) -> keypoints, descriptors` | `@cv.ORB::detectAndCompute(self : ORB, image : Mat, mask : Mat, useProvidedKeypoints? : Bool = false) -> (Array[KeyPoint], Mat)` | |
 | `cv2.setMaxFeatures(maxFeatures) -> None` | `@cv.ORB::setMaxFeatures(self : ORB, maxFeatures : Int) -> Unit` | |
 | `cv2.getMaxFeatures() -> retval` | `@cv.ORB::getMaxFeatures(self : ORB) -> Int` | |
 | `cv2.setScaleFactor(scaleFactor) -> None` | `@cv.ORB::setScaleFactor(self : ORB, scaleFactor : Double) -> Unit` | |
@@ -73,3 +78,21 @@ an uppercase letter have their first letter lowercased (`cv2.Canny` -> `@cv.cann
 | `cv2.getPatchSize() -> retval` | `@cv.ORB::getPatchSize(self : ORB) -> Int` | |
 | `cv2.setFastThreshold(fastThreshold) -> None` | `@cv.ORB::setFastThreshold(self : ORB, fastThreshold : Int) -> Unit` | |
 | `cv2.getFastThreshold() -> retval` | `@cv.ORB::getFastThreshold(self : ORB) -> Int` | |
+| `cv2.detectAndCompute(image, mask[, descriptors[, useProvidedKeypoints]]) -> keypoints, descriptors` | `@cv.SIFT::detectAndCompute(self : SIFT, image : Mat, mask : Mat, useProvidedKeypoints? : Bool = false) -> (Array[KeyPoint], Mat)` | |
+| `cv2.setNFeatures(maxFeatures) -> None` | `@cv.SIFT::setNFeatures(self : SIFT, maxFeatures : Int) -> Unit` | |
+| `cv2.getNFeatures() -> retval` | `@cv.SIFT::getNFeatures(self : SIFT) -> Int` | |
+| `cv2.setNOctaveLayers(nOctaveLayers) -> None` | `@cv.SIFT::setNOctaveLayers(self : SIFT, nOctaveLayers : Int) -> Unit` | |
+| `cv2.getNOctaveLayers() -> retval` | `@cv.SIFT::getNOctaveLayers(self : SIFT) -> Int` | |
+| `cv2.setContrastThreshold(contrastThreshold) -> None` | `@cv.SIFT::setContrastThreshold(self : SIFT, contrastThreshold : Double) -> Unit` | |
+| `cv2.getContrastThreshold() -> retval` | `@cv.SIFT::getContrastThreshold(self : SIFT) -> Double` | |
+| `cv2.setEdgeThreshold(edgeThreshold) -> None` | `@cv.SIFT::setEdgeThreshold(self : SIFT, edgeThreshold : Double) -> Unit` | |
+| `cv2.getEdgeThreshold() -> retval` | `@cv.SIFT::getEdgeThreshold(self : SIFT) -> Double` | |
+| `cv2.setSigma(sigma) -> None` | `@cv.SIFT::setSigma(self : SIFT, sigma : Double) -> Unit` | |
+| `cv2.getSigma() -> retval` | `@cv.SIFT::getSigma(self : SIFT) -> Double` | |
+| `cv2.open(filename[, apiPreference]) -> retval` | `@cv.VideoCapture::open(self : VideoCapture, filename : String, apiPreference? : Int = CAP_ANY) -> Bool` | |
+| `cv2.isOpened() -> retval` | `@cv.VideoCapture::isOpened(self : VideoCapture) -> Bool` | |
+| `cv2.release() -> None` | `@cv.VideoCapture::release(self : VideoCapture) -> Unit` | |
+| `cv2.read([, image]) -> retval, image` | `@cv.VideoCapture::read(self : VideoCapture) -> (Bool, Mat)` | |
+| `cv2.grab() -> retval` | `@cv.VideoCapture::grab(self : VideoCapture) -> Bool` | |
+| `cv2.get(propId) -> retval` | `@cv.VideoCapture::get(self : VideoCapture, propId : Int) -> Double` | |
+| `cv2.set(propId, value) -> retval` | `@cv.VideoCapture::set(self : VideoCapture, propId : Int, value : Double) -> Bool` | |

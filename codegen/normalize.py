@@ -55,6 +55,7 @@ OUTPUT_ARG_TYPES: dict[str, tuple[str, str]] = {
     "Mat": ("mat", "Mat"),
     "vector_Mat": ("mat_array", "Array[Mat]"),
     "vector_uchar": ("bytes", "Bytes"),
+    "vector_KeyPoint": ("keypoints", "Array[KeyPoint]"),
     "double*": ("double", "Double"),
     "float*": ("float", "Float"),
     "int*": ("int", "Int"),
@@ -74,9 +75,12 @@ RETURN_SHAPES: dict[tuple[str, ...], tuple[str, str]] = {
     ("bool",): ("Bool", "expect_bool"),
     ("double", "mat"): ("(Double, Mat)", "expect_f64_mat"),
     ("int", "mat"): ("(Int, Mat)", "expect_int_mat"),
+    ("bool", "mat"): ("(Bool, Mat)", "expect_bool_mat"),
     ("mat_array",): ("Array[Mat]", "expect_mat_array"),
     ("mat_array", "mat"): ("(Array[Mat], Mat)", "expect_mat_array_mat"),
     ("bytes",): ("Bytes", "expect_bytes"),
+    ("keypoints",): ("Array[KeyPoint]", "expect_keypoints"),
+    ("keypoints", "mat"): ("(Array[KeyPoint], Mat)", "expect_keypoints_mat"),
     ("rect",): ("Rect", "expect_rect"),
     ("point",): ("Point", "expect_point"),
     ("double", "double", "point", "point"): ("(Double, Double, Point, Point)", "expect_minmax"),
@@ -460,10 +464,10 @@ def normalize_classes(
     overrides_path: str | Path = DEFAULT_OVERRIDES,
     cv2_module: Any = None,
     used_constants: set[str] | None = None,
-) -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
-    """Normalize class factories (Ptr<Class>) and bound methods.
+) -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
+    """Normalize class factories (Ptr<Class>), constructors and bound methods.
 
-    Returns (classes, factories_by_class, method_entries, unsupported).
+    Returns (classes, factories_by_class, method_entries, constructor_entries, unsupported).
     """
     if cv2_module is None:
         import cv2 as cv2_module  # type: ignore
@@ -477,6 +481,7 @@ def normalize_classes(
     classes_out: list[dict[str, Any]] = []
     factories: dict[str, dict[str, Any]] = {}
     method_entries: list[dict[str, Any]] = []
+    constructor_entries: list[dict[str, Any]] = []
     unsupported: list[dict[str, Any]] = []
 
     for cname, cfg in allow.get("classes", {}).items():
@@ -533,6 +538,29 @@ def normalize_classes(
                 unsupported.append({"module": module, "function": f"{cname}.{mname}", "reasons": reasons[:2]})
             else:
                 method_entries.append(selected)
-        classes_out.append({"name": cname, "module": module, "has_factory": factory_entry is not None})
+        ctor_cfg = cfg.get("constructors", {})
+        for ctor_name, vidx in ctor_cfg.items():
+            ctors = meta.get("constructors", [])
+            if not isinstance(vidx, int) or vidx < 0 or vidx >= len(ctors):
+                unsupported.append({"module": module, "function": f"{cname}.{ctor_name}", "reasons": ["constructor variant index out of range"]})
+                continue
+            v = dict(ctors[vidx])
+            v["is_constructor"] = False
+            v["rettype"] = f"Ptr<{cname}>"
+            v["py_outlist"] = [["retval", -1]]
+            try:
+                e = _try_variant(f"{cname}_{ctor_name}", module, v, vidx, constants, cv2_module, renames, used_constants, ptr_classes={cname})
+            except Reject as exc:
+                unsupported.append({"module": module, "function": f"{cname}.{ctor_name}", "reasons": [str(exc)]})
+                continue
+            e["is_method"] = False
+            e["is_constructor"] = True
+            e["owner_class"] = cname
+            e["method_name"] = ctor_name
+            e["skip_shim"] = False
+            constructor_entries.append(e)
+        storage = "value" if constructor_entries and not any(c["name"] == cname for c in classes_out) else "ptr"
+        has_ctors = any(e["owner_class"] == cname for e in constructor_entries)
+        classes_out.append({"name": cname, "module": module, "has_factory": factory_entry is not None, "storage": "value" if has_ctors else "ptr"})
 
-    return classes_out, factories, method_entries, unsupported
+    return classes_out, factories, method_entries, constructor_entries, unsupported

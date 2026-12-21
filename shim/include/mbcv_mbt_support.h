@@ -62,13 +62,8 @@ mbcv_float_array* mbcv_mbt_float_list_unwrap(void* mb_list);
 void* mbcv_mbt_mat_wrap(mbcv_mat* handle);
 mbcv_mat* mbcv_mbt_mat_unwrap(void* mb_mat);
 
-/* VideoCapture 类句柄的外部对象 */
-void* mbcv_mbt_video_capture_wrap(mbcv_video_capture* handle);
-mbcv_video_capture* mbcv_mbt_video_capture_unwrap(void* mb_cap);
 
-/* SIFT 类句柄与 KeyPoint 数组槽 */
-void* mbcv_mbt_sift_wrap(mbcv_sift* handle);
-mbcv_sift* mbcv_mbt_sift_unwrap(void* mb_sift);
+/* KeyPoint 数组槽 */
 void mbt_result_put_keypoint_array(mbt_result* r, int32_t slot, mbcv_keypoint_array* arr);
 void mbt_result_put_object(mbt_result* r, int32_t slot, void* handle, void (*deleter)(void*));
 void* mbcv_mbt_result_take_object(void* mb_res, int32_t slot);

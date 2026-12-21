@@ -27,6 +27,8 @@ def _factory_callee(entry: dict[str, Any]) -> str:
 def _shim_out_params(out: dict[str, Any]) -> list[str]:
     if out["kind"] == "ptr":
         return [f"void** out_{out['name']}"]
+    if out["kind"] == "keypoints":
+        return [f"mbcv_keypoint_array** out_{out['name']}"]
     return base._shim_output_params(out)
 
 
@@ -36,17 +38,18 @@ def _return_ctype(out: dict[str, Any], entry: dict[str, Any]) -> str:
     return base._cpp_return_ctype(out)
 
 
-def _emit_shim_fn(entry: dict[str, Any]) -> str:
+def _emit_shim_fn(entry: dict[str, Any], storage: str = "ptr") -> str:
     sym = entry["shim_symbol"]
     inputs = entry["inputs"]
     outputs = entry["outputs"]
     by_label = {inp["label"]: inp for inp in inputs}
     is_method = bool(entry.get("is_method"))
+    is_ctor = bool(entry.get("is_constructor"))
     cls = entry.get("owner_class") or entry.get("factory_class")
 
     params: list[str] = []
     if is_method:
-        params.append(f"const mbcv_{cls}* self")
+        params.append(f"mbcv_{cls}* self" if storage == "value" else f"const mbcv_{cls}* self")
     for inp in inputs:
         params += base._shim_input_params(inp)
     for out in outputs:
@@ -58,7 +61,7 @@ def _emit_shim_fn(entry: dict[str, Any]) -> str:
         name = out["name"]
         if out["kind"] == "ptr":
             lines.append(f"  if (out_{name}) *out_{name} = nullptr;")
-        elif out["kind"] == "mat":
+        elif out["kind"] in ("mat", "keypoints"):
             lines.append(f"  if (out_{name}) *out_{name} = nullptr;")
         elif out["kind"] in ("int", "bool"):
             lines.append(f"  if (out_{name}) *out_{name} = 0;")
@@ -66,7 +69,10 @@ def _emit_shim_fn(entry: dict[str, Any]) -> str:
             lines.append(f"  if (out_{name}) *out_{name} = 0;")
     lines.append("  return mbcv_detail::guard(err, [&] {")
     if is_method:
-        lines.append(f'    if (!self || !self->ptr) mbcv_detail::bad_arg("{sym}", "self must not be NULL");')
+        if storage == "value":
+            lines.append(f'    if (!self) mbcv_detail::bad_arg("{sym}", "self must not be NULL");')
+        else:
+            lines.append(f'    if (!self || !self->ptr) mbcv_detail::bad_arg("{sym}", "self must not be NULL");')
     for out in outputs:
         name = out["name"]
         lines.append(f'    if (!out_{name}) mbcv_detail::bad_arg("{sym}", "out_{name} must not be NULL");')
@@ -74,10 +80,16 @@ def _emit_shim_fn(entry: dict[str, Any]) -> str:
         if inp["kind"] == "mat":
             label = inp["label"]
             lines.append(f'    if (!{label}) mbcv_detail::bad_arg("{sym}", "{label} must not be NULL");')
+        elif inp["kind"] == "string":
+            label = inp["label"]
+            lines.append(f'    if (!{label} && {label}_len != 0) mbcv_detail::bad_arg("{sym}", "{label} must not be NULL");')
+            lines.append(f"    std::string {label}_s(reinterpret_cast<const char*>({label}), {label}_len);")
     for out in outputs:
         if out["source"] == "arg":
             if out["kind"] == "mat":
                 lines.append(f"    cv::Mat {out['name']};")
+            elif out["kind"] == "keypoints":
+                lines.append(f"    std::vector<cv::KeyPoint> {out['name']};")
             elif out["kind"] == "double":
                 lines.append(f"    double {out['name']} = 0;")
             elif out["kind"] == "float":
@@ -91,8 +103,19 @@ def _emit_shim_fn(entry: dict[str, Any]) -> str:
             call_args.append(base._cpp_input_expr(by_label[item["ref"]]))
         else:
             call_args.append(item["ref"])
+    if is_ctor:
+        lines.append(f"    auto* h = new mbcv_{cls}{{ cv::{cls}({', '.join(call_args)}) }};")
+        for out in outputs:
+            if out["kind"] == "ptr":
+                lines.append(f"    *out_{out['name']} = static_cast<void*>(h);")
+        lines.append("  });")
+        lines.append("}")
+        return chr(10).join(lines)
     if is_method:
-        call = f"self->ptr->{entry['method_name']}({', '.join(call_args)})"
+        if storage == "value":
+            call = f"self->obj.{entry['method_name']}({', '.join(call_args)})"
+        else:
+            call = f"self->ptr->{entry['method_name']}({', '.join(call_args)})"
     else:
         call = f"{_factory_callee(entry)}({', '.join(call_args)})"
 
@@ -114,6 +137,12 @@ def _emit_shim_fn(entry: dict[str, Any]) -> str:
             lines.append(f"    *out_{name} = static_cast<void*>(h);")
         elif kind == "mat":
             lines.append(f"    *out_{name} = new mbcv_mat{{std::move({local})}};")
+        elif kind == "keypoints":
+            lines.append("    mbcv_keypoint_array* kp_arr = mbcv_keypoint_array_new();")
+            lines.append(f"    for (const auto& k : {local}) {{")
+            lines.append("      mbcv_keypoint_array_push(kp_arr, k.pt.x, k.pt.y, k.size, k.angle, k.response, k.octave, k.class_id);")
+            lines.append("    }")
+            lines.append(f"    *out_{name} = kp_arr;")
         elif kind == "bool":
             lines.append(f"    *out_{name} = {local} ? 1 : 0;")
         elif kind == "float":
@@ -135,11 +164,18 @@ def emit_class_shim(
     factories: dict[str, dict[str, Any]],
     methods: list[dict[str, Any]],
     out_path: str | Path,
+    constructors: list[dict[str, Any]] | None = None,
 ) -> None:
     header = base.MODULE_HEADERS.get(module, f"<opencv2/{module}.hpp>")
     lines = [HEADER, '#include "mbcv.h"', '#include "mbcv_internal.hpp"', "", f"#include {header}", ""]
+    storage_map: dict[str, str] = {}
     for cls in classes:
-        lines.append(f"struct mbcv_{cls['name']} {{ cv::Ptr<cv::{cls['name']}> ptr; }};")
+        storage = cls.get("storage", "ptr")
+        storage_map[cls["name"]] = storage
+        if storage == "value":
+            lines.append(f"struct mbcv_{cls['name']} {{ cv::{cls['name']} obj; }};")
+        else:
+            lines.append(f"struct mbcv_{cls['name']} {{ cv::Ptr<cv::{cls['name']}> ptr; }};")
     lines.append("")
     lines.append('extern "C" {')
     lines.append("")
@@ -150,10 +186,13 @@ def emit_class_shim(
     for cls in classes:
         f = factories.get(cls["name"])
         if f:
-            lines.append(_emit_shim_fn(f))
+            lines.append(_emit_shim_fn(f, storage_map.get(cls["name"], "ptr")))
             lines.append("")
+    for ctor in constructors or []:
+        lines.append(_emit_shim_fn(ctor, storage_map.get(ctor.get("owner_class"), "ptr")))
+        lines.append("")
     for m in methods:
-        lines.append(_emit_shim_fn(m))
+        lines.append(_emit_shim_fn(m, storage_map.get(m.get("owner_class"), "ptr")))
         lines.append("")
     lines.append('}  // extern "C"')
     Path(out_path).write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -177,7 +216,7 @@ def _emit_adapter_fn(entry: dict[str, Any]) -> str:
     lines: list[str] = [f"void* {sym}({sig_params}) {{", "  mbt_result* r = mbt_result_new();"]
     for out in outputs:
         name, kind = out["name"], out["kind"]
-        if kind == "ptr" or kind == "mat":
+        if kind in ("ptr", "mat", "keypoints"):
             lines.append(f"  void* out_{name} = NULL;")
         elif kind == "double":
             lines.append(f"  double out_{name} = 0;")
@@ -187,14 +226,25 @@ def _emit_adapter_fn(entry: dict[str, Any]) -> str:
             lines.append(f"  int32_t out_{name} = 0;")
 
     call_args: list[str] = []
+    free_lines: list[str] = []
     if is_method:
         call_args.append("mbcv_mbt_class_unwrap(mb_self)")
     for inp in inputs:
-        call_args += base._adapter_call_arg(inp)
+        if inp["kind"] == "string":
+            label = inp["label"]
+            lines.append(f"  size_t {label}_len = 0;")
+            lines.append(f"  char* {label} = mbcv_mbt_string_to_utf8(mb_{label}, &{label}_len);")
+            lines.append(f'  if (!{label}) {{ mbt_result_set_error(r, -1, "failed to convert string argument {label} to UTF-8"); return mbt_result_wrap(r); }}')
+            call_args += [f"(const uint8_t*){label}", f"{label}_len"]
+            free_lines.append(f"  free({label});")
+        else:
+            call_args += base._adapter_call_arg(inp)
     for out in outputs:
         call_args.append(f"&out_{out['name']}")
     call_args.append("mbt_result_err(r)")
-    lines.append(f"  if ({shim}({', '.join(call_args)}) != 0) {{")
+    lines.append(f"  int32_t rc = {shim}({', '.join(call_args)});")
+    lines += free_lines
+    lines.append("  if (rc != 0) {")
     lines.append("    mbt_result_mark_failed(r);")
     lines.append("    return mbt_result_wrap(r);")
     lines.append("  }")
@@ -204,6 +254,8 @@ def _emit_adapter_fn(entry: dict[str, Any]) -> str:
             lines.append(f"  mbt_result_put_object(r, {slot}, out_{name}, mbcv_{entry['module']}_{cls}_delete);")
         elif kind == "mat":
             lines.append(f"  mbt_result_put_mat(r, {slot}, out_{name});")
+        elif kind == "keypoints":
+            lines.append(f"  mbt_result_put_keypoint_array(r, {slot}, out_{name});")
         elif kind in ("double", "float"):
             lines.append(f"  mbt_result_put_f64(r, {slot}, (double)out_{name});")
         else:
@@ -219,6 +271,7 @@ def emit_class_adapter(
     factories: dict[str, dict[str, Any]],
     methods: list[dict[str, Any]],
     out_path: str | Path,
+    constructors: list[dict[str, Any]] | None = None,
 ) -> None:
     chunks = [HEADER, '#include "mbcv_mbt_support.h"', '#include "mbcv.h"', "", "#include <stdint.h>", ""]
     for cls in classes:
@@ -229,6 +282,9 @@ def emit_class_adapter(
         if f:
             chunks.append(_emit_adapter_fn(f))
             chunks.append("")
+    for ctor in constructors or []:
+        chunks.append(_emit_adapter_fn(ctor))
+        chunks.append("")
     for m in methods:
         chunks.append(_emit_adapter_fn(m))
         chunks.append("")
@@ -269,6 +325,7 @@ def emit_class_wrappers(
     factories: dict[str, dict[str, Any]],
     methods: list[dict[str, Any]],
     out_path: str | Path,
+    constructors: list[dict[str, Any]] | None = None,
 ) -> None:
     lines = [HEADER, ""]
     for cls in classes:
@@ -316,6 +373,25 @@ def emit_class_wrappers(
             lines.append("}")
             lines.append("")
 
+    for ctor in constructors or []:
+        cname = ctor["owner_class"]
+        method = ctor["method_name"]
+        params, call_args = _moon_params(ctor)
+        raw_params = _raw_param_str(ctor)
+        borrowed = _borrow_names(ctor, False)
+        raw_fn = f"raw_{cname}_{method}"
+        lines.append("///|")
+        if borrowed:
+            lines.append(f"#borrow({', '.join(borrowed)})")
+        lines.append(f'extern "C" fn {raw_fn}({raw_params}) -> RawResult = "{ctor["adapter_symbol"]}"')
+        lines.append("")
+        lines.append("///|")
+        lines.append(f"/// cv2.{ctor['py_prototype']}")
+        lines.append(f"pub fn {cname}::{method}({', '.join(params)}) -> {cname} raise CvError {{")
+        lines.append(f"  expect_{cname}({raw_fn}({', '.join(call_args)}))")
+        lines.append("}")
+        lines.append("")
+
     for m in methods:
         cname = m["owner_class"]
         method = m["method_name"]
@@ -346,6 +422,7 @@ def api_mapping_section(
     classes: list[dict[str, Any]],
     factories: dict[str, dict[str, Any]],
     methods: list[dict[str, Any]],
+    constructors: list[dict[str, Any]] | None = None,
 ) -> str:
     """Render the auto-generated class/factory section appended to docs/api_mapping.md."""
     lines = [
@@ -362,6 +439,11 @@ def api_mapping_section(
             mname = _moon_factory_name(f["name"], cname)
             params, _ = _moon_params(f)
             lines.append(f"| `cv2.{f['py_prototype']}` | `@cv.{mname}({', '.join(params)}) -> {cname}` | class factory |")
+    for ctor in constructors or []:
+        cname = ctor["owner_class"]
+        method = ctor["method_name"]
+        params, _ = _moon_params(ctor)
+        lines.append(f"| `cv2.{ctor['py_prototype']}` | `@cv.{cname}::{method}({', '.join(params)}) -> {cname}` | constructor |")
     for m in methods:
         cname = m["owner_class"]
         method = m["method_name"]

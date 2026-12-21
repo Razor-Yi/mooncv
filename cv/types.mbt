@@ -7,10 +7,6 @@ pub type Mat
 pub type RawResult
 
 ///|
-/// OpenCV VideoCapture 类句柄（外部对象，由 C 侧创建与回收）。
-pub type VideoCapture
-
-///|
 /// 输入 Mat 列表的构建句柄（Array[Mat] -> C++ vector<cv::Mat>）。
 pub type MatList
 
@@ -102,10 +98,6 @@ pub(all) struct Moments {
   nu12 : Double
   nu03 : Double
 }
-
-///|
-/// OpenCV SIFT 类句柄（cv::Ptr<cv::SIFT> 由 C 侧持有）。
-pub type SIFT
 
 ///|
 /// 关键点值类型（对应 cv::KeyPoint / cv2.KeyPoint）。

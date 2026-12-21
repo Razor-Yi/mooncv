@@ -144,40 +144,66 @@ def extract(opencv_sources: str = DEFAULT_OPENCV_SOURCES) -> dict[str, Any]:
                     }
                 )
 
+    def _variant_dict(v, fi):
+        return {
+            "namespace": getattr(fi, "namespace", ""),
+            "function_name": fi.name,
+            "cname": fi.cname,
+            "is_static": bool(fi.is_static),
+            "is_constructor": bool(fi.isconstructor),
+            "source_module": getattr(v, "source_module", "unknown"),
+            "source_header": getattr(v, "source_header", ""),
+            "py_prototype": v.py_prototype,
+            "py_arglist": [[n, int(a)] for n, a in v.py_arglist],
+            "py_noptargs": int(v.py_noptargs),
+            "py_outlist": [[n, int(a)] for n, a in v.py_outlist],
+            "rettype": v.rettype or "",
+            "args": [
+                {"index": i, "name": a.name, "tp": a.tp, "defval": a.defval,
+                 "inputarg": bool(a.inputarg), "outputarg": bool(a.outputarg),
+                 "returnarg": bool(a.returnarg), "export_name": a.export_name,
+                 "isarray": bool(a.isarray)}
+                for i, a in enumerate(v.args)
+            ],
+        }
+
     classes: dict[str, Any] = {}
     for cname, ci in gen.classes.items():
         methods: dict[str, Any] = {}
         mods: list[str] = []
-        for mname, fi in ci.methods.items():
-            if fi.isconstructor:
-                continue
+        own_mods = [getattr(v, "source_module", "unknown") for fi in ci.methods.values() if not fi.isconstructor for v in fi.variants]
+        merged: dict[str, Any] = {}
+        chain = []
+        cur = ci
+        seen: set[str] = set()
+        while cur is not None and cur.name not in seen:
+            seen.add(cur.name)
+            chain.append(cur)
+            cur = gen.classes.get(cur.base) if cur.base else None
+        for base_ci in reversed(chain):
+            for mname, fi in base_ci.methods.items():
+                if fi.isconstructor:
+                    continue
+                merged[mname] = fi
+        for mname, fi in merged.items():
             var_list = []
             for v in fi.variants:
-                var_list.append({
-                    "namespace": getattr(fi, "namespace", ""),
-                    "function_name": fi.name,
-                    "cname": fi.cname,
-                    "is_static": bool(fi.is_static),
-                    "is_constructor": bool(fi.isconstructor),
-                    "source_module": getattr(v, "source_module", "unknown"),
-                    "source_header": getattr(v, "source_header", ""),
-                    "py_prototype": v.py_prototype,
-                    "py_arglist": [[n, int(a)] for n, a in v.py_arglist],
-                    "py_noptargs": int(v.py_noptargs),
-                    "py_outlist": [[n, int(a)] for n, a in v.py_outlist],
-                    "rettype": v.rettype or "",
-                    "args": [
-                        {"index": i, "name": a.name, "tp": a.tp, "defval": a.defval,
-                         "inputarg": bool(a.inputarg), "outputarg": bool(a.outputarg),
-                         "returnarg": bool(a.returnarg), "export_name": a.export_name,
-                         "isarray": bool(a.isarray)}
-                        for i, a in enumerate(v.args)
-                    ],
-                })
+                var_list.append(_variant_dict(v, fi))
                 mods.append(getattr(v, "source_module", "unknown"))
             methods[mname] = {"name": fi.name, "cname": fi.cname, "is_static": bool(fi.is_static), "variants": var_list}
-        source_module = next((m for m in mods if m and m != "unknown"), "unknown")
-        classes[cname] = {"name": ci.name, "wname": ci.wname, "cname": ci.cname, "base": ci.base or "", "source_module": source_module, "methods": methods}
+        constructors: list[dict[str, Any]] = []
+        cfi = getattr(ci, "constructor", None)
+        if cfi is not None:
+            for v in cfi.variants:
+                constructors.append(_variant_dict(v, cfi))
+        source_module = next((m for m in own_mods if m and m != "unknown"), None)
+        if not source_module:
+            ctor_mods = [c["source_module"] for c in constructors if c["source_module"] not in ("", "unknown")]
+            source_module = next((m for m in ctor_mods if m), None)
+        if not source_module:
+            source_module = next((m for m in mods if m and m != "unknown"), "unknown")
+        classes[cname] = {"name": ci.name, "wname": ci.wname, "cname": ci.cname, "base": ci.base or "",
+                          "source_module": source_module, "methods": methods, "constructors": constructors}
 
     # Constants exposed by cv2 (numeric values resolved via opencv-python).
     const_names = sorted({k for ns in gen.namespaces.values() for k in ns.consts})

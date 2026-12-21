@@ -73,31 +73,16 @@ int32_t mbcv_mat_from_bytes_borrowed(int32_t rows, int32_t cols, int32_t type,
                                      void (*owner_release)(void*), void* owner_ctx,
                                      mbcv_mat** out, mbcv_error* err);
 
-/* features：SIFT 工厂与 KeyPoint 容器（cv::Ptr<T> 持有示例） */
-typedef struct mbcv_sift mbcv_sift;
+/* features：KeyPoint 数组容器（vector<KeyPoint> 输出，SIFT/ORB detectAndCompute） */
 typedef struct mbcv_keypoint_array mbcv_keypoint_array;
-void mbcv_sift_delete(mbcv_sift* sift);
-int32_t mbcv_features_SIFT_create(int32_t nfeatures, int32_t nOctaveLayers, double contrastThreshold,
-                                  double edgeThreshold, double sigma, int32_t enable_precise_upscale,
-                                  mbcv_sift** out, mbcv_error* err);
-int32_t mbcv_features_SIFT_detectAndCompute(mbcv_sift* self, const mbcv_mat* image, const mbcv_mat* mask,
-                                            mbcv_keypoint_array** out_keypoints, mbcv_mat** out_descriptors,
-                                            mbcv_error* err);
+mbcv_keypoint_array* mbcv_keypoint_array_new(void);
+void mbcv_keypoint_array_push(mbcv_keypoint_array* arr, double x, double y, double size, double angle,
+                              double response, int32_t octave, int32_t class_id);
 size_t mbcv_keypoint_array_len(const mbcv_keypoint_array* arr);
 void mbcv_keypoint_array_get(const mbcv_keypoint_array* arr, size_t index, double* out_x, double* out_y,
                              double* out_size, double* out_angle, double* out_response,
                              int32_t* out_octave, int32_t* out_class_id);
 void mbcv_keypoint_array_delete(mbcv_keypoint_array* arr);
-
-/* videoio：VideoCapture 类句柄（手写类协议示例） */
-typedef struct mbcv_video_capture mbcv_video_capture;
-void mbcv_video_capture_delete(mbcv_video_capture* cap);
-int32_t mbcv_videoio_VideoCapture_new(mbcv_video_capture** out, mbcv_error* err);
-int32_t mbcv_videoio_VideoCapture_open(mbcv_video_capture* self, const uint8_t* filename, size_t filename_len,
-                                       int32_t* out_ok, mbcv_error* err);
-int32_t mbcv_videoio_VideoCapture_isOpened(const mbcv_video_capture* self, int32_t* out_ok, mbcv_error* err);
-int32_t mbcv_videoio_VideoCapture_read(mbcv_video_capture* self, mbcv_mat** out_frame, int32_t* out_ok, mbcv_error* err);
-int32_t mbcv_videoio_VideoCapture_release(mbcv_video_capture* self, mbcv_error* err);
 
 /* imgcodecs：路径为 UTF-8 + 显式长度，不要求 NUL 结尾 */
 int32_t mbcv_imgcodecs_imread(const uint8_t* path, size_t path_len, int32_t flags,
@@ -105,6 +90,10 @@ int32_t mbcv_imgcodecs_imread(const uint8_t* path, size_t path_len, int32_t flag
 int32_t mbcv_imgcodecs_imwrite(const uint8_t* path, size_t path_len,
                                const mbcv_mat* img, const mbcv_int_array* params,
                                mbcv_error* err);
+int32_t mbcv_imgcodecs_imencode(const uint8_t* ext, size_t ext_len, const mbcv_mat* img,
+                                const mbcv_int_array* params,
+                                uint8_t** out_buf_data, size_t* out_buf_len,
+                                mbcv_error* err);
 
 #ifdef __cplusplus
 }

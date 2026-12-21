@@ -53,14 +53,14 @@ def main() -> None:
     for u in unsupported:
         print(f"      SKIP {u['module']}.{u['function']}: {u['reasons'][:2]}")
 
-    classes, factories, method_entries, class_unsupported = normalize.normalize_classes(
+    classes, factories, method_entries, constructor_entries, class_unsupported = normalize.normalize_classes(
         raw, args.allowlist, args.overrides, cv2, set(report.get("used_constants", []))
     )
     (out_dir / "classes.json").write_text(
-        json.dumps({"classes": classes, "factories": factories, "methods": method_entries}, indent=2, sort_keys=True),
+        json.dumps({"classes": classes, "factories": factories, "methods": method_entries, "constructors": constructor_entries}, indent=2, sort_keys=True),
         encoding="utf-8",
     )
-    print(f"      classes={len(classes)} factories={len(factories)} methods={len(method_entries)}")
+    print(f"      classes={len(classes)} factories={len(factories)} constructors={len(constructor_entries)} methods={len(method_entries)}")
     for u in class_unsupported:
         print(f"      SKIP {u['function']}: {u['reasons'][:2]}")
 
@@ -105,9 +105,10 @@ def main() -> None:
     for module, mod_classes in sorted(classes_by_module.items()):
         names = {c["name"] for c in mod_classes}
         mod_methods = [m for m in method_entries if m.get("owner_class") in names]
-        emit_classes.emit_class_shim(module, mod_classes, factories, mod_methods, project / "shim" / "src" / f"generated_classes_{module}.cpp")
-        emit_classes.emit_class_adapter(module, mod_classes, factories, mod_methods, project / "shim" / "src" / f"generated_mbt_classes_{module}.c")
-        emit_classes.emit_class_wrappers(module, mod_classes, factories, mod_methods, project / "cv" / f"classes_{module}_generated.mbt")
+        mod_ctors = [c for c in constructor_entries if c.get("owner_class") in names]
+        emit_classes.emit_class_shim(module, mod_classes, factories, mod_methods, project / "shim" / "src" / f"generated_classes_{module}.cpp", constructors=mod_ctors)
+        emit_classes.emit_class_adapter(module, mod_classes, factories, mod_methods, project / "shim" / "src" / f"generated_mbt_classes_{module}.c", constructors=mod_ctors)
+        emit_classes.emit_class_wrappers(module, mod_classes, factories, mod_methods, project / "cv" / f"classes_{module}_generated.mbt", constructors=mod_ctors)
 
     print("[4/4] emitting MoonBit sys + constants ...")
     emit.emit_sys(entries, project / "cv" / "sys_generated.mbt")
@@ -125,7 +126,7 @@ def main() -> None:
     emit.emit_api_mapping(entries, unsupported, docs_dir / "api_mapping.md")
     mapping = docs_dir / "api_mapping.md"
     with mapping.open("a", encoding="utf-8") as fh:
-        fh.write(emit_classes.api_mapping_section(classes, factories, method_entries))
+        fh.write(emit_classes.api_mapping_section(classes, factories, method_entries, constructor_entries))
 
     print(
         f"done: {len(entries)} functions generated across modules {sorted(by_module)}, "

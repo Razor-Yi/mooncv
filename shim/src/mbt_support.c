@@ -191,48 +191,6 @@ mbcv_mat* mbcv_mbt_mat_unwrap(void* mb_mat) {
   return ((mbt_mat_obj*)mb_mat)->handle;
 }
 
-typedef struct mbt_cap_obj {
-  mbcv_video_capture* handle;
-} mbt_cap_obj;
-
-static void mbt_cap_finalizer(void* obj) {
-  mbt_cap_obj* p = (mbt_cap_obj*)obj;
-  if (p && p->handle) {
-    mbcv_video_capture_delete(p->handle);
-    p->handle = NULL;
-  }
-}
-
-void* mbcv_mbt_video_capture_wrap(mbcv_video_capture* handle) {
-  mbt_cap_obj* obj = (mbt_cap_obj*)mbt_ext_alloc(mbt_cap_finalizer, sizeof(mbt_cap_obj));
-  if (!obj) return NULL;
-  obj->handle = handle;
-  return (void*)obj;
-}
-
-mbcv_video_capture* mbcv_mbt_video_capture_unwrap(void* mb_cap) {
-  if (!mb_cap) return NULL;
-  return ((mbt_cap_obj*)mb_cap)->handle;
-}
-
-typedef struct mbt_sift_obj { mbcv_sift* handle; } mbt_sift_obj;
-static void mbt_sift_finalizer(void* obj) {
-  mbt_sift_obj* p = (mbt_sift_obj*)obj;
-  if (p && p->handle) { mbcv_sift_delete(p->handle); p->handle = NULL; }
-}
-void* mbcv_mbt_sift_wrap(mbcv_sift* handle) {
-  mbt_sift_obj* obj = (mbt_sift_obj*)mbt_ext_alloc(mbt_sift_finalizer, sizeof(mbt_sift_obj));
-  if (!obj) return NULL;
-  obj->handle = handle;
-  return (void*)obj;
-}
-mbcv_sift* mbcv_mbt_sift_unwrap(void* mb_sift) {
-  if (!mb_sift) return NULL;
-  return ((mbt_sift_obj*)mb_sift)->handle;
-}
-
-/* ---------- 输入容器外部对象（MatList / IntList） ---------- */
-
 typedef struct mbt_mat_list_obj {
   mbcv_mat_array* handle;
 } mbt_mat_list_obj;
