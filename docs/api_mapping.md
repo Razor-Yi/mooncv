@@ -44,3 +44,32 @@ an uppercase letter have their first letter lowercased (`cv2.Canny` -> `@cv.cann
 | `cv2.getRotationMatrix2D(center, angle, scale) -> retval` | `@cv.getRotationMatrix2D(center : Point2f, angle : Double, scale : Double) -> Mat` |  |
 | `cv2.getPerspectiveTransform(src, dst[, solveMethod]) -> retval` | `@cv.getPerspectiveTransform(src : Mat, dst : Mat, solveMethod? : Int = DECOMP_LU) -> Mat` |  |
 | `cv2.moments(array[, binaryImage]) -> retval` | `@cv.moments(array : Mat, binaryImage? : Bool = false) -> Moments` |  |
+
+## Classes and factories (auto-generated)
+
+| cv2 | MoonBit | notes |
+|---|---|---|
+| `cv2.createCLAHE([, clipLimit[, tileGridSize]]) -> retval` | `@cv.createCLAHE(clipLimit? : Double = 40.0) -> CLAHE` | class factory |
+| `cv2.ORB_create([, nfeatures[, scaleFactor[, nlevels[, edgeThreshold[, firstLevel[, WTA_K[, scoreType[, patchSize[, fastThreshold]]]]]]]]]) -> retval` | `@cv.orb_create(nfeatures? : Int = 500, scaleFactor? : Float = 1.2, nlevels? : Int = 8, edgeThreshold? : Int = 31, firstLevel? : Int = 0, wTA_K? : Int = 2) -> ORB` | class factory |
+| `cv2.apply(src[, dst]) -> dst` | `@cv.CLAHE::apply(self : CLAHE, src : Mat) -> Mat` | |
+| `cv2.setClipLimit(clipLimit) -> None` | `@cv.CLAHE::setClipLimit(self : CLAHE, clipLimit : Double) -> Unit` | |
+| `cv2.getClipLimit() -> retval` | `@cv.CLAHE::getClipLimit(self : CLAHE) -> Double` | |
+| `cv2.setTilesGridSize(tileGridSize) -> None` | `@cv.CLAHE::setTilesGridSize(self : CLAHE, tileGridSize : Size) -> Unit` | |
+| `cv2.setBitShift(bitShift) -> None` | `@cv.CLAHE::setBitShift(self : CLAHE, bitShift : Int) -> Unit` | |
+| `cv2.getBitShift() -> retval` | `@cv.CLAHE::getBitShift(self : CLAHE) -> Int` | |
+| `cv2.setMaxFeatures(maxFeatures) -> None` | `@cv.ORB::setMaxFeatures(self : ORB, maxFeatures : Int) -> Unit` | |
+| `cv2.getMaxFeatures() -> retval` | `@cv.ORB::getMaxFeatures(self : ORB) -> Int` | |
+| `cv2.setScaleFactor(scaleFactor) -> None` | `@cv.ORB::setScaleFactor(self : ORB, scaleFactor : Double) -> Unit` | |
+| `cv2.getScaleFactor() -> retval` | `@cv.ORB::getScaleFactor(self : ORB) -> Double` | |
+| `cv2.setNLevels(nlevels) -> None` | `@cv.ORB::setNLevels(self : ORB, nlevels : Int) -> Unit` | |
+| `cv2.getNLevels() -> retval` | `@cv.ORB::getNLevels(self : ORB) -> Int` | |
+| `cv2.setEdgeThreshold(edgeThreshold) -> None` | `@cv.ORB::setEdgeThreshold(self : ORB, edgeThreshold : Int) -> Unit` | |
+| `cv2.getEdgeThreshold() -> retval` | `@cv.ORB::getEdgeThreshold(self : ORB) -> Int` | |
+| `cv2.setFirstLevel(firstLevel) -> None` | `@cv.ORB::setFirstLevel(self : ORB, firstLevel : Int) -> Unit` | |
+| `cv2.getFirstLevel() -> retval` | `@cv.ORB::getFirstLevel(self : ORB) -> Int` | |
+| `cv2.setWTA_K(wta_k) -> None` | `@cv.ORB::setWTA_K(self : ORB, wta_k : Int) -> Unit` | |
+| `cv2.getWTA_K() -> retval` | `@cv.ORB::getWTA_K(self : ORB) -> Int` | |
+| `cv2.setPatchSize(patchSize) -> None` | `@cv.ORB::setPatchSize(self : ORB, patchSize : Int) -> Unit` | |
+| `cv2.getPatchSize() -> retval` | `@cv.ORB::getPatchSize(self : ORB) -> Int` | |
+| `cv2.setFastThreshold(fastThreshold) -> None` | `@cv.ORB::setFastThreshold(self : ORB, fastThreshold : Int) -> Unit` | |
+| `cv2.getFastThreshold() -> retval` | `@cv.ORB::getFastThreshold(self : ORB) -> Int` | |

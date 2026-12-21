@@ -123,6 +123,9 @@ def main() -> None:
     docs_dir = project / "docs"
     docs_dir.mkdir(parents=True, exist_ok=True)
     emit.emit_api_mapping(entries, unsupported, docs_dir / "api_mapping.md")
+    mapping = docs_dir / "api_mapping.md"
+    with mapping.open("a", encoding="utf-8") as fh:
+        fh.write(emit_classes.api_mapping_section(classes, factories, method_entries))
 
     print(
         f"done: {len(entries)} functions generated across modules {sorted(by_module)}, "

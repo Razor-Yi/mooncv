@@ -340,3 +340,33 @@ def emit_class_wrappers(
         lines.append("}")
         lines.append("")
     Path(out_path).write_text("\n".join(lines), encoding="utf-8")
+
+
+def api_mapping_section(
+    classes: list[dict[str, Any]],
+    factories: dict[str, dict[str, Any]],
+    methods: list[dict[str, Any]],
+) -> str:
+    """Render the auto-generated class/factory section appended to docs/api_mapping.md."""
+    lines = [
+        "",
+        "## Classes and factories (auto-generated)",
+        "",
+        "| cv2 | MoonBit | notes |",
+        "|---|---|---|",
+    ]
+    for cls in classes:
+        cname = cls["name"]
+        f = factories.get(cname)
+        if f:
+            mname = _moon_factory_name(f["name"], cname)
+            params, _ = _moon_params(f)
+            lines.append(f"| `cv2.{f['py_prototype']}` | `@cv.{mname}({', '.join(params)}) -> {cname}` | class factory |")
+    for m in methods:
+        cname = m["owner_class"]
+        method = m["method_name"]
+        params, _ = _moon_params(m)
+        allp = ", ".join([f"self : {cname}"] + params)
+        lines.append(f"| `cv2.{m['py_prototype']}` | `@cv.{cname}::{method}({allp}) -> {m['moon_return']}` | |")
+    sep = chr(10)
+    return sep.join(lines) + sep
