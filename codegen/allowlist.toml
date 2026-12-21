@@ -59,3 +59,11 @@ functions = [
   "getPerspectiveTransform",
   "moments",
 ]
+
+[classes.CLAHE]
+factory = "createCLAHE"
+methods = ["apply", "setClipLimit", "getClipLimit", "setTilesGridSize", "setBitShift", "getBitShift"]
+
+[classes.ORB]
+factory = "ORB_create"
+methods = ["setMaxFeatures", "getMaxFeatures", "setScaleFactor", "getScaleFactor", "setNLevels", "getNLevels", "setEdgeThreshold", "getEdgeThreshold", "setFirstLevel", "getFirstLevel", "setWTA_K", "getWTA_K", "setPatchSize", "getPatchSize", "setFastThreshold", "getFastThreshold"]

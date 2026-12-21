@@ -50,6 +50,9 @@ fn expect_unit(res : RawResult) -> Unit raise CvError {
 const KIND_I64 : Int = 5
 
 ///|
+const KIND_OBJECT : Int = 9
+
+///|
 const KIND_F64_ARRAY : Int = 7
 
 ///|
@@ -352,4 +355,18 @@ fn build_float_list(items : Array[Float]) -> FloatList {
 ///|
 fn free_float_list(list : FloatList) -> Unit {
   raw_float_list_delete(list)
+}
+
+///|
+fn expect_int(res : RawResult) -> Int raise CvError {
+  if raw_result_status(res) != 0 {
+    fail_from(res)
+  }
+  if raw_result_kind(res, 0) != KIND_I64 {
+    raw_result_delete(res)
+    raise CvError(-1, "internal error: expected Int output slot 0", "ffi.expect_int")
+  }
+  let v = raw_result_take_i64(res, 0).to_int()
+  raw_result_delete(res)
+  v
 }

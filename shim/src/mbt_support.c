@@ -366,6 +366,11 @@ typedef struct mbt_slot {
   mbt_payload as;
 } mbt_slot;
 
+typedef struct mbt_obj_ref {
+  void* handle;
+  void (*deleter)(void*);
+} mbt_obj_ref;
+
 struct mbt_result {
   int32_t status;
   mbcv_error err;
@@ -425,6 +430,11 @@ static void mbt_slot_release(mbt_slot* s) {
     case MBT_KIND_KEYPOINT_ARRAY:
       if (s->as.ptr) mbcv_keypoint_array_delete((mbcv_keypoint_array*)s->as.ptr);
       break;
+    case MBT_KIND_OBJECT: {
+      mbt_obj_ref* o = (mbt_obj_ref*)s->as.ptr;
+      if (o) { if (o->handle && o->deleter) o->deleter(o->handle); free(o); }
+      break;
+    }
     default:
       break;
   }
@@ -488,6 +498,32 @@ void mbt_result_put_bytes(mbt_result* r, int32_t slot, uint8_t* data, size_t len
   r->slots[slot].kind = MBT_KIND_BYTES;
   r->slots[slot].as.ptr = data;
   r->slots[slot].len = len;
+}
+
+typedef struct mbt_class_obj { void* handle; void (*deleter)(void*); } mbt_class_obj;
+static void mbt_class_finalizer(void* obj) {
+  mbt_class_obj* p = (mbt_class_obj*)obj;
+  if (p && p->handle && p->deleter) { p->deleter(p->handle); p->handle = NULL; }
+}
+void* mbcv_mbt_class_unwrap(void* mb_obj) { return mb_obj ? ((mbt_class_obj*)mb_obj)->handle : NULL; }
+void mbt_result_put_object(mbt_result* r, int32_t slot, void* handle, void (*deleter)(void*)) {
+  if (!r || slot < 0 || slot >= MBT_MAX_SLOTS) return;
+  mbt_slot_release(&r->slots[slot]);
+  mbt_obj_ref* o = (mbt_obj_ref*)malloc(sizeof(mbt_obj_ref));
+  if (o) { o->handle = handle; o->deleter = deleter; }
+  r->slots[slot].kind = MBT_KIND_OBJECT; r->slots[slot].as.ptr = o; r->slots[slot].len = 0;
+}
+void* mbcv_mbt_result_take_object(void* mb_res, int32_t slot) {
+  mbt_result* r = mbt_res_get(mb_res);
+  if (!r || slot < 0 || slot >= MBT_MAX_SLOTS) return NULL;
+  mbt_slot* s = &r->slots[slot];
+  if (s->kind != MBT_KIND_OBJECT || !s->as.ptr) return NULL;
+  mbt_obj_ref* o = (mbt_obj_ref*)s->as.ptr;
+  void* handle = o->handle; void (*deleter)(void*) = o->deleter; free(o);
+  s->kind = MBT_KIND_EMPTY; s->as.ptr = NULL; s->len = 0;
+  mbt_class_obj* obj = (mbt_class_obj*)mbt_ext_alloc(mbt_class_finalizer, sizeof(mbt_class_obj));
+  if (!obj) return NULL;
+  obj->handle = handle; obj->deleter = deleter; return (void*)obj;
 }
 
 void mbt_result_put_keypoint_array(mbt_result* r, int32_t slot, mbcv_keypoint_array* arr) {

@@ -22,7 +22,8 @@ enum mbt_kind {
   MBT_KIND_I64 = 5,
   MBT_KIND_F64 = 6,
   MBT_KIND_F64_ARRAY = 7,
-  MBT_KIND_KEYPOINT_ARRAY = 8
+  MBT_KIND_KEYPOINT_ARRAY = 8,
+  MBT_KIND_OBJECT = 9
 };
 
 typedef struct mbt_result mbt_result;
@@ -69,6 +70,9 @@ mbcv_video_capture* mbcv_mbt_video_capture_unwrap(void* mb_cap);
 void* mbcv_mbt_sift_wrap(mbcv_sift* handle);
 mbcv_sift* mbcv_mbt_sift_unwrap(void* mb_sift);
 void mbt_result_put_keypoint_array(mbt_result* r, int32_t slot, mbcv_keypoint_array* arr);
+void mbt_result_put_object(mbt_result* r, int32_t slot, void* handle, void (*deleter)(void*));
+void* mbcv_mbt_result_take_object(void* mb_res, int32_t slot);
+void* mbcv_mbt_class_unwrap(void* mb_obj);
 double mbcv_mbt_result_keypoint_field(void* mb_res, int32_t slot, int32_t index, int32_t field);
 
 /* 把 MoonBit String 转成新分配的 UTF-8 缓冲（调用方 free）；失败返回 NULL。 */

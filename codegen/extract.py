@@ -144,6 +144,41 @@ def extract(opencv_sources: str = DEFAULT_OPENCV_SOURCES) -> dict[str, Any]:
                     }
                 )
 
+    classes: dict[str, Any] = {}
+    for cname, ci in gen.classes.items():
+        methods: dict[str, Any] = {}
+        mods: list[str] = []
+        for mname, fi in ci.methods.items():
+            if fi.isconstructor:
+                continue
+            var_list = []
+            for v in fi.variants:
+                var_list.append({
+                    "namespace": getattr(fi, "namespace", ""),
+                    "function_name": fi.name,
+                    "cname": fi.cname,
+                    "is_static": bool(fi.is_static),
+                    "is_constructor": bool(fi.isconstructor),
+                    "source_module": getattr(v, "source_module", "unknown"),
+                    "source_header": getattr(v, "source_header", ""),
+                    "py_prototype": v.py_prototype,
+                    "py_arglist": [[n, int(a)] for n, a in v.py_arglist],
+                    "py_noptargs": int(v.py_noptargs),
+                    "py_outlist": [[n, int(a)] for n, a in v.py_outlist],
+                    "rettype": v.rettype or "",
+                    "args": [
+                        {"index": i, "name": a.name, "tp": a.tp, "defval": a.defval,
+                         "inputarg": bool(a.inputarg), "outputarg": bool(a.outputarg),
+                         "returnarg": bool(a.returnarg), "export_name": a.export_name,
+                         "isarray": bool(a.isarray)}
+                        for i, a in enumerate(v.args)
+                    ],
+                })
+                mods.append(getattr(v, "source_module", "unknown"))
+            methods[mname] = {"name": fi.name, "cname": fi.cname, "is_static": bool(fi.is_static), "variants": var_list}
+        source_module = next((m for m in mods if m and m != "unknown"), "unknown")
+        classes[cname] = {"name": ci.name, "wname": ci.wname, "cname": ci.cname, "base": ci.base or "", "source_module": source_module, "methods": methods}
+
     # Constants exposed by cv2 (numeric values resolved via opencv-python).
     const_names = sorted({k for ns in gen.namespaces.values() for k in ns.consts})
     constants: dict[str, int] = {}
@@ -169,6 +204,7 @@ def extract(opencv_sources: str = DEFAULT_OPENCV_SOURCES) -> dict[str, Any]:
         "skipped_headers": skipped_headers,
         "constants": constants,
         "functions": functions,
+        "classes": classes,
     }
 
 

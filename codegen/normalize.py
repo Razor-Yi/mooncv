@@ -141,6 +141,8 @@ def _parse_default(
         if raw in ("std::vector<int>()", "std::vector<int>{}", "std::vector<int>", "{}", "vector<int>()"):
             return {"kind": "literal", "value": "[]"}
         return None
+    if kind in ("double", "float") and len(raw) > 1 and raw[-1] in "fF" and _FLOAT_RE.match(raw[:-1]):
+        return {"kind": "literal", "value": raw[:-1]}
     if raw == "true" or raw == "false":
         if kind == "bool":
             return {"kind": "literal", "value": raw}
@@ -175,6 +177,7 @@ def _try_variant(
     cv2: Any,
     overrides_renames: dict[str, str],
     used_constants: set[str],
+    ptr_classes: set[str] | None = None,
 ) -> dict[str, Any]:
     if variant.get("is_constructor"):
         raise Reject("constructor")
@@ -192,6 +195,11 @@ def _try_variant(
             rettype = variant["rettype"]
             if not rettype:
                 raise Reject("retval entry without C++ return type")
+            pm = re.match(r"^Ptr<([A-Za-z_][A-Za-z0-9_]*)>$", rettype)
+            if pm and ptr_classes and pm.group(1) in ptr_classes:
+                cls = pm.group(1)
+                outputs.append({"name": oname, "source": "retval", "kind": "ptr", "moon_type": cls, "cpp_type": rettype, "class": cls})
+                continue
             if rettype not in RETTYPE_TYPES:
                 raise Reject(f"unsupported return type {rettype!r}")
             kind, moon = RETTYPE_TYPES[rettype]
@@ -212,19 +220,26 @@ def _try_variant(
         else:
             raise Reject(f"unsupported output index {argno}")
 
+    factory_cls = None
     success_flag = False
-    if (
-        fname in BOOL_SUCCESS_FUNCS
-        and outputs
-        and outputs[0]["source"] == "retval"
-        and outputs[0]["kind"] == "bool"
-    ):
-        outputs = outputs[1:]
-        success_flag = True
-    shape = tuple(o["kind"] for o in outputs)
-    if shape not in RETURN_SHAPES:
-        raise Reject(f"unsupported return shape {shape!r}")
-    moon_return, helper = RETURN_SHAPES[shape]
+    if len(outputs) == 1 and outputs[0]["kind"] == "ptr" and outputs[0]["source"] == "retval":
+        factory_cls = outputs[0]["class"]
+        moon_return = factory_cls
+        helper = "expect_object"
+        shape = ("ptr",)
+    else:
+        if (
+            fname in BOOL_SUCCESS_FUNCS
+            and outputs
+            and outputs[0]["source"] == "retval"
+            and outputs[0]["kind"] == "bool"
+        ):
+            outputs = outputs[1:]
+            success_flag = True
+        shape = tuple(o["kind"] for o in outputs)
+        if shape not in RETURN_SHAPES:
+            raise Reject(f"unsupported return shape {shape!r}")
+        moon_return, helper = RETURN_SHAPES[shape]
 
     # ---- inputs ----
     inputs: list[dict[str, Any]] = []
@@ -325,6 +340,10 @@ def _try_variant(
         "moon_return": moon_return,
         "helper": helper,
         "success_flag": success_flag,
+        "factory_class": factory_cls,
+        "is_method": False,
+        "owner_class": None,
+        "method_name": None,
         "skip_shim": False,
         "shim_symbol": f"mbcv_{module}_{fname}",
         "adapter_symbol": f"mbcv_mbt_{module}_{fname}",
@@ -433,3 +452,87 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+
+def normalize_classes(
+    raw: dict[str, Any],
+    allowlist_path: str | Path = DEFAULT_ALLOWLIST,
+    overrides_path: str | Path = DEFAULT_OVERRIDES,
+    cv2_module: Any = None,
+    used_constants: set[str] | None = None,
+) -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
+    """Normalize class factories (Ptr<Class>) and bound methods.
+
+    Returns (classes, factories_by_class, method_entries, unsupported).
+    """
+    if cv2_module is None:
+        import cv2 as cv2_module  # type: ignore
+    allow = _load_toml(Path(allowlist_path))
+    overrides = _load_toml(Path(overrides_path))
+    renames: dict[str, str] = dict(overrides.get("param_renames", {}))
+    constants: dict[str, int] = dict(raw.get("constants", {}))
+    if used_constants is None:
+        used_constants = set()
+
+    classes_out: list[dict[str, Any]] = []
+    factories: dict[str, dict[str, Any]] = {}
+    method_entries: list[dict[str, Any]] = []
+    unsupported: list[dict[str, Any]] = []
+
+    for cname, cfg in allow.get("classes", {}).items():
+        meta = raw.get("classes", {}).get(cname)
+        if not meta:
+            unsupported.append({"module": "classes", "function": cname, "reasons": ["class not found in parsed headers"]})
+            continue
+        fact_name = cfg.get("factory")
+        fact_variants = raw.get("functions", {}).get(fact_name, []) if fact_name else []
+        module = meta.get("source_module") or "unknown"
+        if module == "unknown" and fact_variants:
+            module = fact_variants[0].get("source_module", "unknown")
+        factory_entry: dict[str, Any] | None = None
+        if fact_name:
+            last_err = "no supported variant"
+            for idx, v in enumerate(fact_variants):
+                try:
+                    e = _try_variant(fact_name, module, v, idx, constants, cv2_module, renames, used_constants, ptr_classes={cname})
+                except Reject as exc:
+                    last_err = str(exc)
+                    continue
+                if e.get("factory_class") != cname:
+                    last_err = f"factory returns {e.get('factory_class')!r}, expected {cname!r}"
+                    continue
+                e["is_method"] = False
+                e["owner_class"] = None
+                e["method_name"] = None
+                e["skip_shim"] = False
+                factory_entry = e
+                factories[cname] = e
+                break
+            if factory_entry is None:
+                unsupported.append({"module": module, "function": str(fact_name), "reasons": [last_err]})
+        for mname in cfg.get("methods", []):
+            minfo = meta.get("methods", {}).get(mname)
+            if not minfo:
+                unsupported.append({"module": module, "function": f"{cname}.{mname}", "reasons": ["method not found"]})
+                continue
+            selected = None
+            reasons: list[str] = []
+            for idx, v in enumerate(minfo.get("variants", [])):
+                try:
+                    e = _try_variant(f"{cname}_{mname}", module, v, idx, constants, cv2_module, renames, used_constants)
+                except Reject as exc:
+                    reasons.append(str(exc))
+                    continue
+                e["is_method"] = True
+                e["owner_class"] = cname
+                e["method_name"] = mname
+                e["skip_shim"] = False
+                selected = e
+                break
+            if selected is None:
+                unsupported.append({"module": module, "function": f"{cname}.{mname}", "reasons": reasons[:2]})
+            else:
+                method_entries.append(selected)
+        classes_out.append({"name": cname, "module": module, "has_factory": factory_entry is not None})
+
+    return classes_out, factories, method_entries, unsupported

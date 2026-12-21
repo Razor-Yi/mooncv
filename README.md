@@ -5,7 +5,7 @@ MoonBit 封装 OpenCV 5 的工程：**函数名对齐 `cv2`，调用习惯遵循
 当前状态（2026-12-21，本机验证）：
 
 - 纯 C ABI 冒烟测试 `mbcv_smoke.exe`：**通过**（`mbcv smoke OK`）
-- `moon test --target native`：**30/30 通过**（`Mat` 基础、`imread`/`imwrite` 往返与中文路径、生成函数的像素/容器/复合值/参数/编解码/错误路径测试）
+- `moon test --target native`：**32/32 通过**（`Mat` 基础、`imread`/`imwrite` 往返与中文路径、生成函数的像素/容器/复合值/参数/编解码/错误路径测试）
 - 生成器：`codegen/` 已从 OpenCV 5.1 元数据生成 **39 个函数**（`imgproc` 23、`core` 5、`features` 1、`geometry` 6、`imgcodecs` 4）与 **1893 个常量**；映射表见 `docs/api_mapping.md`；`--check` 幂等检查通过
 - 自动像素对照：`uv run python tests/parity.py`：**5/5 通过**（与 Python `opencv-python 5.1.0.95` 逐像素一致）
 
@@ -69,6 +69,15 @@ uv run python codegen/generate.py --opencv C:\opencv\sources --check   # 幂等�
   - `cv/sys_generated.mbt`、`cv/<module>_generated.mbt`、`cv/constants_generated.mbt`、`docs/api_mapping.md`
 - 当前产物（39 个函数）：`imgproc`（23：`cvtColor`、`resize`、`gaussianBlur`、`blur`、`medianBlur`、`bilateralFilter`、`threshold`、`adaptiveThreshold`、`canny`、`sobel`、`laplacian`、`dilate`、`erode`、`morphologyEx`、`getStructuringElement`、`equalizeHist`、`warpAffine`、`warpPerspective`、`filter2D`、`remap`、`matchTemplate`、`findContours`、`calcHist`）；`core`（5：`convertScaleAbs`、`copyMakeBorder`、`split`、`merge`、`minMaxLoc`）；`features`（1：`goodFeaturesToTrack`）；`geometry`（6：`boundingRect`、`contourArea`、`arcLength`、`getRotationMatrix2D`、`getPerspectiveTransform`、`moments`）；`imgcodecs`（4：`imread`、`imwrite`、`imencode`、`imdecode`）。
 - 说明：OpenCV 5.1 源码里 `geometry/2d.hpp` 被 `geometry.hpp` include 但不在 `hdr_parser.opencv_hdr_list` 中，`extract.py` 额外显式解析了它，因此 contour/geometry 函数可见。
+
+### 类/工厂自动生成（`codegen/emit_classes.py`）
+
+- `extract.py` 额外导出 gen2 的类元数据（`classes`：类的方法、重载、`Ptr<Class>` 工厂）；`normalize.normalize_classes()` 读取 `allowlist.toml` 的 `[classes.X]`（`factory` + `methods`），支持 `Ptr<Class>` 返回值与带隐式 `self` 的绑定方法。
+- `emit_classes.py` 生成 `shim/src/generated_classes_<module>.cpp`、`shim/src/generated_mbt_classes_<module>.c`、`cv/classes_<module>_generated.mbt`：
+  - 类句柄：`struct mbcv_<Class> { cv::Ptr<cv::Class> ptr; }`；工厂返回经信封新槽 `MBT_KIND_OBJECT`（`mbt_result_put_object` / `mbcv_mbt_result_take_object`）转成 MoonBit 不透明类型，finalizer 调删除函数释放 `cv::Ptr<T>`。
+  - 方法：raw shim/适配器首参 `self`，MoonBit 生成 `Type::method(self, ...)` 包装；工厂名 `X_create` → `x_create`（如 `ORB_create` → `orb_create`）。
+- 当前自动生成：`CLAHE`（工厂 `createCLAHE(clipLimit? = 40.0)` + `apply/setClipLimit/getClipLimit/setTilesGridSize/setBitShift/getBitShift`）与 `ORB`（工厂 `orb_create(nfeatures? = 500, scaleFactor? = 1.2, nlevels? = 8, edgeThreshold? = 31, firstLevel? = 0, wTA_K? = 2)` + 16 个 getter/setter），共 2 个工厂 + 22 个方法；测试 `cv/classes_generated_test.mbt`。
+- 仍为手写协议示例：`VideoCapture`（构造重载/EOF `Option`）与 `SIFT`（`detectAndCompute` 的 `KeyPoint` 数组槽）。
 
 ### M2 能力（容器 / 复合值 / Bytes / imgcodecs）
 
@@ -138,6 +147,6 @@ uv run python codegen/generate.py --opencv C:\opencv\sources --check   # 幂等�
 ## 已知注意点 / 后续
 
 - `mbcv.lib` 以 `/MT` 构建，而 OpenCV DLL 官方包是 `/MD`；`imwrite` 的 `std::vector<uchar>` 在 `cv::imencode` 内扩容、在 shim 内析构，属于跨 CRT 传递 STL 容器。当前 20 次往返测试正常；后续可改为直接 `cv::imwrite`/`cv::imread`（需验证 OpenCV 5 的 UTF-8 路径支持）或避免 STL 跨边界。
-- 仍可继续：通用类/方法/工厂代码生成（当前 `VideoCapture` 与 SIFT 为手写协议示例，gen2 类元数据尚未接入 codegen）；更多类（如 `CLAHE`、`ORB_create`）与更多 allowlist 函数。
-- 下一步：把类/工厂协议接入 codegen（类元数据归一化、句柄类型与构造/方法发射），继续扩充 allowlist 与像素对照用例。
+- 仍可继续：把 `SIFT` / `VideoCapture` 也迁入类 codegen（需要 KeyPoint 输出槽与构造重载规则接入生成器）；继续扩充 allowlist 与类方法（如 ORB 继承自 Feature2D 的 detect/compute）；更多像素对照用例。
+- 下一步：把 SIFT/VideoCapture 迁入类 codegen，支持 KeyPoint 输出类型、构造重载与静态工厂统一命名规则；扩充更多类与函数。
 - 生成器待补：类/方法/构造命名规则（gen2 的静态工厂展开，如 `SIFT_create`）；`--check` 已可用，`docs/api_mapping.md` 自动生成，`CMakeLists.txt` 已用 GLOB 自动纳入生成源。
