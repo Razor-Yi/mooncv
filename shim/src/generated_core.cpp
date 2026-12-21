@@ -17,13 +17,13 @@ int32_t mbcv_core_convertScaleAbs(const mbcv_mat* src, double alpha, double beta
   });
 }
 
-int32_t mbcv_core_copyMakeBorder(const mbcv_mat* src, int32_t top, int32_t bottom, int32_t left, int32_t right, int32_t borderType, mbcv_mat** out_dst, mbcv_error* err) {
+int32_t mbcv_core_copyMakeBorder(const mbcv_mat* src, int32_t top, int32_t bottom, int32_t left, int32_t right, int32_t border_type, mbcv_mat** out_dst, mbcv_error* err) {
   if (out_dst) *out_dst = nullptr;
   return mbcv_detail::guard(err, [&] {
     if (!out_dst) mbcv_detail::bad_arg("mbcv_core_copyMakeBorder", "out_dst must not be NULL");
     if (!src) mbcv_detail::bad_arg("mbcv_core_copyMakeBorder", "src must not be NULL");
     cv::Mat dst;
-    cv::copyMakeBorder(src->m, dst, top, bottom, left, right, borderType);
+    cv::copyMakeBorder(src->m, dst, top, bottom, left, right, border_type);
     *out_dst = new mbcv_mat{std::move(dst)};
   });
 }

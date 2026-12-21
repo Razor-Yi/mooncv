@@ -59,10 +59,10 @@ void* mbcv_mbt_geometry_getRotationMatrix2D(double center_x, double center_y, do
   return mbt_result_wrap(r);
 }
 
-void* mbcv_mbt_geometry_getPerspectiveTransform(void* mb_src, void* mb_dst, int32_t solveMethod) {
+void* mbcv_mbt_geometry_getPerspectiveTransform(void* mb_src, void* mb_dst, int32_t solve_method) {
   mbt_result* r = mbt_result_new();
   mbcv_mat* out_retval = NULL;
-  int32_t rc = mbcv_geometry_getPerspectiveTransform(mbcv_mbt_mat_unwrap(mb_src), mbcv_mbt_mat_unwrap(mb_dst), solveMethod, &out_retval, mbt_result_err(r));
+  int32_t rc = mbcv_geometry_getPerspectiveTransform(mbcv_mbt_mat_unwrap(mb_src), mbcv_mbt_mat_unwrap(mb_dst), solve_method, &out_retval, mbt_result_err(r));
   if (rc != 0) {
     mbt_result_mark_failed(r);
     return mbt_result_wrap(r);
@@ -71,10 +71,10 @@ void* mbcv_mbt_geometry_getPerspectiveTransform(void* mb_src, void* mb_dst, int3
   return mbt_result_wrap(r);
 }
 
-void* mbcv_mbt_geometry_moments(void* mb_array, int32_t binaryImage) {
+void* mbcv_mbt_geometry_moments(void* mb_array, int32_t binary_image) {
   mbt_result* r = mbt_result_new();
   double out_retval[24] = {0};
-  int32_t rc = mbcv_geometry_moments(mbcv_mbt_mat_unwrap(mb_array), binaryImage, out_retval, mbt_result_err(r));
+  int32_t rc = mbcv_geometry_moments(mbcv_mbt_mat_unwrap(mb_array), binary_image, out_retval, mbt_result_err(r));
   if (rc != 0) {
     mbt_result_mark_failed(r);
     return mbt_result_wrap(r);

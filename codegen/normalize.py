@@ -8,8 +8,8 @@ Rules (M1):
   `noArray()` defaults map to MoonBit optional-Mat None semantics (empty Mat), while an
   unsupported type or other non-scalar default (e.g. Point(-1,-1), Scalar()) stops exposure
   before it and remaining optional arguments are left to C++ defaults.
-- Parameter label `type` is renamed to `typ` (MoonBit keyword) and other keyword conflicts
-  get a trailing underscore.
+- MoonBit-facing labels use snake_case; parameter label `type` is renamed to `typ`
+  (MoonBit keyword) and other keyword conflicts get a trailing underscore.
 """
 
 from __future__ import annotations
@@ -133,11 +133,15 @@ def _load_toml(path: Path) -> dict[str, Any]:
     return tomllib.loads(path.read_text(encoding="utf-8"))
 
 
+def _snake_case(name: str) -> str:
+    s = re.sub(r"([A-Z]+)([A-Z][a-z])", r"\1_\2", name)
+    s = re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", s)
+    return s.lower()
+
+
 def _clean_label(name: str, overrides_renames: dict[str, str], used: set[str]) -> str:
-    label = overrides_renames.get(name, name)
-    # MoonBit parameter/variable identifiers must start with a lowercase letter.
-    if label and label[0].isupper():
-        label = label[0].lower() + label[1:]
+    base_name = overrides_renames.get(name, name)
+    label = _snake_case(base_name)
     if label in MOONBIT_KEYWORDS:
         label = label + "_"
     if not re.match(r"^[A-Za-z_][A-Za-z0-9_]*$", label):

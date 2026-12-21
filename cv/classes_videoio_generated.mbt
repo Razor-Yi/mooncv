@@ -34,44 +34,44 @@ pub fn VideoCapture::new() -> VideoCapture raise CvError {
 
 ///|
 #borrow(filename)
-extern "C" fn raw_VideoCapture_new_from_file(filename : String, apiPreference : Int) -> RawResult = "mbcv_mbt_videoio_VideoCapture_new_from_file"
+extern "C" fn raw_VideoCapture_new_from_file(filename : String, api_preference : Int) -> RawResult = "mbcv_mbt_videoio_VideoCapture_new_from_file"
 
 ///|
 /// cv2.VideoCapture(filename[, apiPreference]) -> <VideoCapture object>
-pub fn VideoCapture::new_from_file(filename : String, apiPreference? : Int = CAP_ANY) -> VideoCapture raise CvError {
-  let res = raw_VideoCapture_new_from_file(filename, apiPreference)
+pub fn VideoCapture::new_from_file(filename : String, api_preference? : Int = CAP_ANY) -> VideoCapture raise CvError {
+  let res = raw_VideoCapture_new_from_file(filename, api_preference)
   expect_VideoCapture(res)
 }
 
 ///|
-extern "C" fn raw_VideoCapture_new_from_index(index : Int, apiPreference : Int) -> RawResult = "mbcv_mbt_videoio_VideoCapture_new_from_index"
+extern "C" fn raw_VideoCapture_new_from_index(index : Int, api_preference : Int) -> RawResult = "mbcv_mbt_videoio_VideoCapture_new_from_index"
 
 ///|
 /// cv2.VideoCapture(index[, apiPreference]) -> <VideoCapture object>
-pub fn VideoCapture::new_from_index(index : Int, apiPreference? : Int = CAP_ANY) -> VideoCapture raise CvError {
-  let res = raw_VideoCapture_new_from_index(index, apiPreference)
+pub fn VideoCapture::new_from_index(index : Int, api_preference? : Int = CAP_ANY) -> VideoCapture raise CvError {
+  let res = raw_VideoCapture_new_from_index(index, api_preference)
   expect_VideoCapture(res)
 }
 
 ///|
 #borrow(self, filename)
-extern "C" fn raw_VideoCapture_open(self : VideoCapture, filename : String, apiPreference : Int) -> RawResult = "mbcv_mbt_videoio_VideoCapture_open"
+extern "C" fn raw_VideoCapture_open(self : VideoCapture, filename : String, api_preference : Int) -> RawResult = "mbcv_mbt_videoio_VideoCapture_open"
 
 ///|
 /// cv2.open(filename[, apiPreference]) -> retval
-pub fn VideoCapture::open(self : VideoCapture, filename : String, apiPreference? : Int = CAP_ANY) -> Bool raise CvError {
-  let res = raw_VideoCapture_open(self, filename, apiPreference)
+pub fn VideoCapture::open(self : VideoCapture, filename : String, api_preference? : Int = CAP_ANY) -> Bool raise CvError {
+  let res = raw_VideoCapture_open(self, filename, api_preference)
   expect_bool(res)
 }
 
 ///|
 #borrow(self)
-extern "C" fn raw_VideoCapture_isOpened(self : VideoCapture) -> RawResult = "mbcv_mbt_videoio_VideoCapture_isOpened"
+extern "C" fn raw_VideoCapture_is_opened(self : VideoCapture) -> RawResult = "mbcv_mbt_videoio_VideoCapture_isOpened"
 
 ///|
 /// cv2.isOpened() -> retval
-pub fn VideoCapture::isOpened(self : VideoCapture) -> Bool raise CvError {
-  let res = raw_VideoCapture_isOpened(self)
+pub fn VideoCapture::is_opened(self : VideoCapture) -> Bool raise CvError {
+  let res = raw_VideoCapture_is_opened(self)
   expect_bool(res)
 }
 
@@ -110,22 +110,22 @@ pub fn VideoCapture::grab(self : VideoCapture) -> Bool raise CvError {
 
 ///|
 #borrow(self)
-extern "C" fn raw_VideoCapture_get(self : VideoCapture, propId : Int) -> RawResult = "mbcv_mbt_videoio_VideoCapture_get"
+extern "C" fn raw_VideoCapture_get(self : VideoCapture, prop_id : Int) -> RawResult = "mbcv_mbt_videoio_VideoCapture_get"
 
 ///|
 /// cv2.get(propId) -> retval
-pub fn VideoCapture::get(self : VideoCapture, propId : Int) -> Double raise CvError {
-  let res = raw_VideoCapture_get(self, propId)
+pub fn VideoCapture::get(self : VideoCapture, prop_id : Int) -> Double raise CvError {
+  let res = raw_VideoCapture_get(self, prop_id)
   expect_f64(res)
 }
 
 ///|
 #borrow(self)
-extern "C" fn raw_VideoCapture_set(self : VideoCapture, propId : Int, value : Double) -> RawResult = "mbcv_mbt_videoio_VideoCapture_set"
+extern "C" fn raw_VideoCapture_set(self : VideoCapture, prop_id : Int, value : Double) -> RawResult = "mbcv_mbt_videoio_VideoCapture_set"
 
 ///|
 /// cv2.set(propId, value) -> retval
-pub fn VideoCapture::set(self : VideoCapture, propId : Int, value : Double) -> Bool raise CvError {
-  let res = raw_VideoCapture_set(self, propId, value)
+pub fn VideoCapture::set(self : VideoCapture, prop_id : Int, value : Double) -> Bool raise CvError {
+  let res = raw_VideoCapture_set(self, prop_id, value)
   expect_bool(res)
 }

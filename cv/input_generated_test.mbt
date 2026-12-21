@@ -26,9 +26,9 @@ test "generated imgcodecs: imencode accepts params array" {
 }
 
 ///|
-test "generated geometry: getRotationMatrix2D with Point2f" {
+test "generated geometry: get_rotation_matrix2_d with Point2f" {
   let center : @cv.Point2f = { x: 0.0, y: 0.0 }
-  let m = try! @cv.getRotationMatrix2D(center, 90.0, 1.0)
+  let m = try! @cv.get_rotation_matrix2_d(center, 90.0, 1.0)
   assert_eq(m.rows(), 2)
   assert_eq(m.cols(), 3)
   assert_eq(m.channels(), 1)

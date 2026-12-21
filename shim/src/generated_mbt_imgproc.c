@@ -5,10 +5,10 @@
 #include <stdint.h>
 #include <stdlib.h>
 
-void* mbcv_mbt_imgproc_cvtColor(void* mb_src, int32_t code, int32_t dstCn, int32_t hint) {
+void* mbcv_mbt_imgproc_cvtColor(void* mb_src, int32_t code, int32_t dst_cn, int32_t hint) {
   mbt_result* r = mbt_result_new();
   mbcv_mat* out_dst = NULL;
-  int32_t rc = mbcv_imgproc_cvtColor(mbcv_mbt_mat_unwrap(mb_src), code, dstCn, hint, &out_dst, mbt_result_err(r));
+  int32_t rc = mbcv_imgproc_cvtColor(mbcv_mbt_mat_unwrap(mb_src), code, dst_cn, hint, &out_dst, mbt_result_err(r));
   if (rc != 0) {
     mbt_result_mark_failed(r);
     return mbt_result_wrap(r);
@@ -29,10 +29,10 @@ void* mbcv_mbt_imgproc_resize(void* mb_src, int32_t dsize_w, int32_t dsize_h, do
   return mbt_result_wrap(r);
 }
 
-void* mbcv_mbt_imgproc_GaussianBlur(void* mb_src, int32_t ksize_w, int32_t ksize_h, double sigmaX, double sigmaY, int32_t borderType, int32_t hint) {
+void* mbcv_mbt_imgproc_GaussianBlur(void* mb_src, int32_t ksize_w, int32_t ksize_h, double sigma_x, double sigma_y, int32_t border_type, int32_t hint) {
   mbt_result* r = mbt_result_new();
   mbcv_mat* out_dst = NULL;
-  int32_t rc = mbcv_imgproc_GaussianBlur(mbcv_mbt_mat_unwrap(mb_src), ksize_w, ksize_h, sigmaX, sigmaY, borderType, hint, &out_dst, mbt_result_err(r));
+  int32_t rc = mbcv_imgproc_GaussianBlur(mbcv_mbt_mat_unwrap(mb_src), ksize_w, ksize_h, sigma_x, sigma_y, border_type, hint, &out_dst, mbt_result_err(r));
   if (rc != 0) {
     mbt_result_mark_failed(r);
     return mbt_result_wrap(r);
@@ -65,10 +65,10 @@ void* mbcv_mbt_imgproc_medianBlur(void* mb_src, int32_t ksize) {
   return mbt_result_wrap(r);
 }
 
-void* mbcv_mbt_imgproc_bilateralFilter(void* mb_src, int32_t d, double sigmaColor, double sigmaSpace, int32_t borderType) {
+void* mbcv_mbt_imgproc_bilateralFilter(void* mb_src, int32_t d, double sigma_color, double sigma_space, int32_t border_type) {
   mbt_result* r = mbt_result_new();
   mbcv_mat* out_dst = NULL;
-  int32_t rc = mbcv_imgproc_bilateralFilter(mbcv_mbt_mat_unwrap(mb_src), d, sigmaColor, sigmaSpace, borderType, &out_dst, mbt_result_err(r));
+  int32_t rc = mbcv_imgproc_bilateralFilter(mbcv_mbt_mat_unwrap(mb_src), d, sigma_color, sigma_space, border_type, &out_dst, mbt_result_err(r));
   if (rc != 0) {
     mbt_result_mark_failed(r);
     return mbt_result_wrap(r);
@@ -91,10 +91,10 @@ void* mbcv_mbt_imgproc_threshold(void* mb_src, double thresh, double maxval, int
   return mbt_result_wrap(r);
 }
 
-void* mbcv_mbt_imgproc_adaptiveThreshold(void* mb_src, double maxValue, int32_t adaptiveMethod, int32_t thresholdType, int32_t blockSize, double c) {
+void* mbcv_mbt_imgproc_adaptiveThreshold(void* mb_src, double max_value, int32_t adaptive_method, int32_t threshold_type, int32_t block_size, double c) {
   mbt_result* r = mbt_result_new();
   mbcv_mat* out_dst = NULL;
-  int32_t rc = mbcv_imgproc_adaptiveThreshold(mbcv_mbt_mat_unwrap(mb_src), maxValue, adaptiveMethod, thresholdType, blockSize, c, &out_dst, mbt_result_err(r));
+  int32_t rc = mbcv_imgproc_adaptiveThreshold(mbcv_mbt_mat_unwrap(mb_src), max_value, adaptive_method, threshold_type, block_size, c, &out_dst, mbt_result_err(r));
   if (rc != 0) {
     mbt_result_mark_failed(r);
     return mbt_result_wrap(r);
@@ -103,10 +103,10 @@ void* mbcv_mbt_imgproc_adaptiveThreshold(void* mb_src, double maxValue, int32_t 
   return mbt_result_wrap(r);
 }
 
-void* mbcv_mbt_imgproc_Canny(void* mb_image, double threshold1, double threshold2, int32_t apertureSize, int32_t l2gradient) {
+void* mbcv_mbt_imgproc_Canny(void* mb_image, double threshold1, double threshold2, int32_t aperture_size, int32_t l2gradient) {
   mbt_result* r = mbt_result_new();
   mbcv_mat* out_edges = NULL;
-  int32_t rc = mbcv_imgproc_Canny(mbcv_mbt_mat_unwrap(mb_image), threshold1, threshold2, apertureSize, l2gradient, &out_edges, mbt_result_err(r));
+  int32_t rc = mbcv_imgproc_Canny(mbcv_mbt_mat_unwrap(mb_image), threshold1, threshold2, aperture_size, l2gradient, &out_edges, mbt_result_err(r));
   if (rc != 0) {
     mbt_result_mark_failed(r);
     return mbt_result_wrap(r);
@@ -115,10 +115,10 @@ void* mbcv_mbt_imgproc_Canny(void* mb_image, double threshold1, double threshold
   return mbt_result_wrap(r);
 }
 
-void* mbcv_mbt_imgproc_Sobel(void* mb_src, int32_t ddepth, int32_t dx, int32_t dy, int32_t ksize, double scale, double delta, int32_t borderType) {
+void* mbcv_mbt_imgproc_Sobel(void* mb_src, int32_t ddepth, int32_t dx, int32_t dy, int32_t ksize, double scale, double delta, int32_t border_type) {
   mbt_result* r = mbt_result_new();
   mbcv_mat* out_dst = NULL;
-  int32_t rc = mbcv_imgproc_Sobel(mbcv_mbt_mat_unwrap(mb_src), ddepth, dx, dy, ksize, scale, delta, borderType, &out_dst, mbt_result_err(r));
+  int32_t rc = mbcv_imgproc_Sobel(mbcv_mbt_mat_unwrap(mb_src), ddepth, dx, dy, ksize, scale, delta, border_type, &out_dst, mbt_result_err(r));
   if (rc != 0) {
     mbt_result_mark_failed(r);
     return mbt_result_wrap(r);
@@ -127,10 +127,10 @@ void* mbcv_mbt_imgproc_Sobel(void* mb_src, int32_t ddepth, int32_t dx, int32_t d
   return mbt_result_wrap(r);
 }
 
-void* mbcv_mbt_imgproc_Laplacian(void* mb_src, int32_t ddepth, int32_t ksize, double scale, double delta, int32_t borderType) {
+void* mbcv_mbt_imgproc_Laplacian(void* mb_src, int32_t ddepth, int32_t ksize, double scale, double delta, int32_t border_type) {
   mbt_result* r = mbt_result_new();
   mbcv_mat* out_dst = NULL;
-  int32_t rc = mbcv_imgproc_Laplacian(mbcv_mbt_mat_unwrap(mb_src), ddepth, ksize, scale, delta, borderType, &out_dst, mbt_result_err(r));
+  int32_t rc = mbcv_imgproc_Laplacian(mbcv_mbt_mat_unwrap(mb_src), ddepth, ksize, scale, delta, border_type, &out_dst, mbt_result_err(r));
   if (rc != 0) {
     mbt_result_mark_failed(r);
     return mbt_result_wrap(r);
@@ -199,10 +199,10 @@ void* mbcv_mbt_imgproc_equalizeHist(void* mb_src) {
   return mbt_result_wrap(r);
 }
 
-void* mbcv_mbt_imgproc_warpAffine(void* mb_src, void* mb_m, int32_t dsize_w, int32_t dsize_h, int32_t flags, int32_t borderMode) {
+void* mbcv_mbt_imgproc_warpAffine(void* mb_src, void* mb_m, int32_t dsize_w, int32_t dsize_h, int32_t flags, int32_t border_mode) {
   mbt_result* r = mbt_result_new();
   mbcv_mat* out_dst = NULL;
-  int32_t rc = mbcv_imgproc_warpAffine(mbcv_mbt_mat_unwrap(mb_src), mbcv_mbt_mat_unwrap(mb_m), dsize_w, dsize_h, flags, borderMode, &out_dst, mbt_result_err(r));
+  int32_t rc = mbcv_imgproc_warpAffine(mbcv_mbt_mat_unwrap(mb_src), mbcv_mbt_mat_unwrap(mb_m), dsize_w, dsize_h, flags, border_mode, &out_dst, mbt_result_err(r));
   if (rc != 0) {
     mbt_result_mark_failed(r);
     return mbt_result_wrap(r);
@@ -211,10 +211,10 @@ void* mbcv_mbt_imgproc_warpAffine(void* mb_src, void* mb_m, int32_t dsize_w, int
   return mbt_result_wrap(r);
 }
 
-void* mbcv_mbt_imgproc_warpPerspective(void* mb_src, void* mb_m, int32_t dsize_w, int32_t dsize_h, int32_t flags, int32_t borderMode) {
+void* mbcv_mbt_imgproc_warpPerspective(void* mb_src, void* mb_m, int32_t dsize_w, int32_t dsize_h, int32_t flags, int32_t border_mode) {
   mbt_result* r = mbt_result_new();
   mbcv_mat* out_dst = NULL;
-  int32_t rc = mbcv_imgproc_warpPerspective(mbcv_mbt_mat_unwrap(mb_src), mbcv_mbt_mat_unwrap(mb_m), dsize_w, dsize_h, flags, borderMode, &out_dst, mbt_result_err(r));
+  int32_t rc = mbcv_imgproc_warpPerspective(mbcv_mbt_mat_unwrap(mb_src), mbcv_mbt_mat_unwrap(mb_m), dsize_w, dsize_h, flags, border_mode, &out_dst, mbt_result_err(r));
   if (rc != 0) {
     mbt_result_mark_failed(r);
     return mbt_result_wrap(r);
@@ -235,10 +235,10 @@ void* mbcv_mbt_imgproc_filter2D(void* mb_src, int32_t ddepth, void* mb_kernel) {
   return mbt_result_wrap(r);
 }
 
-void* mbcv_mbt_imgproc_remap(void* mb_src, void* mb_map1, void* mb_map2, int32_t interpolation, int32_t borderMode) {
+void* mbcv_mbt_imgproc_remap(void* mb_src, void* mb_map1, void* mb_map2, int32_t interpolation, int32_t border_mode) {
   mbt_result* r = mbt_result_new();
   mbcv_mat* out_dst = NULL;
-  int32_t rc = mbcv_imgproc_remap(mbcv_mbt_mat_unwrap(mb_src), mbcv_mbt_mat_unwrap(mb_map1), mbcv_mbt_mat_unwrap(mb_map2), interpolation, borderMode, &out_dst, mbt_result_err(r));
+  int32_t rc = mbcv_imgproc_remap(mbcv_mbt_mat_unwrap(mb_src), mbcv_mbt_mat_unwrap(mb_map1), mbcv_mbt_mat_unwrap(mb_map2), interpolation, border_mode, &out_dst, mbt_result_err(r));
   if (rc != 0) {
     mbt_result_mark_failed(r);
     return mbt_result_wrap(r);
@@ -273,10 +273,10 @@ void* mbcv_mbt_imgproc_findContours(void* mb_image, int32_t mode, int32_t method
   return mbt_result_wrap(r);
 }
 
-void* mbcv_mbt_imgproc_calcHist(void* mb_images, void* mb_channels, void* mb_mask, void* mb_histSize, void* mb_ranges, int32_t accumulate) {
+void* mbcv_mbt_imgproc_calcHist(void* mb_images, void* mb_channels, void* mb_mask, void* mb_hist_size, void* mb_ranges, int32_t accumulate) {
   mbt_result* r = mbt_result_new();
   mbcv_mat* out_hist = NULL;
-  int32_t rc = mbcv_imgproc_calcHist(mbcv_mbt_mat_list_unwrap(mb_images), mbcv_mbt_int_list_unwrap(mb_channels), mbcv_mbt_mat_unwrap(mb_mask), mbcv_mbt_int_list_unwrap(mb_histSize), mbcv_mbt_float_list_unwrap(mb_ranges), accumulate, &out_hist, mbt_result_err(r));
+  int32_t rc = mbcv_imgproc_calcHist(mbcv_mbt_mat_list_unwrap(mb_images), mbcv_mbt_int_list_unwrap(mb_channels), mbcv_mbt_mat_unwrap(mb_mask), mbcv_mbt_int_list_unwrap(mb_hist_size), mbcv_mbt_float_list_unwrap(mb_ranges), accumulate, &out_hist, mbt_result_err(r));
   if (rc != 0) {
     mbt_result_mark_failed(r);
     return mbt_result_wrap(r);
@@ -285,10 +285,10 @@ void* mbcv_mbt_imgproc_calcHist(void* mb_images, void* mb_channels, void* mb_mas
   return mbt_result_wrap(r);
 }
 
-void* mbcv_mbt_imgproc_ellipse2Poly(int32_t center_x, int32_t center_y, int32_t axes_w, int32_t axes_h, int32_t angle, int32_t arcStart, int32_t arcEnd, int32_t delta) {
+void* mbcv_mbt_imgproc_ellipse2Poly(int32_t center_x, int32_t center_y, int32_t axes_w, int32_t axes_h, int32_t angle, int32_t arc_start, int32_t arc_end, int32_t delta) {
   mbt_result* r = mbt_result_new();
   mbcv_point_array* out_pts = NULL;
-  int32_t rc = mbcv_imgproc_ellipse2Poly(center_x, center_y, axes_w, axes_h, angle, arcStart, arcEnd, delta, &out_pts, mbt_result_err(r));
+  int32_t rc = mbcv_imgproc_ellipse2Poly(center_x, center_y, axes_w, axes_h, angle, arc_start, arc_end, delta, &out_pts, mbt_result_err(r));
   if (rc != 0) {
     mbt_result_mark_failed(r);
     return mbt_result_wrap(r);
@@ -297,7 +297,7 @@ void* mbcv_mbt_imgproc_ellipse2Poly(int32_t center_x, int32_t center_y, int32_t 
   return mbt_result_wrap(r);
 }
 
-void* mbcv_mbt_imgproc_getTextSize(void* mb_text, int32_t fontFace, double fontScale, int32_t thickness) {
+void* mbcv_mbt_imgproc_getTextSize(void* mb_text, int32_t font_face, double font_scale, int32_t thickness) {
   mbt_result* r = mbt_result_new();
   int32_t out_retval_w = 0;
   int32_t out_retval_h = 0;
@@ -305,7 +305,7 @@ void* mbcv_mbt_imgproc_getTextSize(void* mb_text, int32_t fontFace, double fontS
   size_t text_len = 0;
   char* text = mbcv_mbt_string_to_utf8(mb_text, &text_len);
   if (!text) { mbt_result_set_error(r, -1, "failed to convert string argument text to UTF-8"); return mbt_result_wrap(r); }
-  int32_t rc = mbcv_imgproc_getTextSize((const uint8_t*)text, text_len, fontFace, fontScale, thickness, &out_retval_w, &out_retval_h, &out_baseLine, mbt_result_err(r));
+  int32_t rc = mbcv_imgproc_getTextSize((const uint8_t*)text, text_len, font_face, font_scale, thickness, &out_retval_w, &out_retval_h, &out_baseLine, mbt_result_err(r));
   free(text);
   if (rc != 0) {
     mbt_result_mark_failed(r);

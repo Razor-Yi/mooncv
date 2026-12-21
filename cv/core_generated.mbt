@@ -2,15 +2,15 @@
 
 ///|
 /// cv2.convertScaleAbs(src[, dst[, alpha[, beta]]]) -> dst
-pub fn convertScaleAbs(src : Mat, alpha? : Double = 1.0, beta? : Double = 0.0) -> Mat raise CvError {
-  let res = raw_convertScaleAbs(src, alpha, beta)
+pub fn convert_scale_abs(src : Mat, alpha? : Double = 1.0, beta? : Double = 0.0) -> Mat raise CvError {
+  let res = raw_convert_scale_abs(src, alpha, beta)
   expect_mat(res)
 }
 
 ///|
 /// cv2.copyMakeBorder(src, top, bottom, left, right, borderType[, dst[, value]]) -> dst
-pub fn copyMakeBorder(src : Mat, top : Int, bottom : Int, left : Int, right : Int, borderType : Int) -> Mat raise CvError {
-  let res = raw_copyMakeBorder(src, top, bottom, left, right, borderType)
+pub fn copy_make_border(src : Mat, top : Int, bottom : Int, left : Int, right : Int, border_type : Int) -> Mat raise CvError {
+  let res = raw_copy_make_border(src, top, bottom, left, right, border_type)
   expect_mat(res)
 }
 
@@ -23,12 +23,12 @@ pub fn split(m : Mat) -> Array[Mat] raise CvError {
 
 ///|
 /// cv2.minMaxLoc(src[, mask]) -> minVal, maxVal, minLoc, maxLoc
-pub fn minMaxLoc(src : Mat, mask? : Mat) -> (Double, Double, Point, Point) raise CvError {
+pub fn min_max_loc(src : Mat, mask? : Mat) -> (Double, Double, Point, Point) raise CvError {
   let mask_arg = match mask {
     Some(m) => m
     None => empty_mat()
   }
-  let res = raw_minMaxLoc(src, mask_arg)
+  let res = raw_min_max_loc(src, mask_arg)
   expect_minmax(res)
 }
 

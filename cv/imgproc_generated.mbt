@@ -2,8 +2,8 @@
 
 ///|
 /// cv2.cvtColor(src, code[, dst[, dstCn[, hint]]]) -> dst
-pub fn cvtColor(src : Mat, code : Int, dstCn? : Int = 0, hint? : Int = ALGO_HINT_DEFAULT) -> Mat raise CvError {
-  let res = raw_cvtColor(src, code, dstCn, hint)
+pub fn cvt_color(src : Mat, code : Int, dst_cn? : Int = 0, hint? : Int = ALGO_HINT_DEFAULT) -> Mat raise CvError {
+  let res = raw_cvt_color(src, code, dst_cn, hint)
   expect_mat(res)
 }
 
@@ -16,8 +16,8 @@ pub fn resize(src : Mat, dsize : Size, fx? : Double = 0.0, fy? : Double = 0.0, i
 
 ///|
 /// cv2.GaussianBlur(src, ksize, sigmaX[, dst[, sigmaY[, borderType[, hint]]]]) -> dst
-pub fn gaussianBlur(src : Mat, ksize : Size, sigmaX : Double, sigmaY? : Double = 0.0, borderType? : Int = BORDER_DEFAULT, hint? : Int = ALGO_HINT_DEFAULT) -> Mat raise CvError {
-  let res = raw_gaussianBlur(src, ksize.width, ksize.height, sigmaX, sigmaY, borderType, hint)
+pub fn gaussian_blur(src : Mat, ksize : Size, sigma_x : Double, sigma_y? : Double = 0.0, border_type? : Int = BORDER_DEFAULT, hint? : Int = ALGO_HINT_DEFAULT) -> Mat raise CvError {
+  let res = raw_gaussian_blur(src, ksize.width, ksize.height, sigma_x, sigma_y, border_type, hint)
   expect_mat(res)
 }
 
@@ -30,15 +30,15 @@ pub fn blur(src : Mat, ksize : Size) -> Mat raise CvError {
 
 ///|
 /// cv2.medianBlur(src, ksize[, dst]) -> dst
-pub fn medianBlur(src : Mat, ksize : Int) -> Mat raise CvError {
-  let res = raw_medianBlur(src, ksize)
+pub fn median_blur(src : Mat, ksize : Int) -> Mat raise CvError {
+  let res = raw_median_blur(src, ksize)
   expect_mat(res)
 }
 
 ///|
 /// cv2.bilateralFilter(src, d, sigmaColor, sigmaSpace[, dst[, borderType]]) -> dst
-pub fn bilateralFilter(src : Mat, d : Int, sigmaColor : Double, sigmaSpace : Double, borderType? : Int = BORDER_DEFAULT) -> Mat raise CvError {
-  let res = raw_bilateralFilter(src, d, sigmaColor, sigmaSpace, borderType)
+pub fn bilateral_filter(src : Mat, d : Int, sigma_color : Double, sigma_space : Double, border_type? : Int = BORDER_DEFAULT) -> Mat raise CvError {
+  let res = raw_bilateral_filter(src, d, sigma_color, sigma_space, border_type)
   expect_mat(res)
 }
 
@@ -51,29 +51,29 @@ pub fn threshold(src : Mat, thresh : Double, maxval : Double, typ : Int) -> (Dou
 
 ///|
 /// cv2.adaptiveThreshold(src, maxValue, adaptiveMethod, thresholdType, blockSize, C[, dst]) -> dst
-pub fn adaptiveThreshold(src : Mat, maxValue : Double, adaptiveMethod : Int, thresholdType : Int, blockSize : Int, c : Double) -> Mat raise CvError {
-  let res = raw_adaptiveThreshold(src, maxValue, adaptiveMethod, thresholdType, blockSize, c)
+pub fn adaptive_threshold(src : Mat, max_value : Double, adaptive_method : Int, threshold_type : Int, block_size : Int, c : Double) -> Mat raise CvError {
+  let res = raw_adaptive_threshold(src, max_value, adaptive_method, threshold_type, block_size, c)
   expect_mat(res)
 }
 
 ///|
 /// cv2.Canny(image, threshold1, threshold2[, edges[, apertureSize[, L2gradient]]]) -> edges
-pub fn canny(image : Mat, threshold1 : Double, threshold2 : Double, apertureSize? : Int = 3, l2gradient? : Bool = false) -> Mat raise CvError {
-  let res = raw_canny(image, threshold1, threshold2, apertureSize, if l2gradient { 1 } else { 0 })
+pub fn canny(image : Mat, threshold1 : Double, threshold2 : Double, aperture_size? : Int = 3, l2gradient? : Bool = false) -> Mat raise CvError {
+  let res = raw_canny(image, threshold1, threshold2, aperture_size, if l2gradient { 1 } else { 0 })
   expect_mat(res)
 }
 
 ///|
 /// cv2.Sobel(src, ddepth, dx, dy[, dst[, ksize[, scale[, delta[, borderType]]]]]) -> dst
-pub fn sobel(src : Mat, ddepth : Int, dx : Int, dy : Int, ksize? : Int = 3, scale? : Double = 1.0, delta? : Double = 0.0, borderType? : Int = BORDER_DEFAULT) -> Mat raise CvError {
-  let res = raw_sobel(src, ddepth, dx, dy, ksize, scale, delta, borderType)
+pub fn sobel(src : Mat, ddepth : Int, dx : Int, dy : Int, ksize? : Int = 3, scale? : Double = 1.0, delta? : Double = 0.0, border_type? : Int = BORDER_DEFAULT) -> Mat raise CvError {
+  let res = raw_sobel(src, ddepth, dx, dy, ksize, scale, delta, border_type)
   expect_mat(res)
 }
 
 ///|
 /// cv2.Laplacian(src, ddepth[, dst[, ksize[, scale[, delta[, borderType]]]]]) -> dst
-pub fn laplacian(src : Mat, ddepth : Int, ksize? : Int = 1, scale? : Double = 1.0, delta? : Double = 0.0, borderType? : Int = BORDER_DEFAULT) -> Mat raise CvError {
-  let res = raw_laplacian(src, ddepth, ksize, scale, delta, borderType)
+pub fn laplacian(src : Mat, ddepth : Int, ksize? : Int = 1, scale? : Double = 1.0, delta? : Double = 0.0, border_type? : Int = BORDER_DEFAULT) -> Mat raise CvError {
+  let res = raw_laplacian(src, ddepth, ksize, scale, delta, border_type)
   expect_mat(res)
 }
 
@@ -93,96 +93,96 @@ pub fn erode(src : Mat, kernel : Mat) -> Mat raise CvError {
 
 ///|
 /// cv2.morphologyEx(src, op, kernel[, dst[, anchor[, iterations[, borderType[, borderValue]]]]]) -> dst
-pub fn morphologyEx(src : Mat, op : Int, kernel : Mat) -> Mat raise CvError {
-  let res = raw_morphologyEx(src, op, kernel)
+pub fn morphology_ex(src : Mat, op : Int, kernel : Mat) -> Mat raise CvError {
+  let res = raw_morphology_ex(src, op, kernel)
   expect_mat(res)
 }
 
 ///|
 /// cv2.getStructuringElement(shape, ksize[, anchor]) -> retval
-pub fn getStructuringElement(shape : Int, ksize : Size) -> Mat raise CvError {
-  let res = raw_getStructuringElement(shape, ksize.width, ksize.height)
+pub fn get_structuring_element(shape : Int, ksize : Size) -> Mat raise CvError {
+  let res = raw_get_structuring_element(shape, ksize.width, ksize.height)
   expect_mat(res)
 }
 
 ///|
 /// cv2.equalizeHist(src[, dst]) -> dst
-pub fn equalizeHist(src : Mat) -> Mat raise CvError {
-  let res = raw_equalizeHist(src)
+pub fn equalize_hist(src : Mat) -> Mat raise CvError {
+  let res = raw_equalize_hist(src)
   expect_mat(res)
 }
 
 ///|
 /// cv2.warpAffine(src, M, dsize[, dst[, flags[, borderMode[, borderValue[, hint]]]]]) -> dst
-pub fn warpAffine(src : Mat, m : Mat, dsize : Size, flags? : Int = INTER_LINEAR, borderMode? : Int = BORDER_CONSTANT) -> Mat raise CvError {
-  let res = raw_warpAffine(src, m, dsize.width, dsize.height, flags, borderMode)
+pub fn warp_affine(src : Mat, m : Mat, dsize : Size, flags? : Int = INTER_LINEAR, border_mode? : Int = BORDER_CONSTANT) -> Mat raise CvError {
+  let res = raw_warp_affine(src, m, dsize.width, dsize.height, flags, border_mode)
   expect_mat(res)
 }
 
 ///|
 /// cv2.warpPerspective(src, M, dsize[, dst[, flags[, borderMode[, borderValue[, hint]]]]]) -> dst
-pub fn warpPerspective(src : Mat, m : Mat, dsize : Size, flags? : Int = INTER_LINEAR, borderMode? : Int = BORDER_CONSTANT) -> Mat raise CvError {
-  let res = raw_warpPerspective(src, m, dsize.width, dsize.height, flags, borderMode)
+pub fn warp_perspective(src : Mat, m : Mat, dsize : Size, flags? : Int = INTER_LINEAR, border_mode? : Int = BORDER_CONSTANT) -> Mat raise CvError {
+  let res = raw_warp_perspective(src, m, dsize.width, dsize.height, flags, border_mode)
   expect_mat(res)
 }
 
 ///|
 /// cv2.filter2D(src, ddepth, kernel[, dst[, anchor[, delta[, borderType]]]]) -> dst
-pub fn filter2D(src : Mat, ddepth : Int, kernel : Mat) -> Mat raise CvError {
-  let res = raw_filter2D(src, ddepth, kernel)
+pub fn filter2_d(src : Mat, ddepth : Int, kernel : Mat) -> Mat raise CvError {
+  let res = raw_filter2_d(src, ddepth, kernel)
   expect_mat(res)
 }
 
 ///|
 /// cv2.remap(src, map1, map2, interpolation[, dst[, borderMode[, borderValue[, hint]]]]) -> dst
-pub fn remap(src : Mat, map1 : Mat, map2 : Mat, interpolation : Int, borderMode? : Int = BORDER_CONSTANT) -> Mat raise CvError {
-  let res = raw_remap(src, map1, map2, interpolation, borderMode)
+pub fn remap(src : Mat, map1 : Mat, map2 : Mat, interpolation : Int, border_mode? : Int = BORDER_CONSTANT) -> Mat raise CvError {
+  let res = raw_remap(src, map1, map2, interpolation, border_mode)
   expect_mat(res)
 }
 
 ///|
 /// cv2.matchTemplate(image, templ, method[, result[, mask]]) -> result
-pub fn matchTemplate(image : Mat, templ : Mat, method_ : Int, mask? : Mat) -> Mat raise CvError {
+pub fn match_template(image : Mat, templ : Mat, method_ : Int, mask? : Mat) -> Mat raise CvError {
   let mask_arg = match mask {
     Some(m) => m
     None => empty_mat()
   }
-  let res = raw_matchTemplate(image, templ, method_, mask_arg)
+  let res = raw_match_template(image, templ, method_, mask_arg)
   expect_mat(res)
 }
 
 ///|
 /// cv2.findContours(image, mode, method[, contours[, hierarchy[, offset]]]) -> contours, hierarchy
-pub fn findContours(image : Mat, mode : Int, method_ : Int) -> (Array[Mat], Mat) raise CvError {
-  let res = raw_findContours(image, mode, method_)
+pub fn find_contours(image : Mat, mode : Int, method_ : Int) -> (Array[Mat], Mat) raise CvError {
+  let res = raw_find_contours(image, mode, method_)
   expect_mat_array_mat(res)
 }
 
 ///|
 /// cv2.calcHist(images, channels, mask, histSize, ranges[, hist[, accumulate]]) -> hist
-pub fn calcHist(images : Array[Mat], channels : Array[Int], mask : Mat, histSize : Array[Int], ranges : Array[Float], accumulate? : Bool = false) -> Mat raise CvError {
+pub fn calc_hist(images : Array[Mat], channels : Array[Int], mask : Mat, hist_size : Array[Int], ranges : Array[Float], accumulate? : Bool = false) -> Mat raise CvError {
   let images_list = build_mat_list(images)
   let channels_list = build_int_list(channels)
-  let histSize_list = build_int_list(histSize)
+  let hist_size_list = build_int_list(hist_size)
   let ranges_list = build_float_list(ranges)
-  let res = raw_calcHist(images_list, channels_list, mask, histSize_list, ranges_list, if accumulate { 1 } else { 0 })
+  let res = raw_calc_hist(images_list, channels_list, mask, hist_size_list, ranges_list, if accumulate { 1 } else { 0 })
   free_mat_list(images_list)
   free_int_list(channels_list)
-  free_int_list(histSize_list)
+  free_int_list(hist_size_list)
   free_float_list(ranges_list)
   expect_mat(res)
 }
 
 ///|
 /// cv2.ellipse2Poly(center, axes, angle, arcStart, arcEnd, delta) -> pts
-pub fn ellipse2Poly(center : Point, axes : Size, angle : Int, arcStart : Int, arcEnd : Int, delta : Int) -> Array[Point] raise CvError {
-  let res = raw_ellipse2Poly(center.x, center.y, axes.width, axes.height, angle, arcStart, arcEnd, delta)
+pub fn ellipse2_poly(center : Point, axes : Size, angle : Int, arc_start : Int, arc_end : Int, delta : Int) -> Array[Point] raise CvError {
+  let res = raw_ellipse2_poly(center.x, center.y, axes.width, axes.height, angle, arc_start, arc_end, delta)
   expect_points(res)
 }
 
 ///|
 /// cv2.getTextSize(text, fontFace, fontScale, thickness) -> retval, baseLine
-pub fn getTextSize(text : String, fontFace : Int, fontScale : Double, thickness : Int) -> (Size, Int) raise CvError {
-  let res = raw_getTextSize(text, fontFace, fontScale, thickness)
+pub fn get_text_size(text : String, font_face : Int, font_scale : Double, thickness : Int) -> (Size, Int) raise CvError {
+  let res = raw_get_text_size(text, font_face, font_scale, thickness)
   expect_size_int(res)
 }

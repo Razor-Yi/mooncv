@@ -6,13 +6,13 @@
 
 extern "C" {
 
-int32_t mbcv_imgproc_cvtColor(const mbcv_mat* src, int32_t code, int32_t dstCn, int32_t hint, mbcv_mat** out_dst, mbcv_error* err) {
+int32_t mbcv_imgproc_cvtColor(const mbcv_mat* src, int32_t code, int32_t dst_cn, int32_t hint, mbcv_mat** out_dst, mbcv_error* err) {
   if (out_dst) *out_dst = nullptr;
   return mbcv_detail::guard(err, [&] {
     if (!out_dst) mbcv_detail::bad_arg("mbcv_imgproc_cvtColor", "out_dst must not be NULL");
     if (!src) mbcv_detail::bad_arg("mbcv_imgproc_cvtColor", "src must not be NULL");
     cv::Mat dst;
-    cv::cvtColor(src->m, dst, code, dstCn, static_cast<cv::AlgorithmHint>(hint));
+    cv::cvtColor(src->m, dst, code, dst_cn, static_cast<cv::AlgorithmHint>(hint));
     *out_dst = new mbcv_mat{std::move(dst)};
   });
 }
@@ -28,13 +28,13 @@ int32_t mbcv_imgproc_resize(const mbcv_mat* src, int32_t dsize_w, int32_t dsize_
   });
 }
 
-int32_t mbcv_imgproc_GaussianBlur(const mbcv_mat* src, int32_t ksize_w, int32_t ksize_h, double sigmaX, double sigmaY, int32_t borderType, int32_t hint, mbcv_mat** out_dst, mbcv_error* err) {
+int32_t mbcv_imgproc_GaussianBlur(const mbcv_mat* src, int32_t ksize_w, int32_t ksize_h, double sigma_x, double sigma_y, int32_t border_type, int32_t hint, mbcv_mat** out_dst, mbcv_error* err) {
   if (out_dst) *out_dst = nullptr;
   return mbcv_detail::guard(err, [&] {
     if (!out_dst) mbcv_detail::bad_arg("mbcv_imgproc_GaussianBlur", "out_dst must not be NULL");
     if (!src) mbcv_detail::bad_arg("mbcv_imgproc_GaussianBlur", "src must not be NULL");
     cv::Mat dst;
-    cv::GaussianBlur(src->m, dst, cv::Size(ksize_w, ksize_h), sigmaX, sigmaY, borderType, static_cast<cv::AlgorithmHint>(hint));
+    cv::GaussianBlur(src->m, dst, cv::Size(ksize_w, ksize_h), sigma_x, sigma_y, border_type, static_cast<cv::AlgorithmHint>(hint));
     *out_dst = new mbcv_mat{std::move(dst)};
   });
 }
@@ -61,13 +61,13 @@ int32_t mbcv_imgproc_medianBlur(const mbcv_mat* src, int32_t ksize, mbcv_mat** o
   });
 }
 
-int32_t mbcv_imgproc_bilateralFilter(const mbcv_mat* src, int32_t d, double sigmaColor, double sigmaSpace, int32_t borderType, mbcv_mat** out_dst, mbcv_error* err) {
+int32_t mbcv_imgproc_bilateralFilter(const mbcv_mat* src, int32_t d, double sigma_color, double sigma_space, int32_t border_type, mbcv_mat** out_dst, mbcv_error* err) {
   if (out_dst) *out_dst = nullptr;
   return mbcv_detail::guard(err, [&] {
     if (!out_dst) mbcv_detail::bad_arg("mbcv_imgproc_bilateralFilter", "out_dst must not be NULL");
     if (!src) mbcv_detail::bad_arg("mbcv_imgproc_bilateralFilter", "src must not be NULL");
     cv::Mat dst;
-    cv::bilateralFilter(src->m, dst, d, sigmaColor, sigmaSpace, borderType);
+    cv::bilateralFilter(src->m, dst, d, sigma_color, sigma_space, border_type);
     *out_dst = new mbcv_mat{std::move(dst)};
   });
 }
@@ -86,46 +86,46 @@ int32_t mbcv_imgproc_threshold(const mbcv_mat* src, double thresh, double maxval
   });
 }
 
-int32_t mbcv_imgproc_adaptiveThreshold(const mbcv_mat* src, double maxValue, int32_t adaptiveMethod, int32_t thresholdType, int32_t blockSize, double c, mbcv_mat** out_dst, mbcv_error* err) {
+int32_t mbcv_imgproc_adaptiveThreshold(const mbcv_mat* src, double max_value, int32_t adaptive_method, int32_t threshold_type, int32_t block_size, double c, mbcv_mat** out_dst, mbcv_error* err) {
   if (out_dst) *out_dst = nullptr;
   return mbcv_detail::guard(err, [&] {
     if (!out_dst) mbcv_detail::bad_arg("mbcv_imgproc_adaptiveThreshold", "out_dst must not be NULL");
     if (!src) mbcv_detail::bad_arg("mbcv_imgproc_adaptiveThreshold", "src must not be NULL");
     cv::Mat dst;
-    cv::adaptiveThreshold(src->m, dst, maxValue, adaptiveMethod, thresholdType, blockSize, c);
+    cv::adaptiveThreshold(src->m, dst, max_value, adaptive_method, threshold_type, block_size, c);
     *out_dst = new mbcv_mat{std::move(dst)};
   });
 }
 
-int32_t mbcv_imgproc_Canny(const mbcv_mat* image, double threshold1, double threshold2, int32_t apertureSize, int32_t l2gradient, mbcv_mat** out_edges, mbcv_error* err) {
+int32_t mbcv_imgproc_Canny(const mbcv_mat* image, double threshold1, double threshold2, int32_t aperture_size, int32_t l2gradient, mbcv_mat** out_edges, mbcv_error* err) {
   if (out_edges) *out_edges = nullptr;
   return mbcv_detail::guard(err, [&] {
     if (!out_edges) mbcv_detail::bad_arg("mbcv_imgproc_Canny", "out_edges must not be NULL");
     if (!image) mbcv_detail::bad_arg("mbcv_imgproc_Canny", "image must not be NULL");
     cv::Mat edges;
-    cv::Canny(image->m, edges, threshold1, threshold2, apertureSize, (l2gradient != 0));
+    cv::Canny(image->m, edges, threshold1, threshold2, aperture_size, (l2gradient != 0));
     *out_edges = new mbcv_mat{std::move(edges)};
   });
 }
 
-int32_t mbcv_imgproc_Sobel(const mbcv_mat* src, int32_t ddepth, int32_t dx, int32_t dy, int32_t ksize, double scale, double delta, int32_t borderType, mbcv_mat** out_dst, mbcv_error* err) {
+int32_t mbcv_imgproc_Sobel(const mbcv_mat* src, int32_t ddepth, int32_t dx, int32_t dy, int32_t ksize, double scale, double delta, int32_t border_type, mbcv_mat** out_dst, mbcv_error* err) {
   if (out_dst) *out_dst = nullptr;
   return mbcv_detail::guard(err, [&] {
     if (!out_dst) mbcv_detail::bad_arg("mbcv_imgproc_Sobel", "out_dst must not be NULL");
     if (!src) mbcv_detail::bad_arg("mbcv_imgproc_Sobel", "src must not be NULL");
     cv::Mat dst;
-    cv::Sobel(src->m, dst, ddepth, dx, dy, ksize, scale, delta, borderType);
+    cv::Sobel(src->m, dst, ddepth, dx, dy, ksize, scale, delta, border_type);
     *out_dst = new mbcv_mat{std::move(dst)};
   });
 }
 
-int32_t mbcv_imgproc_Laplacian(const mbcv_mat* src, int32_t ddepth, int32_t ksize, double scale, double delta, int32_t borderType, mbcv_mat** out_dst, mbcv_error* err) {
+int32_t mbcv_imgproc_Laplacian(const mbcv_mat* src, int32_t ddepth, int32_t ksize, double scale, double delta, int32_t border_type, mbcv_mat** out_dst, mbcv_error* err) {
   if (out_dst) *out_dst = nullptr;
   return mbcv_detail::guard(err, [&] {
     if (!out_dst) mbcv_detail::bad_arg("mbcv_imgproc_Laplacian", "out_dst must not be NULL");
     if (!src) mbcv_detail::bad_arg("mbcv_imgproc_Laplacian", "src must not be NULL");
     cv::Mat dst;
-    cv::Laplacian(src->m, dst, ddepth, ksize, scale, delta, borderType);
+    cv::Laplacian(src->m, dst, ddepth, ksize, scale, delta, border_type);
     *out_dst = new mbcv_mat{std::move(dst)};
   });
 }
@@ -186,26 +186,26 @@ int32_t mbcv_imgproc_equalizeHist(const mbcv_mat* src, mbcv_mat** out_dst, mbcv_
   });
 }
 
-int32_t mbcv_imgproc_warpAffine(const mbcv_mat* src, const mbcv_mat* m, int32_t dsize_w, int32_t dsize_h, int32_t flags, int32_t borderMode, mbcv_mat** out_dst, mbcv_error* err) {
+int32_t mbcv_imgproc_warpAffine(const mbcv_mat* src, const mbcv_mat* m, int32_t dsize_w, int32_t dsize_h, int32_t flags, int32_t border_mode, mbcv_mat** out_dst, mbcv_error* err) {
   if (out_dst) *out_dst = nullptr;
   return mbcv_detail::guard(err, [&] {
     if (!out_dst) mbcv_detail::bad_arg("mbcv_imgproc_warpAffine", "out_dst must not be NULL");
     if (!src) mbcv_detail::bad_arg("mbcv_imgproc_warpAffine", "src must not be NULL");
     if (!m) mbcv_detail::bad_arg("mbcv_imgproc_warpAffine", "m must not be NULL");
     cv::Mat dst;
-    cv::warpAffine(src->m, dst, m->m, cv::Size(dsize_w, dsize_h), flags, borderMode);
+    cv::warpAffine(src->m, dst, m->m, cv::Size(dsize_w, dsize_h), flags, border_mode);
     *out_dst = new mbcv_mat{std::move(dst)};
   });
 }
 
-int32_t mbcv_imgproc_warpPerspective(const mbcv_mat* src, const mbcv_mat* m, int32_t dsize_w, int32_t dsize_h, int32_t flags, int32_t borderMode, mbcv_mat** out_dst, mbcv_error* err) {
+int32_t mbcv_imgproc_warpPerspective(const mbcv_mat* src, const mbcv_mat* m, int32_t dsize_w, int32_t dsize_h, int32_t flags, int32_t border_mode, mbcv_mat** out_dst, mbcv_error* err) {
   if (out_dst) *out_dst = nullptr;
   return mbcv_detail::guard(err, [&] {
     if (!out_dst) mbcv_detail::bad_arg("mbcv_imgproc_warpPerspective", "out_dst must not be NULL");
     if (!src) mbcv_detail::bad_arg("mbcv_imgproc_warpPerspective", "src must not be NULL");
     if (!m) mbcv_detail::bad_arg("mbcv_imgproc_warpPerspective", "m must not be NULL");
     cv::Mat dst;
-    cv::warpPerspective(src->m, dst, m->m, cv::Size(dsize_w, dsize_h), flags, borderMode);
+    cv::warpPerspective(src->m, dst, m->m, cv::Size(dsize_w, dsize_h), flags, border_mode);
     *out_dst = new mbcv_mat{std::move(dst)};
   });
 }
@@ -222,7 +222,7 @@ int32_t mbcv_imgproc_filter2D(const mbcv_mat* src, int32_t ddepth, const mbcv_ma
   });
 }
 
-int32_t mbcv_imgproc_remap(const mbcv_mat* src, const mbcv_mat* map1, const mbcv_mat* map2, int32_t interpolation, int32_t borderMode, mbcv_mat** out_dst, mbcv_error* err) {
+int32_t mbcv_imgproc_remap(const mbcv_mat* src, const mbcv_mat* map1, const mbcv_mat* map2, int32_t interpolation, int32_t border_mode, mbcv_mat** out_dst, mbcv_error* err) {
   if (out_dst) *out_dst = nullptr;
   return mbcv_detail::guard(err, [&] {
     if (!out_dst) mbcv_detail::bad_arg("mbcv_imgproc_remap", "out_dst must not be NULL");
@@ -230,7 +230,7 @@ int32_t mbcv_imgproc_remap(const mbcv_mat* src, const mbcv_mat* map1, const mbcv
     if (!map1) mbcv_detail::bad_arg("mbcv_imgproc_remap", "map1 must not be NULL");
     if (!map2) mbcv_detail::bad_arg("mbcv_imgproc_remap", "map2 must not be NULL");
     cv::Mat dst;
-    cv::remap(src->m, dst, map1->m, map2->m, interpolation, borderMode);
+    cv::remap(src->m, dst, map1->m, map2->m, interpolation, border_mode);
     *out_dst = new mbcv_mat{std::move(dst)};
   });
 }
@@ -263,27 +263,27 @@ int32_t mbcv_imgproc_findContours(const mbcv_mat* image, int32_t mode, int32_t m
   });
 }
 
-int32_t mbcv_imgproc_calcHist(const mbcv_mat_array* images, const mbcv_int_array* channels, const mbcv_mat* mask, const mbcv_int_array* histSize, const mbcv_float_array* ranges, int32_t accumulate, mbcv_mat** out_hist, mbcv_error* err) {
+int32_t mbcv_imgproc_calcHist(const mbcv_mat_array* images, const mbcv_int_array* channels, const mbcv_mat* mask, const mbcv_int_array* hist_size, const mbcv_float_array* ranges, int32_t accumulate, mbcv_mat** out_hist, mbcv_error* err) {
   if (out_hist) *out_hist = nullptr;
   return mbcv_detail::guard(err, [&] {
     if (!out_hist) mbcv_detail::bad_arg("mbcv_imgproc_calcHist", "out_hist must not be NULL");
     if (!images) mbcv_detail::bad_arg("mbcv_imgproc_calcHist", "images must not be NULL");
     if (!channels) mbcv_detail::bad_arg("mbcv_imgproc_calcHist", "channels must not be NULL");
     if (!mask) mbcv_detail::bad_arg("mbcv_imgproc_calcHist", "mask must not be NULL");
-    if (!histSize) mbcv_detail::bad_arg("mbcv_imgproc_calcHist", "histSize must not be NULL");
+    if (!hist_size) mbcv_detail::bad_arg("mbcv_imgproc_calcHist", "hist_size must not be NULL");
     if (!ranges) mbcv_detail::bad_arg("mbcv_imgproc_calcHist", "ranges must not be NULL");
     cv::Mat hist;
-    cv::calcHist(images->items, channels->items, mask->m, hist, histSize->items, ranges->items, (accumulate != 0));
+    cv::calcHist(images->items, channels->items, mask->m, hist, hist_size->items, ranges->items, (accumulate != 0));
     *out_hist = new mbcv_mat{std::move(hist)};
   });
 }
 
-int32_t mbcv_imgproc_ellipse2Poly(int32_t center_x, int32_t center_y, int32_t axes_w, int32_t axes_h, int32_t angle, int32_t arcStart, int32_t arcEnd, int32_t delta, mbcv_point_array** out_pts, mbcv_error* err) {
+int32_t mbcv_imgproc_ellipse2Poly(int32_t center_x, int32_t center_y, int32_t axes_w, int32_t axes_h, int32_t angle, int32_t arc_start, int32_t arc_end, int32_t delta, mbcv_point_array** out_pts, mbcv_error* err) {
   if (out_pts) *out_pts = nullptr;
   return mbcv_detail::guard(err, [&] {
     if (!out_pts) mbcv_detail::bad_arg("mbcv_imgproc_ellipse2Poly", "out_pts must not be NULL");
     std::vector<cv::Point> pts;
-    cv::ellipse2Poly(cv::Point(center_x, center_y), cv::Size(axes_w, axes_h), angle, arcStart, arcEnd, delta, pts);
+    cv::ellipse2Poly(cv::Point(center_x, center_y), cv::Size(axes_w, axes_h), angle, arc_start, arc_end, delta, pts);
     mbcv_point_array* pts_arr = mbcv_point_array_new();
     for (const auto& pts_pt : pts) {
       mbcv_point_array_push(pts_arr, pts_pt.x, pts_pt.y);
@@ -292,7 +292,7 @@ int32_t mbcv_imgproc_ellipse2Poly(int32_t center_x, int32_t center_y, int32_t ax
   });
 }
 
-int32_t mbcv_imgproc_getTextSize(const uint8_t* text, size_t text_len, int32_t fontFace, double fontScale, int32_t thickness, int32_t* out_retval_w, int32_t* out_retval_h, int32_t* out_baseLine, mbcv_error* err) {
+int32_t mbcv_imgproc_getTextSize(const uint8_t* text, size_t text_len, int32_t font_face, double font_scale, int32_t thickness, int32_t* out_retval_w, int32_t* out_retval_h, int32_t* out_baseLine, mbcv_error* err) {
   if (out_retval_w) *out_retval_w = 0;
   if (out_retval_h) *out_retval_h = 0;
   if (out_baseLine) *out_baseLine = 0;
@@ -302,7 +302,7 @@ int32_t mbcv_imgproc_getTextSize(const uint8_t* text, size_t text_len, int32_t f
     if (!text && text_len != 0) mbcv_detail::bad_arg("mbcv_imgproc_getTextSize", "text must not be NULL");
     std::string text_s(reinterpret_cast<const char*>(text), text_len);
     int baseLine = 0;
-    cv::Size retval = cv::getTextSize(text_s, fontFace, fontScale, thickness, &baseLine);
+    cv::Size retval = cv::getTextSize(text_s, font_face, font_scale, thickness, &baseLine);
     *out_retval_w = retval.width;
     *out_retval_h = retval.height;
     *out_baseLine = static_cast<int32_t>(baseLine);

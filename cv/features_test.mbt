@@ -12,11 +12,11 @@ fn sift_test_mask() -> Mat raise CvError {
 }
 
 ///|
-test "generated class/factory: SIFT_create + detectAndCompute" {
+test "generated class/factory: SIFT_create + detect_and_compute" {
   let sift = try! @cv.sift_create()
   let img = try! sift_test_pattern()
   let mask = try! sift_test_mask()
-  let (keypoints, descriptors) = try! sift.detectAndCompute(img, mask)
+  let (keypoints, descriptors) = try! sift.detect_and_compute(img, mask)
   assert_true(keypoints.length() > 0)
   assert_eq(descriptors.rows(), keypoints.length())
   assert_eq(descriptors.cols(), 128)
@@ -25,7 +25,7 @@ test "generated class/factory: SIFT_create + detectAndCompute" {
   let first = keypoints[0]
   assert_true(first.size > 0.0)
   let sift2 = try! @cv.sift_create(nfeatures=10)
-  let (kps2, desc2) = try! sift2.detectAndCompute(img, mask)
+  let (kps2, desc2) = try! sift2.detect_and_compute(img, mask)
   assert_true(kps2.length() <= 10)
   assert_eq(desc2.rows(), kps2.length())
 
@@ -33,6 +33,6 @@ test "generated class/factory: SIFT_create + detectAndCompute" {
   assert_true(kps_computed.length() > 0)
   assert_eq(desc_computed.rows(), kps_computed.length())
   assert_eq(desc_computed.cols(), 128)
-  let default_name = try! sift.getDefaultName()
+  let default_name = try! sift.get_default_name()
   assert_true(default_name.length() > 0)
 }

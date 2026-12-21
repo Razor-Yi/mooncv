@@ -2,7 +2,7 @@
 test "generated geometry: moments returns Moments struct" {
   let bin : Bytes = b"\x00\x00\x00\x00\x00\xff\xff\x00\x00\xff\xff\x00\x00\x00\x00\x00"
   let img = try! @cv.Mat::from_bytes(4, 4, @cv.CV_8UC1, bin)
-  let mo = try! @cv.moments(img, binaryImage=true)
+  let mo = try! @cv.moments(img, binary_image=true)
   assert_eq(mo.m00, 4.0)
   assert_eq(mo.m10, 6.0)
   assert_eq(mo.m01, 6.0)
@@ -11,12 +11,12 @@ test "generated geometry: moments returns Moments struct" {
 }
 
 ///|
-test "generated geometry: getPerspectiveTransform" {
+test "generated geometry: get_perspective_transform" {
   let src_data : Bytes = b"\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x80\x3f\x00\x00\x00\x00\x00\x00\x80\x3f\x00\x00\x80\x3f\x00\x00\x00\x00\x00\x00\x80\x3f"
   let dst_data : Bytes = b"\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x40\x00\x00\x00\x00\x00\x00\x00\x40\x00\x00\x00\x40\x00\x00\x00\x00\x00\x00\x00\x40"
   let src = try! @cv.Mat::from_bytes(4, 1, @cv.CV_32FC2, src_data)
   let dst = try! @cv.Mat::from_bytes(4, 1, @cv.CV_32FC2, dst_data)
-  let h = try! @cv.getPerspectiveTransform(src, dst)
+  let h = try! @cv.get_perspective_transform(src, dst)
   assert_eq(h.rows(), 3)
   assert_eq(h.cols(), 3)
   assert_eq(h.channels(), 1)

@@ -23,12 +23,12 @@ fn expect_CLAHE(res : RawResult) -> CLAHE raise CvError {
 }
 
 ///|
-extern "C" fn raw_createCLAHE(clipLimit : Double) -> RawResult = "mbcv_mbt_imgproc_createCLAHE"
+extern "C" fn raw_create_clahe(clip_limit : Double) -> RawResult = "mbcv_mbt_imgproc_createCLAHE"
 
 ///|
 /// cv2.createCLAHE([, clipLimit[, tileGridSize]]) -> retval
-pub fn createCLAHE(clipLimit? : Double = 40.0) -> CLAHE raise CvError {
-  let res = raw_createCLAHE(clipLimit)
+pub fn create_clahe(clip_limit? : Double = 40.0) -> CLAHE raise CvError {
+  let res = raw_create_clahe(clip_limit)
   expect_CLAHE(res)
 }
 
@@ -45,66 +45,66 @@ pub fn CLAHE::apply(self : CLAHE, src : Mat) -> Mat raise CvError {
 
 ///|
 #borrow(self)
-extern "C" fn raw_CLAHE_setClipLimit(self : CLAHE, clipLimit : Double) -> RawResult = "mbcv_mbt_imgproc_CLAHE_setClipLimit"
+extern "C" fn raw_CLAHE_set_clip_limit(self : CLAHE, clip_limit : Double) -> RawResult = "mbcv_mbt_imgproc_CLAHE_setClipLimit"
 
 ///|
 /// cv2.setClipLimit(clipLimit) -> None
-pub fn CLAHE::setClipLimit(self : CLAHE, clipLimit : Double) -> Unit raise CvError {
-  let res = raw_CLAHE_setClipLimit(self, clipLimit)
+pub fn CLAHE::set_clip_limit(self : CLAHE, clip_limit : Double) -> Unit raise CvError {
+  let res = raw_CLAHE_set_clip_limit(self, clip_limit)
   expect_unit(res)
 }
 
 ///|
 #borrow(self)
-extern "C" fn raw_CLAHE_getClipLimit(self : CLAHE) -> RawResult = "mbcv_mbt_imgproc_CLAHE_getClipLimit"
+extern "C" fn raw_CLAHE_get_clip_limit(self : CLAHE) -> RawResult = "mbcv_mbt_imgproc_CLAHE_getClipLimit"
 
 ///|
 /// cv2.getClipLimit() -> retval
-pub fn CLAHE::getClipLimit(self : CLAHE) -> Double raise CvError {
-  let res = raw_CLAHE_getClipLimit(self)
+pub fn CLAHE::get_clip_limit(self : CLAHE) -> Double raise CvError {
+  let res = raw_CLAHE_get_clip_limit(self)
   expect_f64(res)
 }
 
 ///|
 #borrow(self)
-extern "C" fn raw_CLAHE_setTilesGridSize(self : CLAHE, tileGridSize_w : Int, tileGridSize_h : Int) -> RawResult = "mbcv_mbt_imgproc_CLAHE_setTilesGridSize"
+extern "C" fn raw_CLAHE_set_tiles_grid_size(self : CLAHE, tile_grid_size_w : Int, tile_grid_size_h : Int) -> RawResult = "mbcv_mbt_imgproc_CLAHE_setTilesGridSize"
 
 ///|
 /// cv2.setTilesGridSize(tileGridSize) -> None
-pub fn CLAHE::setTilesGridSize(self : CLAHE, tileGridSize : Size) -> Unit raise CvError {
-  let res = raw_CLAHE_setTilesGridSize(self, tileGridSize.width, tileGridSize.height)
+pub fn CLAHE::set_tiles_grid_size(self : CLAHE, tile_grid_size : Size) -> Unit raise CvError {
+  let res = raw_CLAHE_set_tiles_grid_size(self, tile_grid_size.width, tile_grid_size.height)
   expect_unit(res)
 }
 
 ///|
 #borrow(self)
-extern "C" fn raw_CLAHE_getTilesGridSize(self : CLAHE) -> RawResult = "mbcv_mbt_imgproc_CLAHE_getTilesGridSize"
+extern "C" fn raw_CLAHE_get_tiles_grid_size(self : CLAHE) -> RawResult = "mbcv_mbt_imgproc_CLAHE_getTilesGridSize"
 
 ///|
 /// cv2.getTilesGridSize() -> retval
-pub fn CLAHE::getTilesGridSize(self : CLAHE) -> Size raise CvError {
-  let res = raw_CLAHE_getTilesGridSize(self)
+pub fn CLAHE::get_tiles_grid_size(self : CLAHE) -> Size raise CvError {
+  let res = raw_CLAHE_get_tiles_grid_size(self)
   expect_size(res)
 }
 
 ///|
 #borrow(self)
-extern "C" fn raw_CLAHE_setBitShift(self : CLAHE, bitShift : Int) -> RawResult = "mbcv_mbt_imgproc_CLAHE_setBitShift"
+extern "C" fn raw_CLAHE_set_bit_shift(self : CLAHE, bit_shift : Int) -> RawResult = "mbcv_mbt_imgproc_CLAHE_setBitShift"
 
 ///|
 /// cv2.setBitShift(bitShift) -> None
-pub fn CLAHE::setBitShift(self : CLAHE, bitShift : Int) -> Unit raise CvError {
-  let res = raw_CLAHE_setBitShift(self, bitShift)
+pub fn CLAHE::set_bit_shift(self : CLAHE, bit_shift : Int) -> Unit raise CvError {
+  let res = raw_CLAHE_set_bit_shift(self, bit_shift)
   expect_unit(res)
 }
 
 ///|
 #borrow(self)
-extern "C" fn raw_CLAHE_getBitShift(self : CLAHE) -> RawResult = "mbcv_mbt_imgproc_CLAHE_getBitShift"
+extern "C" fn raw_CLAHE_get_bit_shift(self : CLAHE) -> RawResult = "mbcv_mbt_imgproc_CLAHE_getBitShift"
 
 ///|
 /// cv2.getBitShift() -> retval
-pub fn CLAHE::getBitShift(self : CLAHE) -> Int raise CvError {
-  let res = raw_CLAHE_getBitShift(self)
+pub fn CLAHE::get_bit_shift(self : CLAHE) -> Int raise CvError {
+  let res = raw_CLAHE_get_bit_shift(self)
   expect_int(res)
 }

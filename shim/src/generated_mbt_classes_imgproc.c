@@ -6,10 +6,10 @@
 
 extern void mbcv_imgproc_CLAHE_delete(void* p);
 
-void* mbcv_mbt_imgproc_createCLAHE(double clipLimit) {
+void* mbcv_mbt_imgproc_createCLAHE(double clip_limit) {
   mbt_result* r = mbt_result_new();
   void* out_retval = NULL;
-  int32_t rc = mbcv_imgproc_createCLAHE(clipLimit, &out_retval, mbt_result_err(r));
+  int32_t rc = mbcv_imgproc_createCLAHE(clip_limit, &out_retval, mbt_result_err(r));
   if (rc != 0) {
     mbt_result_mark_failed(r);
     return mbt_result_wrap(r);
@@ -30,9 +30,9 @@ void* mbcv_mbt_imgproc_CLAHE_apply(void* mb_self, void* mb_src) {
   return mbt_result_wrap(r);
 }
 
-void* mbcv_mbt_imgproc_CLAHE_setClipLimit(void* mb_self, double clipLimit) {
+void* mbcv_mbt_imgproc_CLAHE_setClipLimit(void* mb_self, double clip_limit) {
   mbt_result* r = mbt_result_new();
-  int32_t rc = mbcv_imgproc_CLAHE_setClipLimit(mbcv_mbt_class_unwrap(mb_self), clipLimit, mbt_result_err(r));
+  int32_t rc = mbcv_imgproc_CLAHE_setClipLimit(mbcv_mbt_class_unwrap(mb_self), clip_limit, mbt_result_err(r));
   if (rc != 0) {
     mbt_result_mark_failed(r);
     return mbt_result_wrap(r);
@@ -52,9 +52,9 @@ void* mbcv_mbt_imgproc_CLAHE_getClipLimit(void* mb_self) {
   return mbt_result_wrap(r);
 }
 
-void* mbcv_mbt_imgproc_CLAHE_setTilesGridSize(void* mb_self, int32_t tileGridSize_w, int32_t tileGridSize_h) {
+void* mbcv_mbt_imgproc_CLAHE_setTilesGridSize(void* mb_self, int32_t tile_grid_size_w, int32_t tile_grid_size_h) {
   mbt_result* r = mbt_result_new();
-  int32_t rc = mbcv_imgproc_CLAHE_setTilesGridSize(mbcv_mbt_class_unwrap(mb_self), tileGridSize_w, tileGridSize_h, mbt_result_err(r));
+  int32_t rc = mbcv_imgproc_CLAHE_setTilesGridSize(mbcv_mbt_class_unwrap(mb_self), tile_grid_size_w, tile_grid_size_h, mbt_result_err(r));
   if (rc != 0) {
     mbt_result_mark_failed(r);
     return mbt_result_wrap(r);
@@ -76,9 +76,9 @@ void* mbcv_mbt_imgproc_CLAHE_getTilesGridSize(void* mb_self) {
   return mbt_result_wrap(r);
 }
 
-void* mbcv_mbt_imgproc_CLAHE_setBitShift(void* mb_self, int32_t bitShift) {
+void* mbcv_mbt_imgproc_CLAHE_setBitShift(void* mb_self, int32_t bit_shift) {
   mbt_result* r = mbt_result_new();
-  int32_t rc = mbcv_imgproc_CLAHE_setBitShift(mbcv_mbt_class_unwrap(mb_self), bitShift, mbt_result_err(r));
+  int32_t rc = mbcv_imgproc_CLAHE_setBitShift(mbcv_mbt_class_unwrap(mb_self), bit_shift, mbt_result_err(r));
   if (rc != 0) {
     mbt_result_mark_failed(r);
     return mbt_result_wrap(r);

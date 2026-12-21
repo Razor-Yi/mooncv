@@ -17,10 +17,10 @@ void* mbcv_mbt_core_convertScaleAbs(void* mb_src, double alpha, double beta) {
   return mbt_result_wrap(r);
 }
 
-void* mbcv_mbt_core_copyMakeBorder(void* mb_src, int32_t top, int32_t bottom, int32_t left, int32_t right, int32_t borderType) {
+void* mbcv_mbt_core_copyMakeBorder(void* mb_src, int32_t top, int32_t bottom, int32_t left, int32_t right, int32_t border_type) {
   mbt_result* r = mbt_result_new();
   mbcv_mat* out_dst = NULL;
-  int32_t rc = mbcv_core_copyMakeBorder(mbcv_mbt_mat_unwrap(mb_src), top, bottom, left, right, borderType, &out_dst, mbt_result_err(r));
+  int32_t rc = mbcv_core_copyMakeBorder(mbcv_mbt_mat_unwrap(mb_src), top, bottom, left, right, border_type, &out_dst, mbt_result_err(r));
   if (rc != 0) {
     mbt_result_mark_failed(r);
     return mbt_result_wrap(r);

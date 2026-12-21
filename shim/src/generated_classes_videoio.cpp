@@ -19,34 +19,34 @@ int32_t mbcv_videoio_VideoCapture_new(void** out_retval, mbcv_error* err) {
   });
 }
 
-int32_t mbcv_videoio_VideoCapture_new_from_file(const uint8_t* filename, size_t filename_len, int32_t apiPreference, void** out_retval, mbcv_error* err) {
+int32_t mbcv_videoio_VideoCapture_new_from_file(const uint8_t* filename, size_t filename_len, int32_t api_preference, void** out_retval, mbcv_error* err) {
   if (out_retval) *out_retval = nullptr;
   return mbcv_detail::guard(err, [&] {
     if (!out_retval) mbcv_detail::bad_arg("mbcv_videoio_VideoCapture_new_from_file", "out_retval must not be NULL");
     if (!filename && filename_len != 0) mbcv_detail::bad_arg("mbcv_videoio_VideoCapture_new_from_file", "filename must not be NULL");
     std::string filename_s(reinterpret_cast<const char*>(filename), filename_len);
-    auto* h = new mbcv_VideoCapture{ cv::VideoCapture(filename_s, apiPreference) };
+    auto* h = new mbcv_VideoCapture{ cv::VideoCapture(filename_s, api_preference) };
     *out_retval = static_cast<void*>(h);
   });
 }
 
-int32_t mbcv_videoio_VideoCapture_new_from_index(int32_t index, int32_t apiPreference, void** out_retval, mbcv_error* err) {
+int32_t mbcv_videoio_VideoCapture_new_from_index(int32_t index, int32_t api_preference, void** out_retval, mbcv_error* err) {
   if (out_retval) *out_retval = nullptr;
   return mbcv_detail::guard(err, [&] {
     if (!out_retval) mbcv_detail::bad_arg("mbcv_videoio_VideoCapture_new_from_index", "out_retval must not be NULL");
-    auto* h = new mbcv_VideoCapture{ cv::VideoCapture(index, apiPreference) };
+    auto* h = new mbcv_VideoCapture{ cv::VideoCapture(index, api_preference) };
     *out_retval = static_cast<void*>(h);
   });
 }
 
-int32_t mbcv_videoio_VideoCapture_open(mbcv_VideoCapture* self, const uint8_t* filename, size_t filename_len, int32_t apiPreference, int32_t* out_retval, mbcv_error* err) {
+int32_t mbcv_videoio_VideoCapture_open(mbcv_VideoCapture* self, const uint8_t* filename, size_t filename_len, int32_t api_preference, int32_t* out_retval, mbcv_error* err) {
   if (out_retval) *out_retval = 0;
   return mbcv_detail::guard(err, [&] {
     if (!self) mbcv_detail::bad_arg("mbcv_videoio_VideoCapture_open", "self must not be NULL");
     if (!out_retval) mbcv_detail::bad_arg("mbcv_videoio_VideoCapture_open", "out_retval must not be NULL");
     if (!filename && filename_len != 0) mbcv_detail::bad_arg("mbcv_videoio_VideoCapture_open", "filename must not be NULL");
     std::string filename_s(reinterpret_cast<const char*>(filename), filename_len);
-    bool retval = self->obj.open(filename_s, apiPreference);
+    bool retval = self->obj.open(filename_s, api_preference);
     *out_retval = retval ? 1 : 0;
   });
 }
@@ -92,22 +92,22 @@ int32_t mbcv_videoio_VideoCapture_grab(mbcv_VideoCapture* self, int32_t* out_ret
   });
 }
 
-int32_t mbcv_videoio_VideoCapture_get(mbcv_VideoCapture* self, int32_t propId, double* out_retval, mbcv_error* err) {
+int32_t mbcv_videoio_VideoCapture_get(mbcv_VideoCapture* self, int32_t prop_id, double* out_retval, mbcv_error* err) {
   if (out_retval) *out_retval = 0;
   return mbcv_detail::guard(err, [&] {
     if (!self) mbcv_detail::bad_arg("mbcv_videoio_VideoCapture_get", "self must not be NULL");
     if (!out_retval) mbcv_detail::bad_arg("mbcv_videoio_VideoCapture_get", "out_retval must not be NULL");
-    double retval = self->obj.get(propId);
+    double retval = self->obj.get(prop_id);
     *out_retval = static_cast<double>(retval);
   });
 }
 
-int32_t mbcv_videoio_VideoCapture_set(mbcv_VideoCapture* self, int32_t propId, double value, int32_t* out_retval, mbcv_error* err) {
+int32_t mbcv_videoio_VideoCapture_set(mbcv_VideoCapture* self, int32_t prop_id, double value, int32_t* out_retval, mbcv_error* err) {
   if (out_retval) *out_retval = 0;
   return mbcv_detail::guard(err, [&] {
     if (!self) mbcv_detail::bad_arg("mbcv_videoio_VideoCapture_set", "self must not be NULL");
     if (!out_retval) mbcv_detail::bad_arg("mbcv_videoio_VideoCapture_set", "out_retval must not be NULL");
-    bool retval = self->obj.set(propId, value);
+    bool retval = self->obj.set(prop_id, value);
     *out_retval = retval ? 1 : 0;
   });
 }

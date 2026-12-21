@@ -3,7 +3,7 @@
 
 ///|
 #borrow(src)
-extern "C" fn raw_cvtColor(src : Mat, code : Int, dstCn : Int, hint : Int) -> RawResult = "mbcv_mbt_imgproc_cvtColor"
+extern "C" fn raw_cvt_color(src : Mat, code : Int, dst_cn : Int, hint : Int) -> RawResult = "mbcv_mbt_imgproc_cvtColor"
 
 ///|
 #borrow(src)
@@ -11,7 +11,7 @@ extern "C" fn raw_resize(src : Mat, dsize_w : Int, dsize_h : Int, fx : Double, f
 
 ///|
 #borrow(src)
-extern "C" fn raw_gaussianBlur(src : Mat, ksize_w : Int, ksize_h : Int, sigmaX : Double, sigmaY : Double, borderType : Int, hint : Int) -> RawResult = "mbcv_mbt_imgproc_GaussianBlur"
+extern "C" fn raw_gaussian_blur(src : Mat, ksize_w : Int, ksize_h : Int, sigma_x : Double, sigma_y : Double, border_type : Int, hint : Int) -> RawResult = "mbcv_mbt_imgproc_GaussianBlur"
 
 ///|
 #borrow(src)
@@ -19,11 +19,11 @@ extern "C" fn raw_blur(src : Mat, ksize_w : Int, ksize_h : Int) -> RawResult = "
 
 ///|
 #borrow(src)
-extern "C" fn raw_medianBlur(src : Mat, ksize : Int) -> RawResult = "mbcv_mbt_imgproc_medianBlur"
+extern "C" fn raw_median_blur(src : Mat, ksize : Int) -> RawResult = "mbcv_mbt_imgproc_medianBlur"
 
 ///|
 #borrow(src)
-extern "C" fn raw_bilateralFilter(src : Mat, d : Int, sigmaColor : Double, sigmaSpace : Double, borderType : Int) -> RawResult = "mbcv_mbt_imgproc_bilateralFilter"
+extern "C" fn raw_bilateral_filter(src : Mat, d : Int, sigma_color : Double, sigma_space : Double, border_type : Int) -> RawResult = "mbcv_mbt_imgproc_bilateralFilter"
 
 ///|
 #borrow(src)
@@ -31,19 +31,19 @@ extern "C" fn raw_threshold(src : Mat, thresh : Double, maxval : Double, typ : I
 
 ///|
 #borrow(src)
-extern "C" fn raw_adaptiveThreshold(src : Mat, maxValue : Double, adaptiveMethod : Int, thresholdType : Int, blockSize : Int, c : Double) -> RawResult = "mbcv_mbt_imgproc_adaptiveThreshold"
+extern "C" fn raw_adaptive_threshold(src : Mat, max_value : Double, adaptive_method : Int, threshold_type : Int, block_size : Int, c : Double) -> RawResult = "mbcv_mbt_imgproc_adaptiveThreshold"
 
 ///|
 #borrow(image)
-extern "C" fn raw_canny(image : Mat, threshold1 : Double, threshold2 : Double, apertureSize : Int, l2gradient : Int) -> RawResult = "mbcv_mbt_imgproc_Canny"
+extern "C" fn raw_canny(image : Mat, threshold1 : Double, threshold2 : Double, aperture_size : Int, l2gradient : Int) -> RawResult = "mbcv_mbt_imgproc_Canny"
 
 ///|
 #borrow(src)
-extern "C" fn raw_sobel(src : Mat, ddepth : Int, dx : Int, dy : Int, ksize : Int, scale : Double, delta : Double, borderType : Int) -> RawResult = "mbcv_mbt_imgproc_Sobel"
+extern "C" fn raw_sobel(src : Mat, ddepth : Int, dx : Int, dy : Int, ksize : Int, scale : Double, delta : Double, border_type : Int) -> RawResult = "mbcv_mbt_imgproc_Sobel"
 
 ///|
 #borrow(src)
-extern "C" fn raw_laplacian(src : Mat, ddepth : Int, ksize : Int, scale : Double, delta : Double, borderType : Int) -> RawResult = "mbcv_mbt_imgproc_Laplacian"
+extern "C" fn raw_laplacian(src : Mat, ddepth : Int, ksize : Int, scale : Double, delta : Double, border_type : Int) -> RawResult = "mbcv_mbt_imgproc_Laplacian"
 
 ///|
 #borrow(src, kernel)
@@ -55,57 +55,57 @@ extern "C" fn raw_erode(src : Mat, kernel : Mat) -> RawResult = "mbcv_mbt_imgpro
 
 ///|
 #borrow(src, kernel)
-extern "C" fn raw_morphologyEx(src : Mat, op : Int, kernel : Mat) -> RawResult = "mbcv_mbt_imgproc_morphologyEx"
+extern "C" fn raw_morphology_ex(src : Mat, op : Int, kernel : Mat) -> RawResult = "mbcv_mbt_imgproc_morphologyEx"
 
 ///|
-extern "C" fn raw_getStructuringElement(shape : Int, ksize_w : Int, ksize_h : Int) -> RawResult = "mbcv_mbt_imgproc_getStructuringElement"
+extern "C" fn raw_get_structuring_element(shape : Int, ksize_w : Int, ksize_h : Int) -> RawResult = "mbcv_mbt_imgproc_getStructuringElement"
 
 ///|
 #borrow(src)
-extern "C" fn raw_equalizeHist(src : Mat) -> RawResult = "mbcv_mbt_imgproc_equalizeHist"
+extern "C" fn raw_equalize_hist(src : Mat) -> RawResult = "mbcv_mbt_imgproc_equalizeHist"
 
 ///|
 #borrow(src, m)
-extern "C" fn raw_warpAffine(src : Mat, m : Mat, dsize_w : Int, dsize_h : Int, flags : Int, borderMode : Int) -> RawResult = "mbcv_mbt_imgproc_warpAffine"
+extern "C" fn raw_warp_affine(src : Mat, m : Mat, dsize_w : Int, dsize_h : Int, flags : Int, border_mode : Int) -> RawResult = "mbcv_mbt_imgproc_warpAffine"
 
 ///|
 #borrow(src, m)
-extern "C" fn raw_warpPerspective(src : Mat, m : Mat, dsize_w : Int, dsize_h : Int, flags : Int, borderMode : Int) -> RawResult = "mbcv_mbt_imgproc_warpPerspective"
+extern "C" fn raw_warp_perspective(src : Mat, m : Mat, dsize_w : Int, dsize_h : Int, flags : Int, border_mode : Int) -> RawResult = "mbcv_mbt_imgproc_warpPerspective"
 
 ///|
 #borrow(src, kernel)
-extern "C" fn raw_filter2D(src : Mat, ddepth : Int, kernel : Mat) -> RawResult = "mbcv_mbt_imgproc_filter2D"
+extern "C" fn raw_filter2_d(src : Mat, ddepth : Int, kernel : Mat) -> RawResult = "mbcv_mbt_imgproc_filter2D"
 
 ///|
 #borrow(src, map1, map2)
-extern "C" fn raw_remap(src : Mat, map1 : Mat, map2 : Mat, interpolation : Int, borderMode : Int) -> RawResult = "mbcv_mbt_imgproc_remap"
+extern "C" fn raw_remap(src : Mat, map1 : Mat, map2 : Mat, interpolation : Int, border_mode : Int) -> RawResult = "mbcv_mbt_imgproc_remap"
 
 ///|
 #borrow(image, templ, mask)
-extern "C" fn raw_matchTemplate(image : Mat, templ : Mat, method_ : Int, mask : Mat) -> RawResult = "mbcv_mbt_imgproc_matchTemplate"
+extern "C" fn raw_match_template(image : Mat, templ : Mat, method_ : Int, mask : Mat) -> RawResult = "mbcv_mbt_imgproc_matchTemplate"
 
 ///|
 #borrow(image)
-extern "C" fn raw_findContours(image : Mat, mode : Int, method_ : Int) -> RawResult = "mbcv_mbt_imgproc_findContours"
+extern "C" fn raw_find_contours(image : Mat, mode : Int, method_ : Int) -> RawResult = "mbcv_mbt_imgproc_findContours"
 
 ///|
-#borrow(images, channels, mask, histSize, ranges)
-extern "C" fn raw_calcHist(images : MatList, channels : IntList, mask : Mat, histSize : IntList, ranges : FloatList, accumulate : Int) -> RawResult = "mbcv_mbt_imgproc_calcHist"
+#borrow(images, channels, mask, hist_size, ranges)
+extern "C" fn raw_calc_hist(images : MatList, channels : IntList, mask : Mat, hist_size : IntList, ranges : FloatList, accumulate : Int) -> RawResult = "mbcv_mbt_imgproc_calcHist"
 
 ///|
-extern "C" fn raw_ellipse2Poly(center_x : Int, center_y : Int, axes_w : Int, axes_h : Int, angle : Int, arcStart : Int, arcEnd : Int, delta : Int) -> RawResult = "mbcv_mbt_imgproc_ellipse2Poly"
+extern "C" fn raw_ellipse2_poly(center_x : Int, center_y : Int, axes_w : Int, axes_h : Int, angle : Int, arc_start : Int, arc_end : Int, delta : Int) -> RawResult = "mbcv_mbt_imgproc_ellipse2Poly"
 
 ///|
 #borrow(text)
-extern "C" fn raw_getTextSize(text : String, fontFace : Int, fontScale : Double, thickness : Int) -> RawResult = "mbcv_mbt_imgproc_getTextSize"
+extern "C" fn raw_get_text_size(text : String, font_face : Int, font_scale : Double, thickness : Int) -> RawResult = "mbcv_mbt_imgproc_getTextSize"
 
 ///|
 #borrow(src)
-extern "C" fn raw_convertScaleAbs(src : Mat, alpha : Double, beta : Double) -> RawResult = "mbcv_mbt_core_convertScaleAbs"
+extern "C" fn raw_convert_scale_abs(src : Mat, alpha : Double, beta : Double) -> RawResult = "mbcv_mbt_core_convertScaleAbs"
 
 ///|
 #borrow(src)
-extern "C" fn raw_copyMakeBorder(src : Mat, top : Int, bottom : Int, left : Int, right : Int, borderType : Int) -> RawResult = "mbcv_mbt_core_copyMakeBorder"
+extern "C" fn raw_copy_make_border(src : Mat, top : Int, bottom : Int, left : Int, right : Int, border_type : Int) -> RawResult = "mbcv_mbt_core_copyMakeBorder"
 
 ///|
 #borrow(m)
@@ -113,7 +113,7 @@ extern "C" fn raw_split(m : Mat) -> RawResult = "mbcv_mbt_core_split"
 
 ///|
 #borrow(src, mask)
-extern "C" fn raw_minMaxLoc(src : Mat, mask : Mat) -> RawResult = "mbcv_mbt_core_minMaxLoc"
+extern "C" fn raw_min_max_loc(src : Mat, mask : Mat) -> RawResult = "mbcv_mbt_core_minMaxLoc"
 
 ///|
 #borrow(mv)
@@ -121,7 +121,7 @@ extern "C" fn raw_merge(mv : MatList) -> RawResult = "mbcv_mbt_core_merge"
 
 ///|
 #borrow(image, mask)
-extern "C" fn raw_goodFeaturesToTrack(image : Mat, maxCorners : Int, qualityLevel : Double, minDistance : Double, mask : Mat, blockSize : Int, useHarrisDetector : Int, k : Double) -> RawResult = "mbcv_mbt_features_goodFeaturesToTrack"
+extern "C" fn raw_good_features_to_track(image : Mat, max_corners : Int, quality_level : Double, min_distance : Double, mask : Mat, block_size : Int, use_harris_detector : Int, k : Double) -> RawResult = "mbcv_mbt_features_goodFeaturesToTrack"
 
 ///|
 #borrow(filename)
@@ -141,30 +141,30 @@ extern "C" fn raw_imdecode(buf : Mat, flags : Int) -> RawResult = "mbcv_mbt_imgc
 
 ///|
 #borrow(array)
-extern "C" fn raw_boundingRect(array : Mat) -> RawResult = "mbcv_mbt_geometry_boundingRect"
+extern "C" fn raw_bounding_rect(array : Mat) -> RawResult = "mbcv_mbt_geometry_boundingRect"
 
 ///|
 #borrow(contour)
-extern "C" fn raw_contourArea(contour : Mat, oriented : Int) -> RawResult = "mbcv_mbt_geometry_contourArea"
+extern "C" fn raw_contour_area(contour : Mat, oriented : Int) -> RawResult = "mbcv_mbt_geometry_contourArea"
 
 ///|
 #borrow(curve)
-extern "C" fn raw_arcLength(curve : Mat, closed : Int) -> RawResult = "mbcv_mbt_geometry_arcLength"
+extern "C" fn raw_arc_length(curve : Mat, closed : Int) -> RawResult = "mbcv_mbt_geometry_arcLength"
 
 ///|
-extern "C" fn raw_getRotationMatrix2D(center_x : Double, center_y : Double, angle : Double, scale : Double) -> RawResult = "mbcv_mbt_geometry_getRotationMatrix2D"
+extern "C" fn raw_get_rotation_matrix2_d(center_x : Double, center_y : Double, angle : Double, scale : Double) -> RawResult = "mbcv_mbt_geometry_getRotationMatrix2D"
 
 ///|
 #borrow(src, dst)
-extern "C" fn raw_getPerspectiveTransform(src : Mat, dst : Mat, solveMethod : Int) -> RawResult = "mbcv_mbt_geometry_getPerspectiveTransform"
+extern "C" fn raw_get_perspective_transform(src : Mat, dst : Mat, solve_method : Int) -> RawResult = "mbcv_mbt_geometry_getPerspectiveTransform"
 
 ///|
 #borrow(array)
-extern "C" fn raw_moments(array : Mat, binaryImage : Int) -> RawResult = "mbcv_mbt_geometry_moments"
+extern "C" fn raw_moments(array : Mat, binary_image : Int) -> RawResult = "mbcv_mbt_geometry_moments"
 
 ///|
 #borrow(points)
-extern "C" fn raw_minEnclosingCircle(points : Mat) -> RawResult = "mbcv_mbt_geometry_minEnclosingCircle"
+extern "C" fn raw_min_enclosing_circle(points : Mat) -> RawResult = "mbcv_mbt_geometry_minEnclosingCircle"
 
 ///|
-extern "C" fn raw_currentUIFramework() -> RawResult = "mbcv_mbt_highgui_currentUIFramework"
+extern "C" fn raw_current_ui_framework() -> RawResult = "mbcv_mbt_highgui_currentUIFramework"

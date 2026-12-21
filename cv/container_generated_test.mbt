@@ -13,10 +13,10 @@ test "generated core: split returns Array[Mat]" {
 }
 
 ///|
-test "generated imgproc: findContours returns (Array[Mat], Mat)" {
+test "generated imgproc: find_contours returns (Array[Mat], Mat)" {
   let bin : Bytes = b"\x00\x00\x00\x00\x00\xff\xff\x00\x00\xff\xff\x00\x00\x00\x00\x00"
   let img = try! @cv.Mat::from_bytes(4, 4, @cv.CV_8UC1, bin)
-  let (contours, hierarchy) = try! @cv.findContours(
+  let (contours, hierarchy) = try! @cv.find_contours(
     img,
     @cv.RETR_EXTERNAL,
     @cv.CHAIN_APPROX_SIMPLE,

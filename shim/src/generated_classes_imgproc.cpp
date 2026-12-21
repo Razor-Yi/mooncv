@@ -10,11 +10,11 @@ extern "C" {
 
 void mbcv_imgproc_CLAHE_delete(void* p) { delete static_cast<mbcv_CLAHE*>(p); }
 
-int32_t mbcv_imgproc_createCLAHE(double clipLimit, void** out_retval, mbcv_error* err) {
+int32_t mbcv_imgproc_createCLAHE(double clip_limit, void** out_retval, mbcv_error* err) {
   if (out_retval) *out_retval = nullptr;
   return mbcv_detail::guard(err, [&] {
     if (!out_retval) mbcv_detail::bad_arg("mbcv_imgproc_createCLAHE", "out_retval must not be NULL");
-    cv::Ptr<cv::CLAHE> retval = cv::createCLAHE(clipLimit);
+    cv::Ptr<cv::CLAHE> retval = cv::createCLAHE(clip_limit);
     auto* h = new mbcv_CLAHE();
     h->ptr = retval;
     *out_retval = static_cast<void*>(h);
@@ -33,10 +33,10 @@ int32_t mbcv_imgproc_CLAHE_apply(const mbcv_CLAHE* self, const mbcv_mat* src, mb
   });
 }
 
-int32_t mbcv_imgproc_CLAHE_setClipLimit(const mbcv_CLAHE* self, double clipLimit, mbcv_error* err) {
+int32_t mbcv_imgproc_CLAHE_setClipLimit(const mbcv_CLAHE* self, double clip_limit, mbcv_error* err) {
   return mbcv_detail::guard(err, [&] {
     if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_imgproc_CLAHE_setClipLimit", "self must not be NULL");
-    self->ptr->setClipLimit(clipLimit);
+    self->ptr->setClipLimit(clip_limit);
   });
 }
 
@@ -50,10 +50,10 @@ int32_t mbcv_imgproc_CLAHE_getClipLimit(const mbcv_CLAHE* self, double* out_retv
   });
 }
 
-int32_t mbcv_imgproc_CLAHE_setTilesGridSize(const mbcv_CLAHE* self, int32_t tileGridSize_w, int32_t tileGridSize_h, mbcv_error* err) {
+int32_t mbcv_imgproc_CLAHE_setTilesGridSize(const mbcv_CLAHE* self, int32_t tile_grid_size_w, int32_t tile_grid_size_h, mbcv_error* err) {
   return mbcv_detail::guard(err, [&] {
     if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_imgproc_CLAHE_setTilesGridSize", "self must not be NULL");
-    self->ptr->setTilesGridSize(cv::Size(tileGridSize_w, tileGridSize_h));
+    self->ptr->setTilesGridSize(cv::Size(tile_grid_size_w, tile_grid_size_h));
   });
 }
 
@@ -69,10 +69,10 @@ int32_t mbcv_imgproc_CLAHE_getTilesGridSize(const mbcv_CLAHE* self, int32_t* out
   });
 }
 
-int32_t mbcv_imgproc_CLAHE_setBitShift(const mbcv_CLAHE* self, int32_t bitShift, mbcv_error* err) {
+int32_t mbcv_imgproc_CLAHE_setBitShift(const mbcv_CLAHE* self, int32_t bit_shift, mbcv_error* err) {
   return mbcv_detail::guard(err, [&] {
     if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_imgproc_CLAHE_setBitShift", "self must not be NULL");
-    self->ptr->setBitShift(bitShift);
+    self->ptr->setBitShift(bit_shift);
   });
 }
 

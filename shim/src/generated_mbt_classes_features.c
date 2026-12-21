@@ -7,10 +7,10 @@
 extern void mbcv_features_ORB_delete(void* p);
 extern void mbcv_features_SIFT_delete(void* p);
 
-void* mbcv_mbt_features_ORB_create(int32_t nfeatures, float scaleFactor, int32_t nlevels, int32_t edgeThreshold, int32_t firstLevel, int32_t wTA_K) {
+void* mbcv_mbt_features_ORB_create(int32_t nfeatures, float scale_factor, int32_t nlevels, int32_t edge_threshold, int32_t first_level, int32_t wta_k) {
   mbt_result* r = mbt_result_new();
   void* out_retval = NULL;
-  int32_t rc = mbcv_features_ORB_create(nfeatures, scaleFactor, nlevels, edgeThreshold, firstLevel, wTA_K, &out_retval, mbt_result_err(r));
+  int32_t rc = mbcv_features_ORB_create(nfeatures, scale_factor, nlevels, edge_threshold, first_level, wta_k, &out_retval, mbt_result_err(r));
   if (rc != 0) {
     mbt_result_mark_failed(r);
     return mbt_result_wrap(r);
@@ -19,10 +19,10 @@ void* mbcv_mbt_features_ORB_create(int32_t nfeatures, float scaleFactor, int32_t
   return mbt_result_wrap(r);
 }
 
-void* mbcv_mbt_features_SIFT_create(int32_t nfeatures, int32_t nOctaveLayers, double contrastThreshold, double edgeThreshold, double sigma, int32_t enable_precise_upscale) {
+void* mbcv_mbt_features_SIFT_create(int32_t nfeatures, int32_t n_octave_layers, double contrast_threshold, double edge_threshold, double sigma, int32_t enable_precise_upscale) {
   mbt_result* r = mbt_result_new();
   void* out_retval = NULL;
-  int32_t rc = mbcv_features_SIFT_create(nfeatures, nOctaveLayers, contrastThreshold, edgeThreshold, sigma, enable_precise_upscale, &out_retval, mbt_result_err(r));
+  int32_t rc = mbcv_features_SIFT_create(nfeatures, n_octave_layers, contrast_threshold, edge_threshold, sigma, enable_precise_upscale, &out_retval, mbt_result_err(r));
   if (rc != 0) {
     mbt_result_mark_failed(r);
     return mbt_result_wrap(r);
@@ -31,11 +31,11 @@ void* mbcv_mbt_features_SIFT_create(int32_t nfeatures, int32_t nOctaveLayers, do
   return mbt_result_wrap(r);
 }
 
-void* mbcv_mbt_features_ORB_detectAndCompute(void* mb_self, void* mb_image, void* mb_mask, int32_t useProvidedKeypoints) {
+void* mbcv_mbt_features_ORB_detectAndCompute(void* mb_self, void* mb_image, void* mb_mask, int32_t use_provided_keypoints) {
   mbt_result* r = mbt_result_new();
   mbcv_keypoint_array* out_keypoints = NULL;
   mbcv_mat* out_descriptors = NULL;
-  int32_t rc = mbcv_features_ORB_detectAndCompute(mbcv_mbt_class_unwrap(mb_self), mbcv_mbt_mat_unwrap(mb_image), mbcv_mbt_mat_unwrap(mb_mask), useProvidedKeypoints, &out_keypoints, &out_descriptors, mbt_result_err(r));
+  int32_t rc = mbcv_features_ORB_detectAndCompute(mbcv_mbt_class_unwrap(mb_self), mbcv_mbt_mat_unwrap(mb_image), mbcv_mbt_mat_unwrap(mb_mask), use_provided_keypoints, &out_keypoints, &out_descriptors, mbt_result_err(r));
   if (rc != 0) {
     mbt_result_mark_failed(r);
     return mbt_result_wrap(r);
@@ -72,9 +72,9 @@ void* mbcv_mbt_features_ORB_getDefaultName(void* mb_self) {
   return mbt_result_wrap(r);
 }
 
-void* mbcv_mbt_features_ORB_setMaxFeatures(void* mb_self, int32_t maxFeatures) {
+void* mbcv_mbt_features_ORB_setMaxFeatures(void* mb_self, int32_t max_features) {
   mbt_result* r = mbt_result_new();
-  int32_t rc = mbcv_features_ORB_setMaxFeatures(mbcv_mbt_class_unwrap(mb_self), maxFeatures, mbt_result_err(r));
+  int32_t rc = mbcv_features_ORB_setMaxFeatures(mbcv_mbt_class_unwrap(mb_self), max_features, mbt_result_err(r));
   if (rc != 0) {
     mbt_result_mark_failed(r);
     return mbt_result_wrap(r);
@@ -94,9 +94,9 @@ void* mbcv_mbt_features_ORB_getMaxFeatures(void* mb_self) {
   return mbt_result_wrap(r);
 }
 
-void* mbcv_mbt_features_ORB_setScaleFactor(void* mb_self, double scaleFactor) {
+void* mbcv_mbt_features_ORB_setScaleFactor(void* mb_self, double scale_factor) {
   mbt_result* r = mbt_result_new();
-  int32_t rc = mbcv_features_ORB_setScaleFactor(mbcv_mbt_class_unwrap(mb_self), scaleFactor, mbt_result_err(r));
+  int32_t rc = mbcv_features_ORB_setScaleFactor(mbcv_mbt_class_unwrap(mb_self), scale_factor, mbt_result_err(r));
   if (rc != 0) {
     mbt_result_mark_failed(r);
     return mbt_result_wrap(r);
@@ -138,9 +138,9 @@ void* mbcv_mbt_features_ORB_getNLevels(void* mb_self) {
   return mbt_result_wrap(r);
 }
 
-void* mbcv_mbt_features_ORB_setEdgeThreshold(void* mb_self, int32_t edgeThreshold) {
+void* mbcv_mbt_features_ORB_setEdgeThreshold(void* mb_self, int32_t edge_threshold) {
   mbt_result* r = mbt_result_new();
-  int32_t rc = mbcv_features_ORB_setEdgeThreshold(mbcv_mbt_class_unwrap(mb_self), edgeThreshold, mbt_result_err(r));
+  int32_t rc = mbcv_features_ORB_setEdgeThreshold(mbcv_mbt_class_unwrap(mb_self), edge_threshold, mbt_result_err(r));
   if (rc != 0) {
     mbt_result_mark_failed(r);
     return mbt_result_wrap(r);
@@ -160,9 +160,9 @@ void* mbcv_mbt_features_ORB_getEdgeThreshold(void* mb_self) {
   return mbt_result_wrap(r);
 }
 
-void* mbcv_mbt_features_ORB_setFirstLevel(void* mb_self, int32_t firstLevel) {
+void* mbcv_mbt_features_ORB_setFirstLevel(void* mb_self, int32_t first_level) {
   mbt_result* r = mbt_result_new();
-  int32_t rc = mbcv_features_ORB_setFirstLevel(mbcv_mbt_class_unwrap(mb_self), firstLevel, mbt_result_err(r));
+  int32_t rc = mbcv_features_ORB_setFirstLevel(mbcv_mbt_class_unwrap(mb_self), first_level, mbt_result_err(r));
   if (rc != 0) {
     mbt_result_mark_failed(r);
     return mbt_result_wrap(r);
@@ -204,9 +204,9 @@ void* mbcv_mbt_features_ORB_getWTA_K(void* mb_self) {
   return mbt_result_wrap(r);
 }
 
-void* mbcv_mbt_features_ORB_setPatchSize(void* mb_self, int32_t patchSize) {
+void* mbcv_mbt_features_ORB_setPatchSize(void* mb_self, int32_t patch_size) {
   mbt_result* r = mbt_result_new();
-  int32_t rc = mbcv_features_ORB_setPatchSize(mbcv_mbt_class_unwrap(mb_self), patchSize, mbt_result_err(r));
+  int32_t rc = mbcv_features_ORB_setPatchSize(mbcv_mbt_class_unwrap(mb_self), patch_size, mbt_result_err(r));
   if (rc != 0) {
     mbt_result_mark_failed(r);
     return mbt_result_wrap(r);
@@ -226,9 +226,9 @@ void* mbcv_mbt_features_ORB_getPatchSize(void* mb_self) {
   return mbt_result_wrap(r);
 }
 
-void* mbcv_mbt_features_ORB_setFastThreshold(void* mb_self, int32_t fastThreshold) {
+void* mbcv_mbt_features_ORB_setFastThreshold(void* mb_self, int32_t fast_threshold) {
   mbt_result* r = mbt_result_new();
-  int32_t rc = mbcv_features_ORB_setFastThreshold(mbcv_mbt_class_unwrap(mb_self), fastThreshold, mbt_result_err(r));
+  int32_t rc = mbcv_features_ORB_setFastThreshold(mbcv_mbt_class_unwrap(mb_self), fast_threshold, mbt_result_err(r));
   if (rc != 0) {
     mbt_result_mark_failed(r);
     return mbt_result_wrap(r);
@@ -248,11 +248,11 @@ void* mbcv_mbt_features_ORB_getFastThreshold(void* mb_self) {
   return mbt_result_wrap(r);
 }
 
-void* mbcv_mbt_features_SIFT_detectAndCompute(void* mb_self, void* mb_image, void* mb_mask, int32_t useProvidedKeypoints) {
+void* mbcv_mbt_features_SIFT_detectAndCompute(void* mb_self, void* mb_image, void* mb_mask, int32_t use_provided_keypoints) {
   mbt_result* r = mbt_result_new();
   mbcv_keypoint_array* out_keypoints = NULL;
   mbcv_mat* out_descriptors = NULL;
-  int32_t rc = mbcv_features_SIFT_detectAndCompute(mbcv_mbt_class_unwrap(mb_self), mbcv_mbt_mat_unwrap(mb_image), mbcv_mbt_mat_unwrap(mb_mask), useProvidedKeypoints, &out_keypoints, &out_descriptors, mbt_result_err(r));
+  int32_t rc = mbcv_features_SIFT_detectAndCompute(mbcv_mbt_class_unwrap(mb_self), mbcv_mbt_mat_unwrap(mb_image), mbcv_mbt_mat_unwrap(mb_mask), use_provided_keypoints, &out_keypoints, &out_descriptors, mbt_result_err(r));
   if (rc != 0) {
     mbt_result_mark_failed(r);
     return mbt_result_wrap(r);
@@ -289,9 +289,9 @@ void* mbcv_mbt_features_SIFT_getDefaultName(void* mb_self) {
   return mbt_result_wrap(r);
 }
 
-void* mbcv_mbt_features_SIFT_setNFeatures(void* mb_self, int32_t maxFeatures) {
+void* mbcv_mbt_features_SIFT_setNFeatures(void* mb_self, int32_t max_features) {
   mbt_result* r = mbt_result_new();
-  int32_t rc = mbcv_features_SIFT_setNFeatures(mbcv_mbt_class_unwrap(mb_self), maxFeatures, mbt_result_err(r));
+  int32_t rc = mbcv_features_SIFT_setNFeatures(mbcv_mbt_class_unwrap(mb_self), max_features, mbt_result_err(r));
   if (rc != 0) {
     mbt_result_mark_failed(r);
     return mbt_result_wrap(r);
@@ -311,9 +311,9 @@ void* mbcv_mbt_features_SIFT_getNFeatures(void* mb_self) {
   return mbt_result_wrap(r);
 }
 
-void* mbcv_mbt_features_SIFT_setNOctaveLayers(void* mb_self, int32_t nOctaveLayers) {
+void* mbcv_mbt_features_SIFT_setNOctaveLayers(void* mb_self, int32_t n_octave_layers) {
   mbt_result* r = mbt_result_new();
-  int32_t rc = mbcv_features_SIFT_setNOctaveLayers(mbcv_mbt_class_unwrap(mb_self), nOctaveLayers, mbt_result_err(r));
+  int32_t rc = mbcv_features_SIFT_setNOctaveLayers(mbcv_mbt_class_unwrap(mb_self), n_octave_layers, mbt_result_err(r));
   if (rc != 0) {
     mbt_result_mark_failed(r);
     return mbt_result_wrap(r);
@@ -333,9 +333,9 @@ void* mbcv_mbt_features_SIFT_getNOctaveLayers(void* mb_self) {
   return mbt_result_wrap(r);
 }
 
-void* mbcv_mbt_features_SIFT_setContrastThreshold(void* mb_self, double contrastThreshold) {
+void* mbcv_mbt_features_SIFT_setContrastThreshold(void* mb_self, double contrast_threshold) {
   mbt_result* r = mbt_result_new();
-  int32_t rc = mbcv_features_SIFT_setContrastThreshold(mbcv_mbt_class_unwrap(mb_self), contrastThreshold, mbt_result_err(r));
+  int32_t rc = mbcv_features_SIFT_setContrastThreshold(mbcv_mbt_class_unwrap(mb_self), contrast_threshold, mbt_result_err(r));
   if (rc != 0) {
     mbt_result_mark_failed(r);
     return mbt_result_wrap(r);
@@ -355,9 +355,9 @@ void* mbcv_mbt_features_SIFT_getContrastThreshold(void* mb_self) {
   return mbt_result_wrap(r);
 }
 
-void* mbcv_mbt_features_SIFT_setEdgeThreshold(void* mb_self, double edgeThreshold) {
+void* mbcv_mbt_features_SIFT_setEdgeThreshold(void* mb_self, double edge_threshold) {
   mbt_result* r = mbt_result_new();
-  int32_t rc = mbcv_features_SIFT_setEdgeThreshold(mbcv_mbt_class_unwrap(mb_self), edgeThreshold, mbt_result_err(r));
+  int32_t rc = mbcv_features_SIFT_setEdgeThreshold(mbcv_mbt_class_unwrap(mb_self), edge_threshold, mbt_result_err(r));
   if (rc != 0) {
     mbt_result_mark_failed(r);
     return mbt_result_wrap(r);

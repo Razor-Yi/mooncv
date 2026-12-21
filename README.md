@@ -19,12 +19,12 @@ MoonBit 封装 OpenCV 5.1 的工程：**函数/类/常量名对齐 `cv2`，调�
 
 | 模块 | 数量 | 函数 |
 |---|---|---|
-| `imgproc` | 25 | `cvtColor`、`resize`、`gaussianBlur`、`blur`、`medianBlur`、`bilateralFilter`、`threshold`、`adaptiveThreshold`、`canny`、`sobel`、`laplacian`、`dilate`、`erode`、`morphologyEx`、`getStructuringElement`、`equalizeHist`、`warpAffine`、`warpPerspective`、`filter2D`、`remap`、`matchTemplate`、`findContours`、`calcHist`、`ellipse2Poly`、`getTextSize` |
-| `core` | 5 | `convertScaleAbs`、`copyMakeBorder`、`split`、`merge`、`minMaxLoc` |
-| `geometry` | 7 | `boundingRect`、`contourArea`、`arcLength`、`getRotationMatrix2D`、`getPerspectiveTransform`、`moments`、`minEnclosingCircle` |
+| `imgproc` | 25 | `cvt_color`、`resize`、`gaussian_blur`、`blur`、`median_blur`、`bilateral_filter`、`threshold`、`adaptive_threshold`、`canny`、`sobel`、`laplacian`、`dilate`、`erode`、`morphology_ex`、`get_structuring_element`、`equalize_hist`、`warp_affine`、`warp_perspective`、`filter2_d`、`remap`、`match_template`、`find_contours`、`calc_hist`、`ellipse2_poly`、`get_text_size` |
+| `core` | 5 | `convert_scale_abs`、`copy_make_border`、`split`、`merge`、`min_max_loc` |
+| `geometry` | 7 | `bounding_rect`、`contour_area`、`arc_length`、`get_rotation_matrix2_d`、`get_perspective_transform`、`moments`、`min_enclosing_circle` |
 | `imgcodecs` | 4 | `imread`、`imwrite`、`imencode`、`imdecode` |
-| `features` | 1 | `goodFeaturesToTrack` |
-| `highgui` | 1 | `currentUIFramework`（模块级 `String` 返回值通路示例） |
+| `features` | 1 | `good_features_to_track` |
+| `highgui` | 1 | `current_ui_framework`（模块级 `String` 返回值通路示例） |
 
 完整 cv2 ↔ MoonBit 签名对照见自动生成的 [docs/api_mapping.md](docs/api_mapping.md)（`codegen/generate.py` 每次运行都会刷新）。
 
@@ -34,10 +34,10 @@ MoonBit 封装 OpenCV 5.1 的工程：**函数/类/常量名对齐 `cv2`，调�
 
 自动生成（`codegen/emit_classes.py` + `allowlist.toml` 的 `[classes.X]`）：
 
-- `CLAHE`（`imgproc`）：工厂 `createCLAHE(clipLimit? : Double = 40.0) -> CLAHE`；方法 `apply(src) -> Mat`、`setClipLimit`/`getClipLimit`、`setTilesGridSize(Size)`/`getTilesGridSize() -> Size`、`setBitShift`/`getBitShift`
-- `ORB`（`features`）：工厂 `orb_create(nfeatures? = 500, scaleFactor? = 1.2, nlevels? = 8, edgeThreshold? = 31, firstLevel? = 0, wTA_K? = 2) -> ORB`；方法 `detectAndCompute(image, mask, useProvidedKeypoints?) -> (Array[KeyPoint], Mat)`、`compute(image, keypoints_in) -> (Array[KeyPoint], Mat)`、`getDefaultName() -> String` + 16 个 getter/setter
-- `SIFT`（`features`）：工厂 `sift_create(nfeatures? = 0, nOctaveLayers? = 3, contrastThreshold? : Double = 0.04, edgeThreshold? : Double = 10.0, sigma? : Double = 1.6, enable_precise_upscale? : Bool = false) -> SIFT`；方法 `detectAndCompute(image, mask, useProvidedKeypoints?) -> (Array[KeyPoint], Mat)`、`compute(image, keypoints_in) -> (Array[KeyPoint], Mat)`、`getDefaultName() -> String` + 10 个 getter/setter
-- `VideoCapture`（`videoio`）：构造函数 `VideoCapture::new()`、`VideoCapture::new_from_file(filename, apiPreference?)`、`VideoCapture::new_from_index(index, apiPreference?)`（`[classes.VideoCapture] constructors = { new = 0, new_from_file = 1, new_from_index = 3 }` 对应 gen2 构造变体序号）；方法 `open(filename, apiPreference?) -> Bool`、`isOpened() -> Bool`、`read() -> (Bool, Mat)`、`grab() -> Bool`、`get(propId) -> Double`、`set(propId, value) -> Bool`、`release() -> Unit`
+- `CLAHE`（`imgproc`）：工厂 `create_clahe(clip_limit? : Double = 40.0) -> CLAHE`；方法 `apply(src) -> Mat`、`set_clip_limit`/`get_clip_limit`、`set_tiles_grid_size(Size)`/`get_tiles_grid_size() -> Size`、`set_bit_shift`/`get_bit_shift`
+- `ORB`（`features`）：工厂 `orb_create(nfeatures? = 500, scale_factor? = 1.2, nlevels? = 8, edge_threshold? = 31, first_level? = 0, wta_k? = 2) -> ORB`；方法 `detect_and_compute(image, mask, use_provided_keypoints?) -> (Array[KeyPoint], Mat)`、`compute(image, keypoints_in) -> (Array[KeyPoint], Mat)`、`get_default_name() -> String` + 16 个 getter/setter
+- `SIFT`（`features`）：工厂 `sift_create(nfeatures? = 0, n_octave_layers? = 3, contrast_threshold? : Double = 0.04, edge_threshold? : Double = 10.0, sigma? : Double = 1.6, enable_precise_upscale? : Bool = false) -> SIFT`；方法 `detect_and_compute(image, mask, use_provided_keypoints?) -> (Array[KeyPoint], Mat)`、`compute(image, keypoints_in) -> (Array[KeyPoint], Mat)`、`get_default_name() -> String` + 10 个 getter/setter
+- `VideoCapture`（`videoio`）：构造函数 `VideoCapture::new()`、`VideoCapture::new_from_file(filename, api_preference?)`、`VideoCapture::new_from_index(index, api_preference?)`（`[classes.VideoCapture] constructors = { new = 0, new_from_file = 1, new_from_index = 3 }` 对应 gen2 构造变体序号）；方法 `open(filename, api_preference?) -> Bool`、`is_opened() -> Bool`、`read() -> (Bool, Mat)`、`grab() -> Bool`、`get(prop_id) -> Double`、`set(prop_id, value) -> Bool`、`release() -> Unit`
 
 协议要点：
 
@@ -50,9 +50,9 @@ MoonBit 封装 OpenCV 5.1 的工程：**函数/类/常量名对齐 `cv2`，调�
 ### 类型与容器支持
 
 - **输入类型**：`Mat`、`Int`、`Double`、`Float`、`Bool`、`Size`、`Point`、`Point2f`、`Scalar`、`String`（UTF-8 传递）、`AlgorithmHint`
-- **可选 Mat 的 None 语义**：头文件默认值为 `Mat()` / `Mat{}` / `noArray()` 的可选 Mat 参数生成 MoonBit 可选参数（如 `minMaxLoc(src, mask? : Mat)`、`matchTemplate(..., mask? : Mat)`）；省略该参数或传 None 时内部传入空 Mat 句柄，传 `mask=mat` 时走真实掩码
+- **可选 Mat 的 None 语义**：头文件默认值为 `Mat()` / `Mat{}` / `noArray()` 的可选 Mat 参数生成 MoonBit 可选参数（如 `min_max_loc(src, mask? : Mat)`、`match_template(..., mask? : Mat)`）；省略该参数或传 None 时内部传入空 Mat 句柄，传 `mask=mat` 时走真实掩码
 - **输出槽**：`Mat`、`Double`、`Float`、`Int`、`Bool`、`Point`（2 个 I64 槽）、`Size`（2 个 I64 槽）、`Point2f`（2 个 F64 槽）、`Rect`（4 个 I64 槽）、`Moments`（24 个 double 的 `F64_ARRAY` 槽）、`Bytes`、`String`（UTF-8 槽）、`MAT_ARRAY`、`KEYPOINT_ARRAY`（`vector<KeyPoint>` → `Array[KeyPoint]`）、`POINT_ARRAY`（`vector<Point>` → `Array[Point]`）、`CONTOURS_ARRAY`（`vector<vector<Point>>` → `Array[Array[Point]]`）、`OBJECT`（类句柄）
-- **输入容器**：`Array[Mat]`（`merge` 等）、`Array[Int]`（`imwrite`/`imencode` 的 `params`、`calcHist` 的 `channels`/`histSize`）、`Array[Float]`（`calcHist` 的 `ranges`）、`Array[KeyPoint]`（`Feature2D::compute`，`KeyPointList`）、`Array[Point]`（`PointList`）、`Array[Array[Point]]`（`ContoursList`）；模块级 emitter 与类 emitter 共用同一套输出/输入流程（含 `String`、`Array[KeyPoint]`、新容器与可选 Mat）
+- **输入容器**：`Array[Mat]`（`merge` 等）、`Array[Int]`（`imwrite`/`imencode` 的 `params`、`calc_hist` 的 `channels`/`hist_size`）、`Array[Float]`（`calc_hist` 的 `ranges`）、`Array[KeyPoint]`（`Feature2D::compute`，`KeyPointList`）、`Array[Point]`（`PointList`）、`Array[Array[Point]]`（`ContoursList`）；模块级 emitter 与类 emitter 共用同一套输出/输入流程（含 `String`、`Array[KeyPoint]`、新容器与可选 Mat）
 - **零拷贝视图**：`Mat::from_bytes_view(rows, cols, typ, data : Bytes)` 直接引用 MoonBit `Bytes` 内存，`moonbit_incref` 保持源缓冲存活，`release()`/finalizer 时 `moonbit_decref`（`Mat` 应作为只读输入）
 - **错误模型**：统一 `raise CvError(code, message, func)`；`cv::Exception` 在 shim 边界内转成 `mbcv_error`，绝不跨 C ABI
 - **提前释放**：`Mat::release()` 可提前释放；类句柄由外部对象 finalizer 回收
@@ -158,18 +158,18 @@ E:\Study\cv2\
 | 维度 | cv2 Python | MoonBit 封装 |
 |---|---|---|
 | 命名空间 | `cv2.foo` | `@cv.foo`（单包 `cv`） |
-| 函数名 | `imread`、`cvtColor`、`matchTemplate` | 小写开头规则：`Canny/GaussianBlur/Sobel/Laplacian` → `canny/gaussianBlur/sobel/laplacian`，其余同名 |
-| 类/工厂名 | `CLAHE`、`ORB_create`、`SIFT_create`、`createCLAHE`、`VideoCapture()` | `CLAHE`、`orb_create`、`sift_create`（`X_create` → `x_create`）、`createCLAHE`；`VideoCapture::new()`/`new_from_file`/`new_from_index` |
+| 函数名 | `imread`、`cvtColor`、`matchTemplate`、`GaussianBlur` | 蛇形命名法（snake_case）：`cvt_color`、`match_template`、`gaussian_blur`、`canny`、`sobel`、`laplacian`、`min_max_loc`、`find_contours` 等 |
+| 类/工厂/方法名 | `CLAHE`、`ORB_create`、`SIFT_create`、`createCLAHE`、`VideoCapture()`、`detectAndCompute` | 类名保持原名；工厂与方法蛇形：`orb_create`、`sift_create`、`create_clahe`、`detect_and_compute`、`get_default_name`、`VideoCapture::new()`/`new_from_file`/`new_from_index` |
 | 常量 | `cv2.COLOR_BGR2GRAY` | 同名 `@cv.COLOR_BGR2GRAY`（`Int`） |
 | 失败处理 | 返回 `None`/`False` 或 `cv2.error` | 统一 `raise CvError(code, message, func)`，用 `try!`/`catch`；`imwrite`/`imencode` 的 bool 成功标志转 `Unit`/`Bytes` + `raise` |
 | 可选参数 | kwargs | 带标签可选参数 + 头文件默认值 |
 | 几何/结构值 | tuple | `Size`/`Point`/`Point2f`/`Rect`/`Scalar`/`Moments`/`KeyPoint`（`pub(all) struct`） |
 | 输出参数 | 可传 `dst` | 去掉 `dst` 入参，按 Python 返回顺序放到返回值/tuple |
-| 多返回值 | tuple | tuple 解构；异质多输出如 `minMaxLoc` 返回 `(Double, Double, Point, Point)` |
+| 多返回值 | tuple | tuple 解构；异质多输出如 `min_max_loc` 返回 `(Double, Double, Point, Point)` |
 | 重载 | 运行时选择 | 生成期选定主签名（优先 Mat 变体、支持类型），拒绝原因写入报告 |
 | 数组 | `numpy.ndarray` | `Mat`；`to_bytes()` / `from_bytes()` / `from_bytes_view()`（零拷贝只读视图） |
 | 生命周期 | 引用计数 | 外部对象 + finalizer；`Mat::release()` 可提前释放；类句柄由 `cv::Ptr<T>` 持有 |
-| 参数标签 | `type`、`C`、`L2gradient`、`method` | 关键字/大写开头规避：`typ`、`c`、`l2gradient`、`method_` 等 |
+| 参数标签 | `type`、`C`、`L2gradient`、`method`、`clipLimit`、`maxCorners` | 蛇形化 + 关键字规避：`typ`、`c`、`l2gradient`、`method_`、`clip_limit`、`max_corners` 等 |
 
 已使用的 FFI/环境约定（本机 `moon 0.1.20261207`）：
 
@@ -186,17 +186,17 @@ E:\Study\cv2\
 ## 测试清单（共 38 个）
 
 - `cv/imgcodecs_test.mbt`：`Mat` 基础、`imread`/`imwrite` 往返、中文路径、20 次重复往返、错误路径、非法长度/类型
-- `cv/imgproc_generated_test.mbt`：`cvtColor`/`threshold`/`resize`/`gaussianBlur`/`canny`/`dilate`/`blur`、错误路径、`ellipse2Poly` 点数组输出、`getTextSize` 的 `(Size, Int)` 输出
-- `cv/core_generated_test.mbt`：`convertScaleAbs`、`copyMakeBorder`、`minMaxLoc` 可选 Mat 掩码（省略 / 显式 `mask=mask` 传 `Mat`）
-- `cv/container_generated_test.mbt`：`split`、`findContours`
-- `cv/input_generated_test.mbt`：`merge`、`imencode`/`imwrite` 的 `params`、`getRotationMatrix2D`
-- `cv/geometry_generated_test.mbt`：`boundingRect`、`contourArea`、`arcLength`、`minMaxLoc`、`minEnclosingCircle`（`Point2f` + `Double` 输出）
-- `cv/moments_perspective_test.mbt`：`moments`、`getPerspectiveTransform`
-- `cv/calc_hist_test.mbt`：`calcHist` 容器输入
-- `cv/classes_generated_test.mbt`：自动生成的 `CLAHE`（含 `getTilesGridSize() -> Size`）与 `ORB` 工厂/方法
-- `cv/features_test.mbt`：自动生成的 `SIFT` 工厂 `sift_create` + `detectAndCompute` + `compute` + `getDefaultName`（KeyPoint 输入/输出 + 描述子）
-- `cv/videoio_test.mbt`：自动生成的 `VideoCapture` 构造（`new`/`new_from_file`）与方法（`open`/`isOpened`/`read`/`release`）
-- `cv/highgui_generated_test.mbt`：模块级 `String` 输出 `currentUIFramework()`
+- `cv/imgproc_generated_test.mbt`：`cvt_color`/`threshold`/`resize`/`gaussian_blur`/`canny`/`dilate`/`blur`、错误路径、`ellipse2_poly` 点数组输出、`get_text_size` 的 `(Size, Int)` 输出
+- `cv/core_generated_test.mbt`：`convert_scale_abs`、`copy_make_border`、`min_max_loc` 可选 Mat 掩码（省略 / 显式 `mask=mask` 传 `Mat`）
+- `cv/container_generated_test.mbt`：`split`、`find_contours`
+- `cv/input_generated_test.mbt`：`merge`、`imencode`/`imwrite` 的 `params`、`get_rotation_matrix2_d`
+- `cv/geometry_generated_test.mbt`：`bounding_rect`、`contour_area`、`arc_length`、`min_max_loc`、`min_enclosing_circle`（`Point2f` + `Double` 输出）
+- `cv/moments_perspective_test.mbt`：`moments`、`get_perspective_transform`
+- `cv/calc_hist_test.mbt`：`calc_hist` 容器输入
+- `cv/classes_generated_test.mbt`：自动生成的 `CLAHE`（含 `get_tiles_grid_size() -> Size`）与 `ORB` 工厂/方法
+- `cv/features_test.mbt`：自动生成的 `SIFT` 工厂 `sift_create` + `detect_and_compute` + `compute` + `get_default_name`（KeyPoint 输入/输出 + 描述子）
+- `cv/videoio_test.mbt`：自动生成的 `VideoCapture` 构造（`new`/`new_from_file`）与方法（`open`/`is_opened`/`read`/`release`）
+- `cv/highgui_generated_test.mbt`：模块级 `String` 输出 `current_ui_framework()`
 - `cv/containers_wbtest.mbt`：白盒验证 `PointList`/`ContoursList` 构建释放句柄与 `empty_mat()`
 - `cv/zerocopy_test.mbt`：`Mat::from_bytes_view` 源缓冲保活与释放
 - `cv/parity_export_test.mbt`：导出 `_parity_*.png` 供 `tests/parity.py` 对照（脚本结束时清理）

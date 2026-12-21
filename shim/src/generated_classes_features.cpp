@@ -13,29 +13,29 @@ void mbcv_features_ORB_delete(void* p) { delete static_cast<mbcv_ORB*>(p); }
 
 void mbcv_features_SIFT_delete(void* p) { delete static_cast<mbcv_SIFT*>(p); }
 
-int32_t mbcv_features_ORB_create(int32_t nfeatures, float scaleFactor, int32_t nlevels, int32_t edgeThreshold, int32_t firstLevel, int32_t wTA_K, void** out_retval, mbcv_error* err) {
+int32_t mbcv_features_ORB_create(int32_t nfeatures, float scale_factor, int32_t nlevels, int32_t edge_threshold, int32_t first_level, int32_t wta_k, void** out_retval, mbcv_error* err) {
   if (out_retval) *out_retval = nullptr;
   return mbcv_detail::guard(err, [&] {
     if (!out_retval) mbcv_detail::bad_arg("mbcv_features_ORB_create", "out_retval must not be NULL");
-    cv::Ptr<cv::ORB> retval = cv::ORB::create(nfeatures, scaleFactor, nlevels, edgeThreshold, firstLevel, wTA_K);
+    cv::Ptr<cv::ORB> retval = cv::ORB::create(nfeatures, scale_factor, nlevels, edge_threshold, first_level, wta_k);
     auto* h = new mbcv_ORB();
     h->ptr = retval;
     *out_retval = static_cast<void*>(h);
   });
 }
 
-int32_t mbcv_features_SIFT_create(int32_t nfeatures, int32_t nOctaveLayers, double contrastThreshold, double edgeThreshold, double sigma, int32_t enable_precise_upscale, void** out_retval, mbcv_error* err) {
+int32_t mbcv_features_SIFT_create(int32_t nfeatures, int32_t n_octave_layers, double contrast_threshold, double edge_threshold, double sigma, int32_t enable_precise_upscale, void** out_retval, mbcv_error* err) {
   if (out_retval) *out_retval = nullptr;
   return mbcv_detail::guard(err, [&] {
     if (!out_retval) mbcv_detail::bad_arg("mbcv_features_SIFT_create", "out_retval must not be NULL");
-    cv::Ptr<cv::SIFT> retval = cv::SIFT::create(nfeatures, nOctaveLayers, contrastThreshold, edgeThreshold, sigma, (enable_precise_upscale != 0));
+    cv::Ptr<cv::SIFT> retval = cv::SIFT::create(nfeatures, n_octave_layers, contrast_threshold, edge_threshold, sigma, (enable_precise_upscale != 0));
     auto* h = new mbcv_SIFT();
     h->ptr = retval;
     *out_retval = static_cast<void*>(h);
   });
 }
 
-int32_t mbcv_features_ORB_detectAndCompute(const mbcv_ORB* self, const mbcv_mat* image, const mbcv_mat* mask, int32_t useProvidedKeypoints, mbcv_keypoint_array** out_keypoints, mbcv_mat** out_descriptors, mbcv_error* err) {
+int32_t mbcv_features_ORB_detectAndCompute(const mbcv_ORB* self, const mbcv_mat* image, const mbcv_mat* mask, int32_t use_provided_keypoints, mbcv_keypoint_array** out_keypoints, mbcv_mat** out_descriptors, mbcv_error* err) {
   if (out_keypoints) *out_keypoints = nullptr;
   if (out_descriptors) *out_descriptors = nullptr;
   return mbcv_detail::guard(err, [&] {
@@ -46,7 +46,7 @@ int32_t mbcv_features_ORB_detectAndCompute(const mbcv_ORB* self, const mbcv_mat*
     if (!mask) mbcv_detail::bad_arg("mbcv_features_ORB_detectAndCompute", "mask must not be NULL");
     std::vector<cv::KeyPoint> keypoints;
     cv::Mat descriptors;
-    self->ptr->detectAndCompute(image->m, mask->m, keypoints, descriptors, (useProvidedKeypoints != 0));
+    self->ptr->detectAndCompute(image->m, mask->m, keypoints, descriptors, (use_provided_keypoints != 0));
     mbcv_keypoint_array* keypoints_arr = mbcv_keypoint_array_new();
     for (const auto& keypoints_kp : keypoints) {
       mbcv_keypoint_array_push(keypoints_arr, keypoints_kp.pt.x, keypoints_kp.pt.y, keypoints_kp.size, keypoints_kp.angle, keypoints_kp.response, keypoints_kp.octave, keypoints_kp.class_id);
@@ -95,10 +95,10 @@ int32_t mbcv_features_ORB_getDefaultName(const mbcv_ORB* self, uint8_t** out_ret
   });
 }
 
-int32_t mbcv_features_ORB_setMaxFeatures(const mbcv_ORB* self, int32_t maxFeatures, mbcv_error* err) {
+int32_t mbcv_features_ORB_setMaxFeatures(const mbcv_ORB* self, int32_t max_features, mbcv_error* err) {
   return mbcv_detail::guard(err, [&] {
     if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_ORB_setMaxFeatures", "self must not be NULL");
-    self->ptr->setMaxFeatures(maxFeatures);
+    self->ptr->setMaxFeatures(max_features);
   });
 }
 
@@ -112,10 +112,10 @@ int32_t mbcv_features_ORB_getMaxFeatures(const mbcv_ORB* self, int32_t* out_retv
   });
 }
 
-int32_t mbcv_features_ORB_setScaleFactor(const mbcv_ORB* self, double scaleFactor, mbcv_error* err) {
+int32_t mbcv_features_ORB_setScaleFactor(const mbcv_ORB* self, double scale_factor, mbcv_error* err) {
   return mbcv_detail::guard(err, [&] {
     if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_ORB_setScaleFactor", "self must not be NULL");
-    self->ptr->setScaleFactor(scaleFactor);
+    self->ptr->setScaleFactor(scale_factor);
   });
 }
 
@@ -146,10 +146,10 @@ int32_t mbcv_features_ORB_getNLevels(const mbcv_ORB* self, int32_t* out_retval, 
   });
 }
 
-int32_t mbcv_features_ORB_setEdgeThreshold(const mbcv_ORB* self, int32_t edgeThreshold, mbcv_error* err) {
+int32_t mbcv_features_ORB_setEdgeThreshold(const mbcv_ORB* self, int32_t edge_threshold, mbcv_error* err) {
   return mbcv_detail::guard(err, [&] {
     if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_ORB_setEdgeThreshold", "self must not be NULL");
-    self->ptr->setEdgeThreshold(edgeThreshold);
+    self->ptr->setEdgeThreshold(edge_threshold);
   });
 }
 
@@ -163,10 +163,10 @@ int32_t mbcv_features_ORB_getEdgeThreshold(const mbcv_ORB* self, int32_t* out_re
   });
 }
 
-int32_t mbcv_features_ORB_setFirstLevel(const mbcv_ORB* self, int32_t firstLevel, mbcv_error* err) {
+int32_t mbcv_features_ORB_setFirstLevel(const mbcv_ORB* self, int32_t first_level, mbcv_error* err) {
   return mbcv_detail::guard(err, [&] {
     if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_ORB_setFirstLevel", "self must not be NULL");
-    self->ptr->setFirstLevel(firstLevel);
+    self->ptr->setFirstLevel(first_level);
   });
 }
 
@@ -197,10 +197,10 @@ int32_t mbcv_features_ORB_getWTA_K(const mbcv_ORB* self, int32_t* out_retval, mb
   });
 }
 
-int32_t mbcv_features_ORB_setPatchSize(const mbcv_ORB* self, int32_t patchSize, mbcv_error* err) {
+int32_t mbcv_features_ORB_setPatchSize(const mbcv_ORB* self, int32_t patch_size, mbcv_error* err) {
   return mbcv_detail::guard(err, [&] {
     if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_ORB_setPatchSize", "self must not be NULL");
-    self->ptr->setPatchSize(patchSize);
+    self->ptr->setPatchSize(patch_size);
   });
 }
 
@@ -214,10 +214,10 @@ int32_t mbcv_features_ORB_getPatchSize(const mbcv_ORB* self, int32_t* out_retval
   });
 }
 
-int32_t mbcv_features_ORB_setFastThreshold(const mbcv_ORB* self, int32_t fastThreshold, mbcv_error* err) {
+int32_t mbcv_features_ORB_setFastThreshold(const mbcv_ORB* self, int32_t fast_threshold, mbcv_error* err) {
   return mbcv_detail::guard(err, [&] {
     if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_ORB_setFastThreshold", "self must not be NULL");
-    self->ptr->setFastThreshold(fastThreshold);
+    self->ptr->setFastThreshold(fast_threshold);
   });
 }
 
@@ -231,7 +231,7 @@ int32_t mbcv_features_ORB_getFastThreshold(const mbcv_ORB* self, int32_t* out_re
   });
 }
 
-int32_t mbcv_features_SIFT_detectAndCompute(const mbcv_SIFT* self, const mbcv_mat* image, const mbcv_mat* mask, int32_t useProvidedKeypoints, mbcv_keypoint_array** out_keypoints, mbcv_mat** out_descriptors, mbcv_error* err) {
+int32_t mbcv_features_SIFT_detectAndCompute(const mbcv_SIFT* self, const mbcv_mat* image, const mbcv_mat* mask, int32_t use_provided_keypoints, mbcv_keypoint_array** out_keypoints, mbcv_mat** out_descriptors, mbcv_error* err) {
   if (out_keypoints) *out_keypoints = nullptr;
   if (out_descriptors) *out_descriptors = nullptr;
   return mbcv_detail::guard(err, [&] {
@@ -242,7 +242,7 @@ int32_t mbcv_features_SIFT_detectAndCompute(const mbcv_SIFT* self, const mbcv_ma
     if (!mask) mbcv_detail::bad_arg("mbcv_features_SIFT_detectAndCompute", "mask must not be NULL");
     std::vector<cv::KeyPoint> keypoints;
     cv::Mat descriptors;
-    self->ptr->detectAndCompute(image->m, mask->m, keypoints, descriptors, (useProvidedKeypoints != 0));
+    self->ptr->detectAndCompute(image->m, mask->m, keypoints, descriptors, (use_provided_keypoints != 0));
     mbcv_keypoint_array* keypoints_arr = mbcv_keypoint_array_new();
     for (const auto& keypoints_kp : keypoints) {
       mbcv_keypoint_array_push(keypoints_arr, keypoints_kp.pt.x, keypoints_kp.pt.y, keypoints_kp.size, keypoints_kp.angle, keypoints_kp.response, keypoints_kp.octave, keypoints_kp.class_id);
@@ -291,10 +291,10 @@ int32_t mbcv_features_SIFT_getDefaultName(const mbcv_SIFT* self, uint8_t** out_r
   });
 }
 
-int32_t mbcv_features_SIFT_setNFeatures(const mbcv_SIFT* self, int32_t maxFeatures, mbcv_error* err) {
+int32_t mbcv_features_SIFT_setNFeatures(const mbcv_SIFT* self, int32_t max_features, mbcv_error* err) {
   return mbcv_detail::guard(err, [&] {
     if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_SIFT_setNFeatures", "self must not be NULL");
-    self->ptr->setNFeatures(maxFeatures);
+    self->ptr->setNFeatures(max_features);
   });
 }
 
@@ -308,10 +308,10 @@ int32_t mbcv_features_SIFT_getNFeatures(const mbcv_SIFT* self, int32_t* out_retv
   });
 }
 
-int32_t mbcv_features_SIFT_setNOctaveLayers(const mbcv_SIFT* self, int32_t nOctaveLayers, mbcv_error* err) {
+int32_t mbcv_features_SIFT_setNOctaveLayers(const mbcv_SIFT* self, int32_t n_octave_layers, mbcv_error* err) {
   return mbcv_detail::guard(err, [&] {
     if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_SIFT_setNOctaveLayers", "self must not be NULL");
-    self->ptr->setNOctaveLayers(nOctaveLayers);
+    self->ptr->setNOctaveLayers(n_octave_layers);
   });
 }
 
@@ -325,10 +325,10 @@ int32_t mbcv_features_SIFT_getNOctaveLayers(const mbcv_SIFT* self, int32_t* out_
   });
 }
 
-int32_t mbcv_features_SIFT_setContrastThreshold(const mbcv_SIFT* self, double contrastThreshold, mbcv_error* err) {
+int32_t mbcv_features_SIFT_setContrastThreshold(const mbcv_SIFT* self, double contrast_threshold, mbcv_error* err) {
   return mbcv_detail::guard(err, [&] {
     if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_SIFT_setContrastThreshold", "self must not be NULL");
-    self->ptr->setContrastThreshold(contrastThreshold);
+    self->ptr->setContrastThreshold(contrast_threshold);
   });
 }
 
@@ -342,10 +342,10 @@ int32_t mbcv_features_SIFT_getContrastThreshold(const mbcv_SIFT* self, double* o
   });
 }
 
-int32_t mbcv_features_SIFT_setEdgeThreshold(const mbcv_SIFT* self, double edgeThreshold, mbcv_error* err) {
+int32_t mbcv_features_SIFT_setEdgeThreshold(const mbcv_SIFT* self, double edge_threshold, mbcv_error* err) {
   return mbcv_detail::guard(err, [&] {
     if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_features_SIFT_setEdgeThreshold", "self must not be NULL");
-    self->ptr->setEdgeThreshold(edgeThreshold);
+    self->ptr->setEdgeThreshold(edge_threshold);
   });
 }
 

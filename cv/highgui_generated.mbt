@@ -2,7 +2,7 @@
 
 ///|
 /// cv2.currentUIFramework() -> retval
-pub fn currentUIFramework() -> String raise CvError {
-  let res = raw_currentUIFramework()
+pub fn current_ui_framework() -> String raise CvError {
+  let res = raw_current_ui_framework()
   expect_string(res)
 }

@@ -51,22 +51,22 @@ int32_t mbcv_geometry_getRotationMatrix2D(double center_x, double center_y, doub
   });
 }
 
-int32_t mbcv_geometry_getPerspectiveTransform(const mbcv_mat* src, const mbcv_mat* dst, int32_t solveMethod, mbcv_mat** out_retval, mbcv_error* err) {
+int32_t mbcv_geometry_getPerspectiveTransform(const mbcv_mat* src, const mbcv_mat* dst, int32_t solve_method, mbcv_mat** out_retval, mbcv_error* err) {
   if (out_retval) *out_retval = nullptr;
   return mbcv_detail::guard(err, [&] {
     if (!out_retval) mbcv_detail::bad_arg("mbcv_geometry_getPerspectiveTransform", "out_retval must not be NULL");
     if (!src) mbcv_detail::bad_arg("mbcv_geometry_getPerspectiveTransform", "src must not be NULL");
     if (!dst) mbcv_detail::bad_arg("mbcv_geometry_getPerspectiveTransform", "dst must not be NULL");
-    cv::Mat retval = cv::getPerspectiveTransform(src->m, dst->m, solveMethod);
+    cv::Mat retval = cv::getPerspectiveTransform(src->m, dst->m, solve_method);
     *out_retval = new mbcv_mat{std::move(retval)};
   });
 }
 
-int32_t mbcv_geometry_moments(const mbcv_mat* array, int32_t binaryImage, double* out_retval, mbcv_error* err) {
+int32_t mbcv_geometry_moments(const mbcv_mat* array, int32_t binary_image, double* out_retval, mbcv_error* err) {
   return mbcv_detail::guard(err, [&] {
     if (!out_retval) mbcv_detail::bad_arg("mbcv_geometry_moments", "out_retval must not be NULL");
     if (!array) mbcv_detail::bad_arg("mbcv_geometry_moments", "array must not be NULL");
-    cv::Moments retval = cv::moments(array->m, (binaryImage != 0));
+    cv::Moments retval = cv::moments(array->m, (binary_image != 0));
     out_retval[0] = retval.m00;
     out_retval[1] = retval.m10;
     out_retval[2] = retval.m01;
