@@ -39,7 +39,7 @@ int32_t mbcv_core_split(const mbcv_mat* m, mbcv_mat_array** out_mv, mbcv_error* 
   });
 }
 
-int32_t mbcv_core_minMaxLoc(const mbcv_mat* src, double* out_minVal, double* out_maxVal, int32_t* out_minLoc_x, int32_t* out_minLoc_y, int32_t* out_maxLoc_x, int32_t* out_maxLoc_y, mbcv_error* err) {
+int32_t mbcv_core_minMaxLoc(const mbcv_mat* src, const mbcv_mat* mask, double* out_minVal, double* out_maxVal, int32_t* out_minLoc_x, int32_t* out_minLoc_y, int32_t* out_maxLoc_x, int32_t* out_maxLoc_y, mbcv_error* err) {
   if (out_minVal) *out_minVal = 0;
   if (out_maxVal) *out_maxVal = 0;
   if (out_minLoc_x) *out_minLoc_x = 0;
@@ -52,11 +52,12 @@ int32_t mbcv_core_minMaxLoc(const mbcv_mat* src, double* out_minVal, double* out
     if (!out_minLoc_x || !out_minLoc_y) mbcv_detail::bad_arg("mbcv_core_minMaxLoc", "out_minLoc pointers must not be NULL");
     if (!out_maxLoc_x || !out_maxLoc_y) mbcv_detail::bad_arg("mbcv_core_minMaxLoc", "out_maxLoc pointers must not be NULL");
     if (!src) mbcv_detail::bad_arg("mbcv_core_minMaxLoc", "src must not be NULL");
+    if (!mask) mbcv_detail::bad_arg("mbcv_core_minMaxLoc", "mask must not be NULL");
     double minVal = 0;
     double maxVal = 0;
     cv::Point minLoc;
     cv::Point maxLoc;
-    cv::minMaxLoc(src->m, &minVal, &maxVal, &minLoc, &maxLoc);
+    cv::minMaxLoc(src->m, &minVal, &maxVal, &minLoc, &maxLoc, mask->m);
     *out_minVal = static_cast<double>(minVal);
     *out_maxVal = static_cast<double>(maxVal);
     *out_minLoc_x = minLoc.x;

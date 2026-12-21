@@ -41,6 +41,8 @@ void mbcv_mat_delete(mbcv_mat* mat) {
   delete mat;
 }
 
+mbcv_mat* mbcv_mat_empty(void) { return new mbcv_mat{}; }
+
 size_t mbcv_mat_array_len(const mbcv_mat_array* arr) {
   return arr ? arr->items.size() : 0;
 }
@@ -75,6 +77,56 @@ void mbcv_float_array_push(mbcv_float_array* arr, float value) {
 }
 
 void mbcv_float_array_delete(mbcv_float_array* arr) { delete arr; }
+
+mbcv_point_array* mbcv_point_array_new(void) { return new mbcv_point_array; }
+
+void mbcv_point_array_push(mbcv_point_array* arr, int32_t x, int32_t y) {
+  if (arr) arr->items.emplace_back(static_cast<int>(x), static_cast<int>(y));
+}
+
+size_t mbcv_point_array_len(const mbcv_point_array* arr) {
+  return arr ? arr->items.size() : 0;
+}
+
+void mbcv_point_array_get(const mbcv_point_array* arr, size_t index, int32_t* out_x, int32_t* out_y) {
+  if (!arr || index >= arr->items.size()) return;
+  const cv::Point& p = arr->items[index];
+  if (out_x) *out_x = static_cast<int32_t>(p.x);
+  if (out_y) *out_y = static_cast<int32_t>(p.y);
+}
+
+void mbcv_point_array_delete(mbcv_point_array* arr) { delete arr; }
+
+mbcv_contours_array* mbcv_contours_array_new(void) { return new mbcv_contours_array; }
+
+void mbcv_contours_array_begin(mbcv_contours_array* arr) {
+  if (arr) arr->items.emplace_back();
+}
+
+void mbcv_contours_array_push_point(mbcv_contours_array* arr, int32_t x, int32_t y) {
+  if (!arr) return;
+  if (arr->items.empty()) arr->items.emplace_back();
+  arr->items.back().emplace_back(static_cast<int>(x), static_cast<int>(y));
+}
+
+size_t mbcv_contours_array_len(const mbcv_contours_array* arr) {
+  return arr ? arr->items.size() : 0;
+}
+
+size_t mbcv_contours_array_contour_len(const mbcv_contours_array* arr, size_t contour) {
+  if (!arr || contour >= arr->items.size()) return 0;
+  return arr->items[contour].size();
+}
+
+void mbcv_contours_array_get(const mbcv_contours_array* arr, size_t contour, size_t index,
+                             int32_t* out_x, int32_t* out_y) {
+  if (!arr || contour >= arr->items.size() || index >= arr->items[contour].size()) return;
+  const cv::Point& p = arr->items[contour][index];
+  if (out_x) *out_x = static_cast<int32_t>(p.x);
+  if (out_y) *out_y = static_cast<int32_t>(p.y);
+}
+
+void mbcv_contours_array_delete(mbcv_contours_array* arr) { delete arr; }
 
 int32_t mbcv_mat_rows(const mbcv_mat* mat) { return mat ? mat->m.rows : 0; }
 

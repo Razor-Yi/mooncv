@@ -6,6 +6,9 @@ test "generated class: CLAHE factory + methods" {
   assert_eq(try! clahe.getClipLimit(), 3.5)
   let grid : @cv.Size = { width: 4, height: 4 }
   try! clahe.setTilesGridSize(grid)
+  let actual = try! clahe.getTilesGridSize()
+  assert_eq(actual.width, 4)
+  assert_eq(actual.height, 4)
   let img = try! @cv.Mat::zeros(8, 8, @cv.CV_8UC1)
   let out = try! clahe.apply(img)
   assert_eq(out.rows(), 8)

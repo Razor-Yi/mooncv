@@ -247,10 +247,10 @@ void* mbcv_mbt_imgproc_remap(void* mb_src, void* mb_map1, void* mb_map2, int32_t
   return mbt_result_wrap(r);
 }
 
-void* mbcv_mbt_imgproc_matchTemplate(void* mb_image, void* mb_templ, int32_t method_) {
+void* mbcv_mbt_imgproc_matchTemplate(void* mb_image, void* mb_templ, int32_t method_, void* mb_mask) {
   mbt_result* r = mbt_result_new();
   mbcv_mat* out_result = NULL;
-  int32_t rc = mbcv_imgproc_matchTemplate(mbcv_mbt_mat_unwrap(mb_image), mbcv_mbt_mat_unwrap(mb_templ), method_, &out_result, mbt_result_err(r));
+  int32_t rc = mbcv_imgproc_matchTemplate(mbcv_mbt_mat_unwrap(mb_image), mbcv_mbt_mat_unwrap(mb_templ), method_, mbcv_mbt_mat_unwrap(mb_mask), &out_result, mbt_result_err(r));
   if (rc != 0) {
     mbt_result_mark_failed(r);
     return mbt_result_wrap(r);
@@ -282,5 +282,37 @@ void* mbcv_mbt_imgproc_calcHist(void* mb_images, void* mb_channels, void* mb_mas
     return mbt_result_wrap(r);
   }
   mbt_result_put_mat(r, 0, out_hist);
+  return mbt_result_wrap(r);
+}
+
+void* mbcv_mbt_imgproc_ellipse2Poly(int32_t center_x, int32_t center_y, int32_t axes_w, int32_t axes_h, int32_t angle, int32_t arcStart, int32_t arcEnd, int32_t delta) {
+  mbt_result* r = mbt_result_new();
+  mbcv_point_array* out_pts = NULL;
+  int32_t rc = mbcv_imgproc_ellipse2Poly(center_x, center_y, axes_w, axes_h, angle, arcStart, arcEnd, delta, &out_pts, mbt_result_err(r));
+  if (rc != 0) {
+    mbt_result_mark_failed(r);
+    return mbt_result_wrap(r);
+  }
+  mbt_result_put_point_array(r, 0, out_pts);
+  return mbt_result_wrap(r);
+}
+
+void* mbcv_mbt_imgproc_getTextSize(void* mb_text, int32_t fontFace, double fontScale, int32_t thickness) {
+  mbt_result* r = mbt_result_new();
+  int32_t out_retval_w = 0;
+  int32_t out_retval_h = 0;
+  int32_t out_baseLine = 0;
+  size_t text_len = 0;
+  char* text = mbcv_mbt_string_to_utf8(mb_text, &text_len);
+  if (!text) { mbt_result_set_error(r, -1, "failed to convert string argument text to UTF-8"); return mbt_result_wrap(r); }
+  int32_t rc = mbcv_imgproc_getTextSize((const uint8_t*)text, text_len, fontFace, fontScale, thickness, &out_retval_w, &out_retval_h, &out_baseLine, mbt_result_err(r));
+  free(text);
+  if (rc != 0) {
+    mbt_result_mark_failed(r);
+    return mbt_result_wrap(r);
+  }
+  mbt_result_put_i64(r, 0, (int64_t)out_retval_w);
+  mbt_result_put_i64(r, 1, (int64_t)out_retval_h);
+  mbt_result_put_i64(r, 2, (int64_t)out_baseLine);
   return mbt_result_wrap(r);
 }

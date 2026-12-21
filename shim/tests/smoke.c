@@ -62,6 +62,33 @@ int main(void) {
   CHECK(err3.message != NULL && err3.message[0] != '\0');
   mbcv_error_free(&err3);
 
+  /* Point / contours 容器 ABI 与 empty Mat */
+  mbcv_point_array* pa = mbcv_point_array_new();
+  mbcv_point_array_push(pa, 1, 2);
+  mbcv_point_array_push(pa, 3, 4);
+  CHECK(mbcv_point_array_len(pa) == 2);
+  int32_t px = 0, py = 0;
+  mbcv_point_array_get(pa, 1, &px, &py);
+  CHECK(px == 3 && py == 4);
+  mbcv_point_array_delete(pa);
+
+  mbcv_contours_array* ca = mbcv_contours_array_new();
+  mbcv_contours_array_begin(ca);
+  mbcv_contours_array_push_point(ca, 10, 20);
+  mbcv_contours_array_begin(ca);
+  mbcv_contours_array_push_point(ca, 30, 40);
+  mbcv_contours_array_push_point(ca, 50, 60);
+  CHECK(mbcv_contours_array_len(ca) == 2);
+  CHECK(mbcv_contours_array_contour_len(ca, 0) == 1);
+  CHECK(mbcv_contours_array_contour_len(ca, 1) == 2);
+  mbcv_contours_array_get(ca, 1, 1, &px, &py);
+  CHECK(px == 50 && py == 60);
+  mbcv_contours_array_delete(ca);
+
+  mbcv_mat* empty = mbcv_mat_empty();
+  CHECK(mbcv_mat_rows(empty) == 0 && mbcv_mat_cols(empty) == 0);
+  mbcv_mat_delete(empty);
+
   /* clone / release */
   mbcv_mat* copy = NULL;
   CHECK(mbcv_mat_clone(m, &copy, &err) == 0);

@@ -25,15 +25,17 @@ an uppercase letter have their first letter lowercased (`cv2.Canny` -> `@cv.cann
 | `cv2.warpPerspective(src, M, dsize[, dst[, flags[, borderMode[, borderValue[, hint]]]]]) -> dst` | `@cv.warpPerspective(src : Mat, m : Mat, dsize : Size, flags? : Int = INTER_LINEAR, borderMode? : Int = BORDER_CONSTANT) -> Mat` | omitted optional params (C++ defaults apply): borderValue, hint |
 | `cv2.filter2D(src, ddepth, kernel[, dst[, anchor[, delta[, borderType]]]]) -> dst` | `@cv.filter2D(src : Mat, ddepth : Int, kernel : Mat) -> Mat` | omitted optional params (C++ defaults apply): anchor, delta, borderType |
 | `cv2.remap(src, map1, map2, interpolation[, dst[, borderMode[, borderValue[, hint]]]]) -> dst` | `@cv.remap(src : Mat, map1 : Mat, map2 : Mat, interpolation : Int, borderMode? : Int = BORDER_CONSTANT) -> Mat` | omitted optional params (C++ defaults apply): borderValue, hint |
-| `cv2.matchTemplate(image, templ, method[, result[, mask]]) -> result` | `@cv.matchTemplate(image : Mat, templ : Mat, method_ : Int) -> Mat` | omitted optional params (C++ defaults apply): mask |
+| `cv2.matchTemplate(image, templ, method[, result[, mask]]) -> result` | `@cv.matchTemplate(image : Mat, templ : Mat, method_ : Int, mask? : Mat) -> Mat` |  |
 | `cv2.findContours(image, mode, method[, contours[, hierarchy[, offset]]]) -> contours, hierarchy` | `@cv.findContours(image : Mat, mode : Int, method_ : Int) -> (Array[Mat], Mat)` | omitted optional params (C++ defaults apply): offset |
 | `cv2.calcHist(images, channels, mask, histSize, ranges[, hist[, accumulate]]) -> hist` | `@cv.calcHist(images : Array[Mat], channels : Array[Int], mask : Mat, histSize : Array[Int], ranges : Array[Float], accumulate? : Bool = false) -> Mat` |  |
+| `cv2.ellipse2Poly(center, axes, angle, arcStart, arcEnd, delta) -> pts` | `@cv.ellipse2Poly(center : Point, axes : Size, angle : Int, arcStart : Int, arcEnd : Int, delta : Int) -> Array[Point]` |  |
+| `cv2.getTextSize(text, fontFace, fontScale, thickness) -> retval, baseLine` | `@cv.getTextSize(text : String, fontFace : Int, fontScale : Double, thickness : Int) -> (Size, Int)` |  |
 | `cv2.convertScaleAbs(src[, dst[, alpha[, beta]]]) -> dst` | `@cv.convertScaleAbs(src : Mat, alpha? : Double = 1.0, beta? : Double = 0.0) -> Mat` |  |
 | `cv2.copyMakeBorder(src, top, bottom, left, right, borderType[, dst[, value]]) -> dst` | `@cv.copyMakeBorder(src : Mat, top : Int, bottom : Int, left : Int, right : Int, borderType : Int) -> Mat` | omitted optional params (C++ defaults apply): value |
 | `cv2.split(m[, mv]) -> mv` | `@cv.split(m : Mat) -> Array[Mat]` |  |
-| `cv2.minMaxLoc(src[, mask]) -> minVal, maxVal, minLoc, maxLoc` | `@cv.minMaxLoc(src : Mat) -> (Double, Double, Point, Point)` | omitted optional params (C++ defaults apply): mask |
+| `cv2.minMaxLoc(src[, mask]) -> minVal, maxVal, minLoc, maxLoc` | `@cv.minMaxLoc(src : Mat, mask? : Mat) -> (Double, Double, Point, Point)` |  |
 | `cv2.merge(mv[, dst]) -> dst` | `@cv.merge(mv : Array[Mat]) -> Mat` |  |
-| `cv2.goodFeaturesToTrack(image, maxCorners, qualityLevel, minDistance[, corners[, mask[, blockSize[, useHarrisDetector[, k]]]]]) -> corners` | `@cv.goodFeaturesToTrack(image : Mat, maxCorners : Int, qualityLevel : Double, minDistance : Double) -> Mat` | omitted optional params (C++ defaults apply): mask, blockSize, useHarrisDetector, k |
+| `cv2.goodFeaturesToTrack(image, maxCorners, qualityLevel, minDistance[, corners[, mask[, blockSize[, useHarrisDetector[, k]]]]]) -> corners` | `@cv.goodFeaturesToTrack(image : Mat, maxCorners : Int, qualityLevel : Double, minDistance : Double, mask? : Mat, blockSize? : Int = 3, useHarrisDetector? : Bool = false, k? : Double = 0.04) -> Mat` |  |
 | `cv2.imread(filename[, flags]) -> retval` | `@cv.imread(filename : String, flags? : Int = IMREAD_COLOR_BGR) -> Mat` |  |
 | `cv2.imwrite(filename, img[, params]) -> retval` | `@cv.imwrite(filename : String, img : Mat, params? : Array[Int] = []) -> Unit` |  |
 | `cv2.imencode(ext, img[, params]) -> retval, buf` | `@cv.imencode(ext : String, img : Mat, params? : Array[Int] = []) -> Bytes` |  |
@@ -44,6 +46,8 @@ an uppercase letter have their first letter lowercased (`cv2.Canny` -> `@cv.cann
 | `cv2.getRotationMatrix2D(center, angle, scale) -> retval` | `@cv.getRotationMatrix2D(center : Point2f, angle : Double, scale : Double) -> Mat` |  |
 | `cv2.getPerspectiveTransform(src, dst[, solveMethod]) -> retval` | `@cv.getPerspectiveTransform(src : Mat, dst : Mat, solveMethod? : Int = DECOMP_LU) -> Mat` |  |
 | `cv2.moments(array[, binaryImage]) -> retval` | `@cv.moments(array : Mat, binaryImage? : Bool = false) -> Moments` |  |
+| `cv2.minEnclosingCircle(points) -> center, radius` | `@cv.minEnclosingCircle(points : Mat) -> (Point2f, Double)` |  |
+| `cv2.currentUIFramework() -> retval` | `@cv.currentUIFramework() -> String` |  |
 
 ## Classes and factories (auto-generated)
 
@@ -59,6 +63,7 @@ an uppercase letter have their first letter lowercased (`cv2.Canny` -> `@cv.cann
 | `cv2.setClipLimit(clipLimit) -> None` | `@cv.CLAHE::setClipLimit(self : CLAHE, clipLimit : Double) -> Unit` | |
 | `cv2.getClipLimit() -> retval` | `@cv.CLAHE::getClipLimit(self : CLAHE) -> Double` | |
 | `cv2.setTilesGridSize(tileGridSize) -> None` | `@cv.CLAHE::setTilesGridSize(self : CLAHE, tileGridSize : Size) -> Unit` | |
+| `cv2.getTilesGridSize() -> retval` | `@cv.CLAHE::getTilesGridSize(self : CLAHE) -> Size` | |
 | `cv2.setBitShift(bitShift) -> None` | `@cv.CLAHE::setBitShift(self : CLAHE, bitShift : Int) -> Unit` | |
 | `cv2.getBitShift() -> retval` | `@cv.CLAHE::getBitShift(self : CLAHE) -> Int` | |
 | `cv2.detectAndCompute(image, mask[, descriptors[, useProvidedKeypoints]]) -> keypoints, descriptors` | `@cv.ORB::detectAndCompute(self : ORB, image : Mat, mask : Mat, useProvidedKeypoints? : Bool = false) -> (Array[KeyPoint], Mat)` | |

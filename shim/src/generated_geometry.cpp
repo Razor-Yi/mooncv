@@ -94,4 +94,21 @@ int32_t mbcv_geometry_moments(const mbcv_mat* array, int32_t binaryImage, double
   });
 }
 
+int32_t mbcv_geometry_minEnclosingCircle(const mbcv_mat* points, double* out_center_x, double* out_center_y, float* out_radius, mbcv_error* err) {
+  if (out_center_x) *out_center_x = 0.0;
+  if (out_center_y) *out_center_y = 0.0;
+  if (out_radius) *out_radius = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_center_x || !out_center_y) mbcv_detail::bad_arg("mbcv_geometry_minEnclosingCircle", "out_center pointers must not be NULL");
+    if (!out_radius) mbcv_detail::bad_arg("mbcv_geometry_minEnclosingCircle", "out_radius must not be NULL");
+    if (!points) mbcv_detail::bad_arg("mbcv_geometry_minEnclosingCircle", "points must not be NULL");
+    cv::Point2f center;
+    float radius = 0;
+    cv::minEnclosingCircle(points->m, center, radius);
+    *out_center_x = static_cast<double>(center.x);
+    *out_center_y = static_cast<double>(center.y);
+    *out_radius = static_cast<float>(radius);
+  });
+}
+
 }  // extern "C"

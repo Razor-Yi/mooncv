@@ -3,35 +3,48 @@
 ///|
 /// cv2.boundingRect(array) -> retval
 pub fn boundingRect(array : Mat) -> Rect raise CvError {
-  expect_rect(raw_boundingRect(array))
+  let res = raw_boundingRect(array)
+  expect_rect(res)
 }
 
 ///|
 /// cv2.contourArea(contour[, oriented]) -> retval
 pub fn contourArea(contour : Mat, oriented? : Bool = false) -> Double raise CvError {
-  expect_f64(raw_contourArea(contour, if oriented { 1 } else { 0 }))
+  let res = raw_contourArea(contour, if oriented { 1 } else { 0 })
+  expect_f64(res)
 }
 
 ///|
 /// cv2.arcLength(curve, closed) -> retval
 pub fn arcLength(curve : Mat, closed : Bool) -> Double raise CvError {
-  expect_f64(raw_arcLength(curve, if closed { 1 } else { 0 }))
+  let res = raw_arcLength(curve, if closed { 1 } else { 0 })
+  expect_f64(res)
 }
 
 ///|
 /// cv2.getRotationMatrix2D(center, angle, scale) -> retval
 pub fn getRotationMatrix2D(center : Point2f, angle : Double, scale : Double) -> Mat raise CvError {
-  expect_mat(raw_getRotationMatrix2D(center.x, center.y, angle, scale))
+  let res = raw_getRotationMatrix2D(center.x, center.y, angle, scale)
+  expect_mat(res)
 }
 
 ///|
 /// cv2.getPerspectiveTransform(src, dst[, solveMethod]) -> retval
 pub fn getPerspectiveTransform(src : Mat, dst : Mat, solveMethod? : Int = DECOMP_LU) -> Mat raise CvError {
-  expect_mat(raw_getPerspectiveTransform(src, dst, solveMethod))
+  let res = raw_getPerspectiveTransform(src, dst, solveMethod)
+  expect_mat(res)
 }
 
 ///|
 /// cv2.moments(array[, binaryImage]) -> retval
 pub fn moments(array : Mat, binaryImage? : Bool = false) -> Moments raise CvError {
-  expect_moments(raw_moments(array, if binaryImage { 1 } else { 0 }))
+  let res = raw_moments(array, if binaryImage { 1 } else { 0 })
+  expect_moments(res)
+}
+
+///|
+/// cv2.minEnclosingCircle(points) -> center, radius
+pub fn minEnclosingCircle(points : Mat) -> (Point2f, Double) raise CvError {
+  let res = raw_minEnclosingCircle(points)
+  expect_point2f_float(res)
 }

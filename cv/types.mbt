@@ -114,3 +114,11 @@ pub(all) struct KeyPoint {
 ///|
 /// 输入 KeyPoint 列表的构建句柄（Array[KeyPoint] -> C++ vector<cv::KeyPoint>）。
 pub type KeyPointList
+
+///|
+/// 输入 Point 列表的构建句柄（Array[Point] -> C++ vector<cv::Point>）。
+pub type PointList
+
+///|
+/// 输入轮廓列表的构建句柄（Array[Array[Point]] -> C++ vector<vector<cv::Point>>）。
+pub type ContoursList

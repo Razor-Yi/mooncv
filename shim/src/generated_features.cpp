@@ -6,13 +6,14 @@
 
 extern "C" {
 
-int32_t mbcv_features_goodFeaturesToTrack(const mbcv_mat* image, int32_t maxCorners, double qualityLevel, double minDistance, mbcv_mat** out_corners, mbcv_error* err) {
+int32_t mbcv_features_goodFeaturesToTrack(const mbcv_mat* image, int32_t maxCorners, double qualityLevel, double minDistance, const mbcv_mat* mask, int32_t blockSize, int32_t useHarrisDetector, double k, mbcv_mat** out_corners, mbcv_error* err) {
   if (out_corners) *out_corners = nullptr;
   return mbcv_detail::guard(err, [&] {
     if (!out_corners) mbcv_detail::bad_arg("mbcv_features_goodFeaturesToTrack", "out_corners must not be NULL");
     if (!image) mbcv_detail::bad_arg("mbcv_features_goodFeaturesToTrack", "image must not be NULL");
+    if (!mask) mbcv_detail::bad_arg("mbcv_features_goodFeaturesToTrack", "mask must not be NULL");
     cv::Mat corners;
-    cv::goodFeaturesToTrack(image->m, corners, maxCorners, qualityLevel, minDistance);
+    cv::goodFeaturesToTrack(image->m, corners, maxCorners, qualityLevel, minDistance, mask->m, blockSize, (useHarrisDetector != 0), k);
     *out_corners = new mbcv_mat{std::move(corners)};
   });
 }

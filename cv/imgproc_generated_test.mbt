@@ -62,3 +62,21 @@ test "generated: cvtColor invalid code raises CvError" {
   }
   assert_true(failed)
 }
+
+///|
+test "generated imgproc: ellipse2Poly point array output" {
+  let center : @cv.Point = { x: 10, y: 10 }
+  let axes : @cv.Size = { width: 10, height: 5 }
+  let pts = try! @cv.ellipse2Poly(center, axes, 0, 0, 360, 90)
+  assert_true(pts.length() >= 4)
+  assert_eq(pts[0].x, 20)
+  assert_eq(pts[0].y, 10)
+}
+
+///|
+test "generated imgproc: getTextSize returns Size and baseline" {
+  let (sz, baseline) = try! @cv.getTextSize("Hello", @cv.FONT_HERSHEY_SIMPLEX, 1.0, 1)
+  assert_true(sz.width > 0)
+  assert_true(sz.height > 0)
+  assert_true(baseline >= 0)
+}

@@ -35,6 +35,10 @@ void mbcv_mbt_mat_release(void* mb_mat) {
   mbcv_mat_release(mbcv_mbt_mat_unwrap(mb_mat));
 }
 
+void* mbcv_mbt_mat_empty(void) {
+  return mbcv_mbt_mat_wrap(mbcv_mat_empty());
+}
+
 /* 可能失败的 Mat 操作：统一返回 RawResult。 */
 void* mbcv_mbt_core_mat_new(int32_t rows, int32_t cols, int32_t type) {
   mbt_result* r = mbt_result_new();

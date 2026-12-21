@@ -99,15 +99,26 @@ def _emit_shim_fn(entry: dict[str, Any], storage: str = "ptr") -> str:
     lines: list[str] = [f"int32_t {sym}({', '.join(params)}) {{"]
     for out in outputs:
         name = out["name"]
-        if out["kind"] == "ptr":
+        kind = out["kind"]
+        if kind == "ptr" or kind in ("mat", "mat_array", "keypoints", "points", "contours"):
             lines.append(f"  if (out_{name}) *out_{name} = nullptr;")
-        elif out["kind"] in ("mat", "keypoints"):
-            lines.append(f"  if (out_{name}) *out_{name} = nullptr;")
-        elif out["kind"] == "string":
+        elif kind in ("bytes", "string"):
             lines.append(f"  if (out_{name}_data) *out_{name}_data = nullptr;")
             lines.append(f"  if (out_{name}_len) *out_{name}_len = 0;")
-        elif out["kind"] in ("int", "bool"):
-            lines.append(f"  if (out_{name}) *out_{name} = 0;")
+        elif kind == "point":
+            lines.append(f"  if (out_{name}_x) *out_{name}_x = 0;")
+            lines.append(f"  if (out_{name}_y) *out_{name}_y = 0;")
+        elif kind == "size":
+            lines.append(f"  if (out_{name}_w) *out_{name}_w = 0;")
+            lines.append(f"  if (out_{name}_h) *out_{name}_h = 0;")
+        elif kind == "point2f":
+            lines.append(f"  if (out_{name}_x) *out_{name}_x = 0.0;")
+            lines.append(f"  if (out_{name}_y) *out_{name}_y = 0.0;")
+        elif kind == "rect":
+            for sfx in ("x", "y", "w", "h"):
+                lines.append(f"  if (out_{name}_{sfx}) *out_{name}_{sfx} = 0;")
+        elif kind == "moments":
+            pass
         else:
             lines.append(f"  if (out_{name}) *out_{name} = 0;")
     lines.append("  return mbcv_detail::guard(err, [&] {")
@@ -118,44 +129,83 @@ def _emit_shim_fn(entry: dict[str, Any], storage: str = "ptr") -> str:
             lines.append(f'    if (!self || !self->ptr) mbcv_detail::bad_arg("{sym}", "self must not be NULL");')
     for out in outputs:
         name = out["name"]
-        if out["kind"] == "string":
+        kind = out["kind"]
+        if kind in ("bytes", "string"):
             lines.append(f'    if (!out_{name}_data || !out_{name}_len) mbcv_detail::bad_arg("{sym}", "out_{name} pointers must not be NULL");')
+        elif kind == "point":
+            lines.append(f'    if (!out_{name}_x || !out_{name}_y) mbcv_detail::bad_arg("{sym}", "out_{name} pointers must not be NULL");')
+        elif kind == "size":
+            lines.append(f'    if (!out_{name}_w || !out_{name}_h) mbcv_detail::bad_arg("{sym}", "out_{name} pointers must not be NULL");')
+        elif kind == "point2f":
+            lines.append(f'    if (!out_{name}_x || !out_{name}_y) mbcv_detail::bad_arg("{sym}", "out_{name} pointers must not be NULL");')
+        elif kind == "rect":
+            lines.append(f'    if (!out_{name}_x || !out_{name}_y || !out_{name}_w || !out_{name}_h) mbcv_detail::bad_arg("{sym}", "out_{name} pointers must not be NULL");')
         else:
             lines.append(f'    if (!out_{name}) mbcv_detail::bad_arg("{sym}", "out_{name} must not be NULL");')
     for inp in inputs:
-        if inp["kind"] == "mat":
+        if inp["kind"] == "mat" or inp["kind"] in base.CONTAINER_BUILDERS:
             label = inp["label"]
             lines.append(f'    if (!{label}) mbcv_detail::bad_arg("{sym}", "{label} must not be NULL");')
         elif inp["kind"] == "string":
             label = inp["label"]
             lines.append(f'    if (!{label} && {label}_len != 0) mbcv_detail::bad_arg("{sym}", "{label} must not be NULL");')
             lines.append(f"    std::string {label}_s(reinterpret_cast<const char*>({label}), {label}_len);")
+
     for out in outputs:
         if out["source"] == "arg":
-            if out["kind"] == "mat":
-                lines.append(f"    cv::Mat {out['name']};")
-            elif out["kind"] == "keypoints":
-                if out.get("io"):
-                    src_in = next((i for i in inputs if i["name"] == out["name"]), None)
-                    if src_in is not None:
-                        lines.append(f"    std::vector<cv::KeyPoint> {out['name']} = {src_in['label']}->items;")
-                    else:
-                        lines.append(f"    std::vector<cv::KeyPoint> {out['name']};")
+            cname = out["name"]
+            kind = out["kind"]
+            if kind == "mat":
+                lines.append(f"    cv::Mat {cname};")
+            elif kind == "mat_array":
+                lines.append(f"    std::vector<cv::Mat> {cname};")
+            elif kind == "bytes":
+                lines.append(f"    std::vector<uchar> {cname};")
+            elif kind == "keypoints":
+                src_in = next((i for i in inputs if i["name"] == cname), None)
+                if out.get("io") and src_in is not None:
+                    lines.append(f"    std::vector<cv::KeyPoint> {cname} = {src_in['label']}->items;")
                 else:
-                    lines.append(f"    std::vector<cv::KeyPoint> {out['name']};")
-            elif out["kind"] == "double":
-                lines.append(f"    double {out['name']} = 0;")
-            elif out["kind"] == "float":
-                lines.append(f"    float {out['name']} = 0;")
-            elif out["kind"] == "int":
-                lines.append(f"    int {out['name']} = 0;")
+                    lines.append(f"    std::vector<cv::KeyPoint> {cname};")
+            elif kind == "points":
+                src_in = next((i for i in inputs if i["name"] == cname), None)
+                if out.get("io") and src_in is not None:
+                    lines.append(f"    std::vector<cv::Point> {cname} = {src_in['label']}->items;")
+                else:
+                    lines.append(f"    std::vector<cv::Point> {cname};")
+            elif kind == "contours":
+                src_in = next((i for i in inputs if i["name"] == cname), None)
+                if out.get("io") and src_in is not None:
+                    lines.append(f"    std::vector<std::vector<cv::Point>> {cname} = {src_in['label']}->items;")
+                else:
+                    lines.append(f"    std::vector<std::vector<cv::Point>> {cname};")
+            elif kind == "string":
+                lines.append(f"    std::string {cname};")
+            elif kind == "size":
+                lines.append(f"    cv::Size {cname};")
+            elif kind == "point":
+                lines.append(f"    cv::Point {cname};")
+            elif kind == "point2f":
+                lines.append(f"    cv::Point2f {cname};")
+            elif kind == "rect":
+                lines.append(f"    cv::Rect {cname};")
+            elif kind == "moments":
+                lines.append(f"    cv::Moments {cname};")
+            elif kind == "double":
+                lines.append(f"    double {cname} = 0;")
+            elif kind == "float":
+                lines.append(f"    float {cname} = 0;")
+            else:
+                lines.append(f"    int {cname} = 0;")
 
+    out_by_name = {o["name"]: o for o in outputs}
     call_args: list[str] = []
     for item in entry["cpp_call_order"]:
         if item["dir"] == "in":
             call_args.append(_cpp_in_expr(by_label[item["ref"]]))
         else:
-            call_args.append(item["ref"])
+            o = out_by_name[item["ref"]]
+            call_args.append(f"&{item['ref']}" if o["cpp_type"].endswith("*") else item["ref"])
     if is_ctor:
         lines.append(f"    auto* h = new mbcv_{cls}{{ cv::{cls}({', '.join(call_args)}) }};")
         for out in outputs:
@@ -190,21 +240,55 @@ def _emit_shim_fn(entry: dict[str, Any], storage: str = "ptr") -> str:
             lines.append(f"    *out_{name} = static_cast<void*>(h);")
         elif kind == "mat":
             lines.append(f"    *out_{name} = new mbcv_mat{{std::move({local})}};")
+        elif kind == "mat_array":
+            lines.append(f"    *out_{name} = mbcv_detail::make_mat_array(std::move({local}));")
         elif kind == "keypoints":
-            lines.append("    mbcv_keypoint_array* kp_arr = mbcv_keypoint_array_new();")
-            lines.append(f"    for (const auto& k : {local}) {{")
-            lines.append("      mbcv_keypoint_array_push(kp_arr, k.pt.x, k.pt.y, k.size, k.angle, k.response, k.octave, k.class_id);")
+            lines.append(f"    mbcv_keypoint_array* {name}_arr = mbcv_keypoint_array_new();")
+            lines.append(f"    for (const auto& {name}_kp : {local}) {{")
+            lines.append(f"      mbcv_keypoint_array_push({name}_arr, {name}_kp.pt.x, {name}_kp.pt.y, {name}_kp.size, {name}_kp.angle, {name}_kp.response, {name}_kp.octave, {name}_kp.class_id);")
             lines.append("    }")
-            lines.append(f"    *out_{name} = kp_arr;")
-        elif kind == "string":
+            lines.append(f"    *out_{name} = {name}_arr;")
+        elif kind == "points":
+            lines.append(f"    mbcv_point_array* {name}_arr = mbcv_point_array_new();")
+            lines.append(f"    for (const auto& {name}_pt : {local}) {{")
+            lines.append(f"      mbcv_point_array_push({name}_arr, {name}_pt.x, {name}_pt.y);")
+            lines.append("    }")
+            lines.append(f"    *out_{name} = {name}_arr;")
+        elif kind == "contours":
+            lines.append(f"    mbcv_contours_array* {name}_arr = mbcv_contours_array_new();")
+            lines.append(f"    for (const auto& {name}_contour : {local}) {{")
+            lines.append(f"      mbcv_contours_array_begin({name}_arr);")
+            lines.append(f"      for (const auto& {name}_pt : {name}_contour) {{")
+            lines.append(f"        mbcv_contours_array_push_point({name}_arr, {name}_pt.x, {name}_pt.y);")
+            lines.append("      }")
+            lines.append("    }")
+            lines.append(f"    *out_{name} = {name}_arr;")
+        elif kind in ("string", "bytes"):
             lines.append(f"    if (!{local}.empty()) {{")
             lines.append(f"      const size_t n = {local}.size();")
             lines.append("      uint8_t* b = static_cast<uint8_t*>(std::malloc(n));")
-            lines.append(f'      if (!b) mbcv_detail::bad_arg("{sym}", "out of memory for string output");')
+            lines.append(f'      if (!b) mbcv_detail::bad_arg("{sym}", "out of memory for {kind} output");')
             lines.append(f"      std::memcpy(b, {local}.data(), n);")
             lines.append(f"      *out_{name}_data = b;")
             lines.append(f"      *out_{name}_len = n;")
             lines.append("    }")
+        elif kind == "size":
+            lines.append(f"    *out_{name}_w = {local}.width;")
+            lines.append(f"    *out_{name}_h = {local}.height;")
+        elif kind == "point":
+            lines.append(f"    *out_{name}_x = {local}.x;")
+            lines.append(f"    *out_{name}_y = {local}.y;")
+        elif kind == "point2f":
+            lines.append(f"    *out_{name}_x = static_cast<double>({local}.x);")
+            lines.append(f"    *out_{name}_y = static_cast<double>({local}.y);")
+        elif kind == "rect":
+            lines.append(f"    *out_{name}_x = {local}.x;")
+            lines.append(f"    *out_{name}_y = {local}.y;")
+            lines.append(f"    *out_{name}_w = {local}.width;")
+            lines.append(f"    *out_{name}_h = {local}.height;")
+        elif kind == "moments":
+            for i, field in enumerate(base.MOMENTS_FIELDS):
+                lines.append(f"    out_{name}[{i}] = {local}.{field};")
         elif kind == "bool":
             lines.append(f"    *out_{name} = {local} ? 1 : 0;")
         elif kind == "float":
@@ -218,7 +302,6 @@ def _emit_shim_fn(entry: dict[str, Any], storage: str = "ptr") -> str:
     lines.append("  });")
     lines.append("}")
     return "\n".join(lines)
-
 
 def emit_class_shim(
     module: str,
@@ -278,11 +361,35 @@ def _emit_adapter_fn(entry: dict[str, Any]) -> str:
     lines: list[str] = [f"void* {sym}({sig_params}) {{", "  mbt_result* r = mbt_result_new();"]
     for out in outputs:
         name, kind = out["name"], out["kind"]
-        if kind in ("ptr", "mat", "keypoints"):
+        if kind == "ptr":
             lines.append(f"  void* out_{name} = NULL;")
-        elif kind == "string":
+        elif kind == "mat":
+            lines.append(f"  mbcv_mat* out_{name} = NULL;")
+        elif kind == "mat_array":
+            lines.append(f"  mbcv_mat_array* out_{name} = NULL;")
+        elif kind == "keypoints":
+            lines.append(f"  mbcv_keypoint_array* out_{name} = NULL;")
+        elif kind == "points":
+            lines.append(f"  mbcv_point_array* out_{name} = NULL;")
+        elif kind == "contours":
+            lines.append(f"  mbcv_contours_array* out_{name} = NULL;")
+        elif kind in ("bytes", "string"):
             lines.append(f"  uint8_t* out_{name}_data = NULL;")
             lines.append(f"  size_t out_{name}_len = 0;")
+        elif kind == "point":
+            lines.append(f"  int32_t out_{name}_x = 0;")
+            lines.append(f"  int32_t out_{name}_y = 0;")
+        elif kind == "size":
+            lines.append(f"  int32_t out_{name}_w = 0;")
+            lines.append(f"  int32_t out_{name}_h = 0;")
+        elif kind == "point2f":
+            lines.append(f"  double out_{name}_x = 0;")
+            lines.append(f"  double out_{name}_y = 0;")
+        elif kind == "rect":
+            for sfx in ("x", "y", "w", "h"):
+                lines.append(f"  int32_t out_{name}_{sfx} = 0;")
+        elif kind == "moments":
+            lines.append(f"  double out_{name}[24] = {{0}};")
         elif kind == "double":
             lines.append(f"  double out_{name} = 0;")
         elif kind == "float":
@@ -305,10 +412,21 @@ def _emit_adapter_fn(entry: dict[str, Any]) -> str:
         else:
             call_args += _adapter_call_arg(inp)
     for out in outputs:
-        if out["kind"] == "string":
-            call_args += [f"&out_{out['name']}_data", f"&out_{out['name']}_len"]
+        name, kind = out["name"], out["kind"]
+        if kind in ("bytes", "string"):
+            call_args += [f"&out_{name}_data", f"&out_{name}_len"]
+        elif kind == "point":
+            call_args += [f"&out_{name}_x", f"&out_{name}_y"]
+        elif kind == "size":
+            call_args += [f"&out_{name}_w", f"&out_{name}_h"]
+        elif kind == "point2f":
+            call_args += [f"&out_{name}_x", f"&out_{name}_y"]
+        elif kind == "rect":
+            call_args += [f"&out_{name}_{sfx}" for sfx in ("x", "y", "w", "h")]
+        elif kind == "moments":
+            call_args.append(f"out_{name}")
         else:
-            call_args.append(f"&out_{out['name']}")
+            call_args.append(f"&out_{name}")
     call_args.append("mbt_result_err(r)")
     lines.append(f"  int32_t rc = {shim}({', '.join(call_args)});")
     lines += free_lines
@@ -316,24 +434,63 @@ def _emit_adapter_fn(entry: dict[str, Any]) -> str:
     lines.append("    mbt_result_mark_failed(r);")
     lines.append("    return mbt_result_wrap(r);")
     lines.append("  }")
-    for slot, out in enumerate(outputs):
+    slot = 0
+    for out in outputs:
         name, kind = out["name"], out["kind"]
         if kind == "ptr":
             lines.append(f"  mbt_result_put_object(r, {slot}, out_{name}, mbcv_{entry['module']}_{cls}_delete);")
+            slot += 1
         elif kind == "mat":
             lines.append(f"  mbt_result_put_mat(r, {slot}, out_{name});")
+            slot += 1
+        elif kind == "mat_array":
+            lines.append(f"  mbt_result_put_mat_array(r, {slot}, out_{name});")
+            slot += 1
         elif kind == "keypoints":
             lines.append(f"  mbt_result_put_keypoint_array(r, {slot}, out_{name});")
+            slot += 1
+        elif kind == "points":
+            lines.append(f"  mbt_result_put_point_array(r, {slot}, out_{name});")
+            slot += 1
+        elif kind == "contours":
+            lines.append(f"  mbt_result_put_contours_array(r, {slot}, out_{name});")
+            slot += 1
+        elif kind == "bytes":
+            lines.append(f"  mbt_result_put_bytes(r, {slot}, out_{name}_data, out_{name}_len);")
+            slot += 1
         elif kind == "string":
             lines.append(f"  mbt_result_put_string(r, {slot}, (char*)out_{name}_data, out_{name}_len);")
+            slot += 1
         elif kind in ("double", "float"):
             lines.append(f"  mbt_result_put_f64(r, {slot}, (double)out_{name});")
-        else:
+            slot += 1
+        elif kind in ("int", "bool"):
             lines.append(f"  mbt_result_put_i64(r, {slot}, (int64_t)out_{name});")
+            slot += 1
+        elif kind == "point":
+            lines.append(f"  mbt_result_put_i64(r, {slot}, (int64_t)out_{name}_x);")
+            lines.append(f"  mbt_result_put_i64(r, {slot + 1}, (int64_t)out_{name}_y);")
+            slot += 2
+        elif kind == "size":
+            lines.append(f"  mbt_result_put_i64(r, {slot}, (int64_t)out_{name}_w);")
+            lines.append(f"  mbt_result_put_i64(r, {slot + 1}, (int64_t)out_{name}_h);")
+            slot += 2
+        elif kind == "point2f":
+            lines.append(f"  mbt_result_put_f64(r, {slot}, out_{name}_x);")
+            lines.append(f"  mbt_result_put_f64(r, {slot + 1}, out_{name}_y);")
+            slot += 2
+        elif kind == "rect":
+            for j, sfx in enumerate(("x", "y", "w", "h")):
+                lines.append(f"  mbt_result_put_i64(r, {slot + j}, (int64_t)out_{name}_{sfx});")
+            slot += 4
+        elif kind == "moments":
+            lines.append(f"  mbt_result_put_f64_array(r, {slot}, out_{name}, 24);")
+            slot += 1
+        else:
+            raise ValueError(f"unsupported class output kind {kind!r}")
     lines.append("  return mbt_result_wrap(r);")
     lines.append("}")
     return "\n".join(lines)
-
 
 def emit_class_adapter(
     module: str,
@@ -365,22 +522,16 @@ def _moon_params(entry: dict[str, Any]) -> tuple[list[str], list[str]]:
     params: list[str] = []
     call_args: list[str] = []
     for inp in entry["inputs"]:
-        label, mtype = inp["label"], inp["moon_type"]
-        if inp["required"]:
-            params.append(f"{label} : {mtype}")
-        else:
-            params.append(f"{label}? : {mtype} = {base._default_expr(inp['default'])}")
+        params.append(base.moon_param_decl(inp))
         call_args += _call_args(inp)
     return params, call_args
-
 
 def _borrow_names(entry: dict[str, Any], include_self: bool = False) -> list[str]:
     names: list[str] = ["self"] if include_self else []
     for inp in entry["inputs"]:
-        if inp["kind"] in ("mat", "string", "mat_array", "int_array", "float_array", "keypoints_array"):
+        if inp["kind"] in base.BORROW_KINDS:
             names.append(inp["label"])
     return names
-
 
 def _raw_param_str(entry: dict[str, Any]) -> str:
     items: list[str] = []
@@ -439,7 +590,10 @@ def emit_class_wrappers(
             lines.append("///|")
             lines.append(f"/// cv2.{f['py_prototype']}")
             lines.append(f"pub fn {mname}({', '.join(params)}) -> {cname} raise CvError {{")
-            lines.append(f"  expect_{cname}(raw_{mname}({', '.join(call_args)}))")
+            lines.extend(base.wrapper_prelude(f["inputs"]))
+            lines.append(f"  let res = raw_{mname}({', '.join(call_args)})")
+            lines.extend(base.wrapper_free(f["inputs"]))
+            lines.append(f"  expect_{cname}(res)")
             lines.append("}")
             lines.append("")
 
@@ -458,7 +612,10 @@ def emit_class_wrappers(
         lines.append("///|")
         lines.append(f"/// cv2.{ctor['py_prototype']}")
         lines.append(f"pub fn {cname}::{method}({', '.join(params)}) -> {cname} raise CvError {{")
-        lines.append(f"  expect_{cname}({raw_fn}({', '.join(call_args)}))")
+        lines.extend(base.wrapper_prelude(ctor["inputs"]))
+        lines.append(f"  let res = {raw_fn}({', '.join(call_args)})")
+        lines.extend(base.wrapper_free(ctor["inputs"]))
+        lines.append(f"  expect_{cname}(res)")
         lines.append("}")
         lines.append("")
 
@@ -481,24 +638,14 @@ def emit_class_wrappers(
         lines.append(f"/// cv2.{m['py_prototype']}")
         all_params = ", ".join([f"self : {cname}"] + params)
         call = ", ".join(["self"] + call_args)
-        has_lists = any(inp["kind"] in ("keypoints_array", "mat_array", "int_array", "float_array") for inp in m["inputs"])
         lines.append(f"pub fn {cname}::{method}({all_params}) -> {m['moon_return']} raise CvError {{")
-        if not has_lists:
-            lines.append(f"  {m['helper']}({raw_fn}({call}))")
-        else:
-            builders = {"keypoints_array": ("build_keypoint_list", "free_keypoint_list"), "mat_array": ("build_mat_list", "free_mat_list"), "int_array": ("build_int_list", "free_int_list"), "float_array": ("build_float_list", "free_float_list")}
-            for inp in m["inputs"]:
-                if inp["kind"] in builders:
-                    lines.append(f"  let {inp['label']}_list = {builders[inp['kind']][0]}({inp['label']})")
-            lines.append(f"  let res = {raw_fn}({call})")
-            for inp in m["inputs"]:
-                if inp["kind"] in builders:
-                    lines.append(f"  {builders[inp['kind']][1]}({inp['label']}_list)")
-            lines.append(f"  {m['helper']}(res)")
+        lines.extend(base.wrapper_prelude(m["inputs"]))
+        lines.append(f"  let res = {raw_fn}({call})")
+        lines.extend(base.wrapper_free(m["inputs"]))
+        lines.append(f"  {m['helper']}(res)")
         lines.append("}")
         lines.append("")
     Path(out_path).write_text("\n".join(lines), encoding="utf-8")
-
 
 def api_mapping_section(
     classes: list[dict[str, Any]],

@@ -47,11 +47,11 @@ int32_t mbcv_features_ORB_detectAndCompute(const mbcv_ORB* self, const mbcv_mat*
     std::vector<cv::KeyPoint> keypoints;
     cv::Mat descriptors;
     self->ptr->detectAndCompute(image->m, mask->m, keypoints, descriptors, (useProvidedKeypoints != 0));
-    mbcv_keypoint_array* kp_arr = mbcv_keypoint_array_new();
-    for (const auto& k : keypoints) {
-      mbcv_keypoint_array_push(kp_arr, k.pt.x, k.pt.y, k.size, k.angle, k.response, k.octave, k.class_id);
+    mbcv_keypoint_array* keypoints_arr = mbcv_keypoint_array_new();
+    for (const auto& keypoints_kp : keypoints) {
+      mbcv_keypoint_array_push(keypoints_arr, keypoints_kp.pt.x, keypoints_kp.pt.y, keypoints_kp.size, keypoints_kp.angle, keypoints_kp.response, keypoints_kp.octave, keypoints_kp.class_id);
     }
-    *out_keypoints = kp_arr;
+    *out_keypoints = keypoints_arr;
     *out_descriptors = new mbcv_mat{std::move(descriptors)};
   });
 }
@@ -64,14 +64,15 @@ int32_t mbcv_features_ORB_compute(const mbcv_ORB* self, const mbcv_mat* image, c
     if (!out_keypoints) mbcv_detail::bad_arg("mbcv_features_ORB_compute", "out_keypoints must not be NULL");
     if (!out_descriptors) mbcv_detail::bad_arg("mbcv_features_ORB_compute", "out_descriptors must not be NULL");
     if (!image) mbcv_detail::bad_arg("mbcv_features_ORB_compute", "image must not be NULL");
+    if (!keypoints_in) mbcv_detail::bad_arg("mbcv_features_ORB_compute", "keypoints_in must not be NULL");
     std::vector<cv::KeyPoint> keypoints = keypoints_in->items;
     cv::Mat descriptors;
     self->ptr->compute(image->m, keypoints, descriptors);
-    mbcv_keypoint_array* kp_arr = mbcv_keypoint_array_new();
-    for (const auto& k : keypoints) {
-      mbcv_keypoint_array_push(kp_arr, k.pt.x, k.pt.y, k.size, k.angle, k.response, k.octave, k.class_id);
+    mbcv_keypoint_array* keypoints_arr = mbcv_keypoint_array_new();
+    for (const auto& keypoints_kp : keypoints) {
+      mbcv_keypoint_array_push(keypoints_arr, keypoints_kp.pt.x, keypoints_kp.pt.y, keypoints_kp.size, keypoints_kp.angle, keypoints_kp.response, keypoints_kp.octave, keypoints_kp.class_id);
     }
-    *out_keypoints = kp_arr;
+    *out_keypoints = keypoints_arr;
     *out_descriptors = new mbcv_mat{std::move(descriptors)};
   });
 }
@@ -242,11 +243,11 @@ int32_t mbcv_features_SIFT_detectAndCompute(const mbcv_SIFT* self, const mbcv_ma
     std::vector<cv::KeyPoint> keypoints;
     cv::Mat descriptors;
     self->ptr->detectAndCompute(image->m, mask->m, keypoints, descriptors, (useProvidedKeypoints != 0));
-    mbcv_keypoint_array* kp_arr = mbcv_keypoint_array_new();
-    for (const auto& k : keypoints) {
-      mbcv_keypoint_array_push(kp_arr, k.pt.x, k.pt.y, k.size, k.angle, k.response, k.octave, k.class_id);
+    mbcv_keypoint_array* keypoints_arr = mbcv_keypoint_array_new();
+    for (const auto& keypoints_kp : keypoints) {
+      mbcv_keypoint_array_push(keypoints_arr, keypoints_kp.pt.x, keypoints_kp.pt.y, keypoints_kp.size, keypoints_kp.angle, keypoints_kp.response, keypoints_kp.octave, keypoints_kp.class_id);
     }
-    *out_keypoints = kp_arr;
+    *out_keypoints = keypoints_arr;
     *out_descriptors = new mbcv_mat{std::move(descriptors)};
   });
 }
@@ -259,14 +260,15 @@ int32_t mbcv_features_SIFT_compute(const mbcv_SIFT* self, const mbcv_mat* image,
     if (!out_keypoints) mbcv_detail::bad_arg("mbcv_features_SIFT_compute", "out_keypoints must not be NULL");
     if (!out_descriptors) mbcv_detail::bad_arg("mbcv_features_SIFT_compute", "out_descriptors must not be NULL");
     if (!image) mbcv_detail::bad_arg("mbcv_features_SIFT_compute", "image must not be NULL");
+    if (!keypoints_in) mbcv_detail::bad_arg("mbcv_features_SIFT_compute", "keypoints_in must not be NULL");
     std::vector<cv::KeyPoint> keypoints = keypoints_in->items;
     cv::Mat descriptors;
     self->ptr->compute(image->m, keypoints, descriptors);
-    mbcv_keypoint_array* kp_arr = mbcv_keypoint_array_new();
-    for (const auto& k : keypoints) {
-      mbcv_keypoint_array_push(kp_arr, k.pt.x, k.pt.y, k.size, k.angle, k.response, k.octave, k.class_id);
+    mbcv_keypoint_array* keypoints_arr = mbcv_keypoint_array_new();
+    for (const auto& keypoints_kp : keypoints) {
+      mbcv_keypoint_array_push(keypoints_arr, keypoints_kp.pt.x, keypoints_kp.pt.y, keypoints_kp.size, keypoints_kp.angle, keypoints_kp.response, keypoints_kp.octave, keypoints_kp.class_id);
     }
-    *out_keypoints = kp_arr;
+    *out_keypoints = keypoints_arr;
     *out_descriptors = new mbcv_mat{std::move(descriptors)};
   });
 }

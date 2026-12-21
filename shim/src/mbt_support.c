@@ -335,6 +335,63 @@ mbcv_keypoint_array* mbcv_mbt_keypoint_list_unwrap(void* mb_list) {
   return ((mbt_kp_list_obj*)mb_list)->handle;
 }
 
+typedef struct mbt_point_list_obj { mbcv_point_array* handle; } mbt_point_list_obj;
+static void mbt_point_list_finalizer(void* obj) {
+  mbt_point_list_obj* p = (mbt_point_list_obj*)obj;
+  if (p && p->handle) { mbcv_point_array_delete(p->handle); p->handle = NULL; }
+}
+void* mbcv_mbt_point_list_new(void) {
+  mbt_point_list_obj* obj = (mbt_point_list_obj*)mbt_ext_alloc(mbt_point_list_finalizer, sizeof(mbt_point_list_obj));
+  if (!obj) return NULL;
+  obj->handle = mbcv_point_array_new();
+  return (void*)obj;
+}
+void mbcv_mbt_point_list_push(void* mb_list, int32_t x, int32_t y) {
+  if (!mb_list) return;
+  mbt_point_list_obj* p = (mbt_point_list_obj*)mb_list;
+  if (p->handle) mbcv_point_array_push(p->handle, x, y);
+}
+void mbcv_mbt_point_list_delete(void* mb_list) {
+  if (!mb_list) return;
+  mbt_point_list_obj* p = (mbt_point_list_obj*)mb_list;
+  if (p->handle) { mbcv_point_array_delete(p->handle); p->handle = NULL; }
+}
+mbcv_point_array* mbcv_mbt_point_list_unwrap(void* mb_list) {
+  if (!mb_list) return NULL;
+  return ((mbt_point_list_obj*)mb_list)->handle;
+}
+
+typedef struct mbt_contours_list_obj { mbcv_contours_array* handle; } mbt_contours_list_obj;
+static void mbt_contours_list_finalizer(void* obj) {
+  mbt_contours_list_obj* p = (mbt_contours_list_obj*)obj;
+  if (p && p->handle) { mbcv_contours_array_delete(p->handle); p->handle = NULL; }
+}
+void* mbcv_mbt_contours_list_new(void) {
+  mbt_contours_list_obj* obj = (mbt_contours_list_obj*)mbt_ext_alloc(mbt_contours_list_finalizer, sizeof(mbt_contours_list_obj));
+  if (!obj) return NULL;
+  obj->handle = mbcv_contours_array_new();
+  return (void*)obj;
+}
+void mbcv_mbt_contours_list_begin(void* mb_list) {
+  if (!mb_list) return;
+  mbt_contours_list_obj* p = (mbt_contours_list_obj*)mb_list;
+  if (p->handle) mbcv_contours_array_begin(p->handle);
+}
+void mbcv_mbt_contours_list_push_point(void* mb_list, int32_t x, int32_t y) {
+  if (!mb_list) return;
+  mbt_contours_list_obj* p = (mbt_contours_list_obj*)mb_list;
+  if (p->handle) mbcv_contours_array_push_point(p->handle, x, y);
+}
+void mbcv_mbt_contours_list_delete(void* mb_list) {
+  if (!mb_list) return;
+  mbt_contours_list_obj* p = (mbt_contours_list_obj*)mb_list;
+  if (p->handle) { mbcv_contours_array_delete(p->handle); p->handle = NULL; }
+}
+mbcv_contours_array* mbcv_mbt_contours_list_unwrap(void* mb_list) {
+  if (!mb_list) return NULL;
+  return ((mbt_contours_list_obj*)mb_list)->handle;
+}
+
 /* ---------- 调用信封（RawResult） ---------- */
 
 typedef union mbt_payload {
@@ -413,6 +470,12 @@ static void mbt_slot_release(mbt_slot* s) {
       break;
     case MBT_KIND_KEYPOINT_ARRAY:
       if (s->as.ptr) mbcv_keypoint_array_delete((mbcv_keypoint_array*)s->as.ptr);
+      break;
+    case MBT_KIND_POINT_ARRAY:
+      if (s->as.ptr) mbcv_point_array_delete((mbcv_point_array*)s->as.ptr);
+      break;
+    case MBT_KIND_CONTOURS_ARRAY:
+      if (s->as.ptr) mbcv_contours_array_delete((mbcv_contours_array*)s->as.ptr);
       break;
     case MBT_KIND_OBJECT: {
       mbt_obj_ref* o = (mbt_obj_ref*)s->as.ptr;
@@ -543,6 +606,50 @@ double mbcv_mbt_result_keypoint_field(void* mb_res, int32_t slot, int32_t index,
     case 5: return (double)octave;
     default: return (double)class_id;
   }
+}
+
+void mbt_result_put_point_array(mbt_result* r, int32_t slot, mbcv_point_array* arr) {
+  if (!r || slot < 0 || slot >= MBT_MAX_SLOTS) return;
+  mbt_slot_release(&r->slots[slot]);
+  r->slots[slot].kind = MBT_KIND_POINT_ARRAY;
+  r->slots[slot].as.ptr = arr;
+  r->slots[slot].len = mbcv_point_array_len(arr);
+}
+
+void mbt_result_put_contours_array(mbt_result* r, int32_t slot, mbcv_contours_array* arr) {
+  if (!r || slot < 0 || slot >= MBT_MAX_SLOTS) return;
+  mbt_slot_release(&r->slots[slot]);
+  r->slots[slot].kind = MBT_KIND_CONTOURS_ARRAY;
+  r->slots[slot].as.ptr = arr;
+  r->slots[slot].len = mbcv_contours_array_len(arr);
+}
+
+int32_t mbcv_mbt_result_point_field(void* mb_res, int32_t slot, int32_t index, int32_t field) {
+  mbt_result* r = mbt_res_get(mb_res);
+  if (!r || slot < 0 || slot >= MBT_MAX_SLOTS || index < 0) return 0;
+  mbt_slot* s = &r->slots[slot];
+  if (s->kind != MBT_KIND_POINT_ARRAY || !s->as.ptr) return 0;
+  int32_t x = 0, y = 0;
+  mbcv_point_array_get((const mbcv_point_array*)s->as.ptr, (size_t)index, &x, &y);
+  return field == 0 ? x : y;
+}
+
+int32_t mbcv_mbt_result_contour_len(void* mb_res, int32_t slot, int32_t contour) {
+  mbt_result* r = mbt_res_get(mb_res);
+  if (!r || slot < 0 || slot >= MBT_MAX_SLOTS || contour < 0) return 0;
+  mbt_slot* s = &r->slots[slot];
+  if (s->kind != MBT_KIND_CONTOURS_ARRAY || !s->as.ptr) return 0;
+  return (int32_t)mbcv_contours_array_contour_len((const mbcv_contours_array*)s->as.ptr, (size_t)contour);
+}
+
+int32_t mbcv_mbt_result_contour_point_field(void* mb_res, int32_t slot, int32_t contour, int32_t index, int32_t field) {
+  mbt_result* r = mbt_res_get(mb_res);
+  if (!r || slot < 0 || slot >= MBT_MAX_SLOTS || contour < 0 || index < 0) return 0;
+  mbt_slot* s = &r->slots[slot];
+  if (s->kind != MBT_KIND_CONTOURS_ARRAY || !s->as.ptr) return 0;
+  int32_t x = 0, y = 0;
+  mbcv_contours_array_get((const mbcv_contours_array*)s->as.ptr, (size_t)contour, (size_t)index, &x, &y);
+  return field == 0 ? x : y;
 }
 
 void mbt_result_put_f64_array(mbt_result* r, int32_t slot, const double* values, size_t count) {

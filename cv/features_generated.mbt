@@ -2,6 +2,11 @@
 
 ///|
 /// cv2.goodFeaturesToTrack(image, maxCorners, qualityLevel, minDistance[, corners[, mask[, blockSize[, useHarrisDetector[, k]]]]]) -> corners
-pub fn goodFeaturesToTrack(image : Mat, maxCorners : Int, qualityLevel : Double, minDistance : Double) -> Mat raise CvError {
-  expect_mat(raw_goodFeaturesToTrack(image, maxCorners, qualityLevel, minDistance))
+pub fn goodFeaturesToTrack(image : Mat, maxCorners : Int, qualityLevel : Double, minDistance : Double, mask? : Mat, blockSize? : Int = 3, useHarrisDetector? : Bool = false, k? : Double = 0.04) -> Mat raise CvError {
+  let mask_arg = match mask {
+    Some(m) => m
+    None => empty_mat()
+  }
+  let res = raw_goodFeaturesToTrack(image, maxCorners, qualityLevel, minDistance, mask_arg, blockSize, if useHarrisDetector { 1 } else { 0 }, k)
+  expect_mat(res)
 }

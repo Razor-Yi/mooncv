@@ -3,7 +3,8 @@
 ///|
 /// cv2.imread(filename[, flags]) -> retval
 pub fn imread(filename : String, flags? : Int = IMREAD_COLOR_BGR) -> Mat raise CvError {
-  expect_mat(raw_imread(filename, flags))
+  let res = raw_imread(filename, flags)
+  expect_mat(res)
 }
 
 ///|
@@ -27,5 +28,6 @@ pub fn imencode(ext : String, img : Mat, params? : Array[Int] = []) -> Bytes rai
 ///|
 /// cv2.imdecode(buf, flags) -> retval
 pub fn imdecode(buf : Mat, flags : Int) -> Mat raise CvError {
-  expect_mat(raw_imdecode(buf, flags))
+  let res = raw_imdecode(buf, flags)
+  expect_mat(res)
 }

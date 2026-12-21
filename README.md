@@ -5,25 +5,26 @@ MoonBit 封装 OpenCV 5.1 的工程：**函数/类/常量名对齐 `cv2`，调�
 - 仓库：`git@github.com:Razor-Yi/mooncv.git`（`master`）
 - 本地路径：`E:\Study\cv2`
 - 当前状态（2026-12-21，本机验证）：
-  - `moon test --target native`：**32/32 通过**
+  - `moon test --target native`：**38/38 通过**
   - `mbcv_smoke.exe`：**通过**（`mbcv smoke OK`）
   - 与 Python `opencv-python 5.1.0.95` 的自动像素对照 `tests/parity.py`：**5/5 通过**
   - `codegen/generate.py --check`：**generated files are up to date**（幂等）
-  - 生成器产出：**39 个模块级函数**（5 个模块）+ **4 个类（3 个工厂 + 3 个构造 + 45 个方法）** + **1893 个常量**
+  - 生成器产出：**43 个模块级函数**（6 个模块）+ **4 个类（3 个工厂 + 3 个构造 + 46 个方法）** + **1893 个常量**
 
 ---
 
 ## 功能覆盖
 
-### 模块级函数（39 个，自动生成）
+### 模块级函数（43 个，自动生成）
 
 | 模块 | 数量 | 函数 |
 |---|---|---|
-| `imgproc` | 23 | `cvtColor`、`resize`、`gaussianBlur`、`blur`、`medianBlur`、`bilateralFilter`、`threshold`、`adaptiveThreshold`、`canny`、`sobel`、`laplacian`、`dilate`、`erode`、`morphologyEx`、`getStructuringElement`、`equalizeHist`、`warpAffine`、`warpPerspective`、`filter2D`、`remap`、`matchTemplate`、`findContours`、`calcHist` |
+| `imgproc` | 25 | `cvtColor`、`resize`、`gaussianBlur`、`blur`、`medianBlur`、`bilateralFilter`、`threshold`、`adaptiveThreshold`、`canny`、`sobel`、`laplacian`、`dilate`、`erode`、`morphologyEx`、`getStructuringElement`、`equalizeHist`、`warpAffine`、`warpPerspective`、`filter2D`、`remap`、`matchTemplate`、`findContours`、`calcHist`、`ellipse2Poly`、`getTextSize` |
 | `core` | 5 | `convertScaleAbs`、`copyMakeBorder`、`split`、`merge`、`minMaxLoc` |
-| `geometry` | 6 | `boundingRect`、`contourArea`、`arcLength`、`getRotationMatrix2D`、`getPerspectiveTransform`、`moments` |
+| `geometry` | 7 | `boundingRect`、`contourArea`、`arcLength`、`getRotationMatrix2D`、`getPerspectiveTransform`、`moments`、`minEnclosingCircle` |
 | `imgcodecs` | 4 | `imread`、`imwrite`、`imencode`、`imdecode` |
 | `features` | 1 | `goodFeaturesToTrack` |
+| `highgui` | 1 | `currentUIFramework`（模块级 `String` 返回值通路示例） |
 
 完整 cv2 ↔ MoonBit 签名对照见自动生成的 [docs/api_mapping.md](docs/api_mapping.md)（`codegen/generate.py` 每次运行都会刷新）。
 
@@ -33,7 +34,7 @@ MoonBit 封装 OpenCV 5.1 的工程：**函数/类/常量名对齐 `cv2`，调�
 
 自动生成（`codegen/emit_classes.py` + `allowlist.toml` 的 `[classes.X]`）：
 
-- `CLAHE`（`imgproc`）：工厂 `createCLAHE(clipLimit? : Double = 40.0) -> CLAHE`；方法 `apply(src) -> Mat`、`setClipLimit`/`getClipLimit`、`setTilesGridSize(Size)`、`setBitShift`/`getBitShift`
+- `CLAHE`（`imgproc`）：工厂 `createCLAHE(clipLimit? : Double = 40.0) -> CLAHE`；方法 `apply(src) -> Mat`、`setClipLimit`/`getClipLimit`、`setTilesGridSize(Size)`/`getTilesGridSize() -> Size`、`setBitShift`/`getBitShift`
 - `ORB`（`features`）：工厂 `orb_create(nfeatures? = 500, scaleFactor? = 1.2, nlevels? = 8, edgeThreshold? = 31, firstLevel? = 0, wTA_K? = 2) -> ORB`；方法 `detectAndCompute(image, mask, useProvidedKeypoints?) -> (Array[KeyPoint], Mat)`、`compute(image, keypoints_in) -> (Array[KeyPoint], Mat)`、`getDefaultName() -> String` + 16 个 getter/setter
 - `SIFT`（`features`）：工厂 `sift_create(nfeatures? = 0, nOctaveLayers? = 3, contrastThreshold? : Double = 0.04, edgeThreshold? : Double = 10.0, sigma? : Double = 1.6, enable_precise_upscale? : Bool = false) -> SIFT`；方法 `detectAndCompute(image, mask, useProvidedKeypoints?) -> (Array[KeyPoint], Mat)`、`compute(image, keypoints_in) -> (Array[KeyPoint], Mat)`、`getDefaultName() -> String` + 10 个 getter/setter
 - `VideoCapture`（`videoio`）：构造函数 `VideoCapture::new()`、`VideoCapture::new_from_file(filename, apiPreference?)`、`VideoCapture::new_from_index(index, apiPreference?)`（`[classes.VideoCapture] constructors = { new = 0, new_from_file = 1, new_from_index = 3 }` 对应 gen2 构造变体序号）；方法 `open(filename, apiPreference?) -> Bool`、`isOpened() -> Bool`、`read() -> (Bool, Mat)`、`grab() -> Bool`、`get(propId) -> Double`、`set(propId, value) -> Bool`、`release() -> Unit`
@@ -44,12 +45,14 @@ MoonBit 封装 OpenCV 5.1 的工程：**函数/类/常量名对齐 `cv2`，调�
 - 构造类（VideoCapture）：`struct mbcv_<Class> { cv::Class obj; }`，构造函数 shim 直接 `new mbcv_<Class>{ cv::VideoCapture(args...) }`，方法调用 `self->obj.method(...)`
 - 方法首参隐式 `self`（raw shim/适配器首参，MoonBit 生成 `Type::method(self, ...)`）；`vector_KeyPoint` 输入/输出映射为 `Array[KeyPoint]`（输入经 `KeyPointList`/`build_keypoint_list`，输出槽 `MBT_KIND_KEYPOINT_ARRAY`，C++ 侧用 `mbcv_keypoint_array_new/push`）；`String` 返回值经 `MBT_KIND_STRING` 槽 + `expect_string` 返回；**InputOutputArray 的 `vector_KeyPoint` 参数（`compute` 的 `keypoints`）按输入+输出处理，MoonBit 标签为 `keypoints_in`**
 - 基类方法（如 `Feature2D::detectAndCompute`）在 `extract.py` 中按继承链合并进具体类；工厂名 `X_create` → `x_create`（`ORB_create` → `orb_create`、`SIFT_create` → `sift_create`）
+- **工厂自动发现与命名**：`allowlist.toml` 的 `[classes.X]` 省略 `factory`（或写 `factory = "auto"`）时，`normalize_classes()` 自动扫描返回 `Ptr<X>` 的命名空间函数，优先匹配 `X_create` / `createX`；CLAHE/ORB/SIFT 当前均走自动发现
 
 ### 类型与容器支持
 
 - **输入类型**：`Mat`、`Int`、`Double`、`Float`、`Bool`、`Size`、`Point`、`Point2f`、`Scalar`、`String`（UTF-8 传递）、`AlgorithmHint`
-- **输出槽**：`Mat`、`Double`、`Int`、`Bool`、`Point`（2 个 I64 槽）、`Rect`（4 个 I64 槽）、`Moments`（24 个 double 的 `F64_ARRAY` 槽）、`Bytes`、`String`（UTF-8 槽）、`MAT_ARRAY`、`KEYPOINT_ARRAY`（`vector<KeyPoint>` → `Array[KeyPoint]`）、`OBJECT`（类句柄）
-- **输入容器**：`Array[Mat]`（`merge` 等）、`Array[Int]`（`imwrite`/`imencode` 的 `params`、`calcHist` 的 `channels`/`histSize`）、`Array[Float]`（`calcHist` 的 `ranges`）、`Array[KeyPoint]`（`Feature2D::compute`，`KeyPointList`）
+- **可选 Mat 的 None 语义**：头文件默认值为 `Mat()` / `Mat{}` / `noArray()` 的可选 Mat 参数生成 MoonBit 可选参数（如 `minMaxLoc(src, mask? : Mat)`、`matchTemplate(..., mask? : Mat)`）；省略该参数或传 None 时内部传入空 Mat 句柄，传 `mask=mat` 时走真实掩码
+- **输出槽**：`Mat`、`Double`、`Float`、`Int`、`Bool`、`Point`（2 个 I64 槽）、`Size`（2 个 I64 槽）、`Point2f`（2 个 F64 槽）、`Rect`（4 个 I64 槽）、`Moments`（24 个 double 的 `F64_ARRAY` 槽）、`Bytes`、`String`（UTF-8 槽）、`MAT_ARRAY`、`KEYPOINT_ARRAY`（`vector<KeyPoint>` → `Array[KeyPoint]`）、`POINT_ARRAY`（`vector<Point>` → `Array[Point]`）、`CONTOURS_ARRAY`（`vector<vector<Point>>` → `Array[Array[Point]]`）、`OBJECT`（类句柄）
+- **输入容器**：`Array[Mat]`（`merge` 等）、`Array[Int]`（`imwrite`/`imencode` 的 `params`、`calcHist` 的 `channels`/`histSize`）、`Array[Float]`（`calcHist` 的 `ranges`）、`Array[KeyPoint]`（`Feature2D::compute`，`KeyPointList`）、`Array[Point]`（`PointList`）、`Array[Array[Point]]`（`ContoursList`）；模块级 emitter 与类 emitter 共用同一套输出/输入流程（含 `String`、`Array[KeyPoint]`、新容器与可选 Mat）
 - **零拷贝视图**：`Mat::from_bytes_view(rows, cols, typ, data : Bytes)` 直接引用 MoonBit `Bytes` 内存，`moonbit_incref` 保持源缓冲存活，`release()`/finalizer 时 `moonbit_decref`（`Mat` 应作为只读输入）
 - **错误模型**：统一 `raise CvError(code, message, func)`；`cv::Exception` 在 shim 边界内转成 `mbcv_error`，绝不跨 C ABI
 - **提前释放**：`Mat::release()` 可提前释放；类句柄由外部对象 finalizer 回收
@@ -130,7 +133,7 @@ E:\Study\cv2\
 ├─ cv/                                   # MoonBit 包 `cv`（导入为 @cv）
 │  ├─ types.mbt / ffi.mbt / sys.mbt      # 手写核心：类型、guard helpers、extern 声明
 │  ├─ mat.mbt
-│  └─ *_test.mbt                         # 测试（32 个）
+│  └─ *_test.mbt / *_wbtest.mbt          # 测试（38 个）
 ├─ tests/parity.py                       # 自动像素对照脚本
 └─ scripts/build_native.ps1 / .cmd       # 一键构建/测试脚本
 ```
@@ -141,8 +144,8 @@ E:\Study\cv2\
 
 1. **抽取（`extract.py`）**：从 OpenCV 源码 `modules/python/src2` 导入 `hdr_parser.py`/`gen2.py`，解析 `hdr_parser.opencv_hdr_list`（额外显式解析 `geometry/include/opencv2/geometry/2d.hpp`，它被 `geometry.hpp` include 但不在默认列表里），得到函数/类/重载/参数/默认值与 Python 可见名；常量值用 `.venv` 里 `cv2` 解析。输出 `codegen/out/raw_ir.json`。
 2. **归一化（`normalize.py`）**：
-   - 模块函数：读取 `allowlist.toml` 与 `overrides.toml`；丢弃 UMat 变体与不支持的类型/返回形状；丢弃 `dst` 类输出入参并按 Python 顺序放回返回值；可选参数转带标签可选参数；遇到复合默认值（`Point(-1,-1)`、`Scalar()`、`Mat()` 等）则停止暴露该参数及之后的参数（由 C++ 默认值补齐，记录在 `skipped_optional`）；
-   - 类/工厂/构造：`normalize_classes()` 读取 `[classes.X]` 的 `factory` + `methods` + `constructors`（`{ 名称 = gen2 构造变体序号 }`），支持 `Ptr<Class>` 工厂、隐式 `self` 绑定方法、`vector_KeyPoint` 输出；`extract.py` 按继承链合并基类方法（如 `Feature2D::detectAndCompute`）。
+   - 模块函数：读取 `allowlist.toml` 与 `overrides.toml`；丢弃 UMat 变体与不支持的类型/返回形状；丢弃 `dst` 类输出入参并按 Python 顺序放回返回值；可选参数转带标签可选参数；`Mat()`/`Mat{}`/`noArray()` 默认值映射为可选 Mat 的 None 语义（空 Mat）；遇到其他复合默认值（`Point(-1,-1)`、`Scalar()` 等）则停止暴露该参数及之后的参数（由 C++ 默认值补齐，记录在 `skipped_optional`）；
+   - 类/工厂/构造：`normalize_classes()` 读取 `[classes.X]` 的 `factory`（可省略/`auto`，自动发现返回 `Ptr<X>` 的工厂函数）+ `methods` + `constructors`（`{ 名称 = gen2 构造变体序号 }`），支持 `Ptr<Class>` 工厂、隐式 `self` 绑定方法、`vector_KeyPoint` / `vector_Point` / `vector_vector_Point` 输入输出、`Size`/`Point2f` 输出与隐式 `self` 绑定方法；`extract.py` 按继承链合并基类方法（如 `Feature2D::detectAndCompute`）。
 3. **发射**：
    - `emit.py`：`shim/src/generated_<module>.cpp`（raw C ABI）、`shim/src/generated_mbt_<module>.c`（适配器）、`cv/sys_generated.mbt`、`cv/<module>_generated.mbt`、`cv/constants_generated.mbt`、`docs/api_mapping.md`；
    - `emit_classes.py`：`shim/src/generated_classes_<module>.cpp`、`shim/src/generated_mbt_classes_<module>.c`、`cv/classes_<module>_generated.mbt`（Ptr 工厂类用 `ptr` 存储，构造类用 `obj` 值存储），并追加 `docs/api_mapping.md` 的类/工厂/构造表。
@@ -180,19 +183,21 @@ E:\Study\cv2\
 
 ---
 
-## 测试清单（共 32 个）
+## 测试清单（共 38 个）
 
 - `cv/imgcodecs_test.mbt`：`Mat` 基础、`imread`/`imwrite` 往返、中文路径、20 次重复往返、错误路径、非法长度/类型
-- `cv/imgproc_generated_test.mbt`：`cvtColor`/`threshold`/`resize`/`gaussianBlur`/`canny`/`dilate`/`blur` 与错误路径
-- `cv/core_generated_test.mbt`：`convertScaleAbs`、`copyMakeBorder`
+- `cv/imgproc_generated_test.mbt`：`cvtColor`/`threshold`/`resize`/`gaussianBlur`/`canny`/`dilate`/`blur`、错误路径、`ellipse2Poly` 点数组输出、`getTextSize` 的 `(Size, Int)` 输出
+- `cv/core_generated_test.mbt`：`convertScaleAbs`、`copyMakeBorder`、`minMaxLoc` 可选 Mat 掩码（省略 / 显式 `mask=mask` 传 `Mat`）
 - `cv/container_generated_test.mbt`：`split`、`findContours`
 - `cv/input_generated_test.mbt`：`merge`、`imencode`/`imwrite` 的 `params`、`getRotationMatrix2D`
-- `cv/geometry_generated_test.mbt`：`boundingRect`、`contourArea`、`arcLength`
+- `cv/geometry_generated_test.mbt`：`boundingRect`、`contourArea`、`arcLength`、`minMaxLoc`、`minEnclosingCircle`（`Point2f` + `Double` 输出）
 - `cv/moments_perspective_test.mbt`：`moments`、`getPerspectiveTransform`
 - `cv/calc_hist_test.mbt`：`calcHist` 容器输入
-- `cv/classes_generated_test.mbt`：自动生成的 `CLAHE` 与 `ORB` 工厂/方法
+- `cv/classes_generated_test.mbt`：自动生成的 `CLAHE`（含 `getTilesGridSize() -> Size`）与 `ORB` 工厂/方法
 - `cv/features_test.mbt`：自动生成的 `SIFT` 工厂 `sift_create` + `detectAndCompute` + `compute` + `getDefaultName`（KeyPoint 输入/输出 + 描述子）
 - `cv/videoio_test.mbt`：自动生成的 `VideoCapture` 构造（`new`/`new_from_file`）与方法（`open`/`isOpened`/`read`/`release`）
+- `cv/highgui_generated_test.mbt`：模块级 `String` 输出 `currentUIFramework()`
+- `cv/containers_wbtest.mbt`：白盒验证 `PointList`/`ContoursList` 构建释放句柄与 `empty_mat()`
 - `cv/zerocopy_test.mbt`：`Mat::from_bytes_view` 源缓冲保活与释放
 - `cv/parity_export_test.mbt`：导出 `_parity_*.png` 供 `tests/parity.py` 对照（脚本结束时清理）
 
@@ -202,6 +207,7 @@ E:\Study\cv2\
 
 - **跨 CRT STL 归属已规避**：`mbcv.lib` 以 `/MT` 构建、OpenCV 官方 DLL 以 `/MD` 构建。`imwrite`/`imencode` 不再让 OpenCV 以 `/MD` 扩容 `std::vector<uchar>` 再由 shim `/MT` 析构，而是统一在 `shim/src/imgcodecs.cpp` 内经 ASCII 临时文件调用 `cv::imwrite`（编码与缓冲全部在 OpenCV DLL 内完成），再用 shim 自己的 CRT 文件流读回字节（`imencode` 输出用 `malloc` 复制给 C ABI；`imwrite` 用宽路径 `std::ofstream` 写入目标）。`imread` 用 `Mat` 头引用 shim 自己的文件缓冲后调用 `cv::imdecode`。非空 `params` 仍以只读 `const std::vector<int>&` 传入（OpenCV 不接管所有权）。
 - **类/工厂已全部接入 codegen**：`CLAHE`、`ORB`、`SIFT`（`Ptr<Class>` 工厂）、`VideoCapture`（构造重载 + 值存储）均为自动生成；不再有手写的类协议文件。仅 `shim/src/features.cpp` 保留 `KeyPoint` 数组容器辅助函数。
-- **尚未支持 / 可继续扩展**：`Feature2D::detect`（仅返回 KeyPoint 的独立方法，可按同套 `keypoints` 槽加入 allowlist）、`ORB::setScoreType` 等枚举类型 setter（`ORB_ScoreType` 未映射）、其他复杂容器（如 `vector<Point2f>` 输入、`std::map`）；更多类/模块可在 `allowlist.toml` 扩充并在 `overrides.toml` 调整。`vector<KeyPoint>` 输入与 `String` 返回值已支持。
+- **生成器通用能力已补齐**：模块与类两套 emitter 均支持 `Size`/`Point2f` 输出、`vector<Point>` 与 `vector<vector<Point>>` 输入输出容器、可选 Mat 的 `None` 语义、`String` 与 `vector<KeyPoint>` 输出及类工厂自动发现/命名。当前 `vector<vector<Point>>` 尚无 allowlist 中的 OpenCV 5 函数暴露，但 C ABI 容器、信封槽、MoonBit 构建句柄与两套 emitter 分支均已实现并通过 `mbcv_smoke`/白盒测试覆盖基础路径。
+- **尚未支持 / 可继续扩展**：`Feature2D::detect`（仅返回 KeyPoint 的独立方法，可按同套 `keypoints` 槽加入 allowlist）、`ORB::setScoreType` 等枚举类型 setter（`ORB_ScoreType` 未映射）、其他复杂容器（如 `vector<Point2f>` 输入、`std::map`）；更多类/模块可在 `allowlist.toml` 扩充并在 `overrides.toml` 调整。
 - 仅支持 MoonBit native（Windows MSVC x64）；Wasm/JS 未支持。`.venv` 的 `uv python install 3.12` 曾因本机 aliyun 镜像 404 失败，当前使用 uv 托管 CPython 3.15.3（opencv-python 5.1.0.95 有 wheel）。
 

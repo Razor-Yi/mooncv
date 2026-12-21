@@ -55,6 +55,9 @@ extern "C" fn raw_mat_is_empty(m : Mat) -> Int = "mbcv_mbt_mat_is_empty"
 #borrow(m)
 extern "C" fn raw_mat_release(m : Mat) -> Unit = "mbcv_mbt_mat_release"
 
+///|
+extern "C" fn raw_mat_empty() -> Mat = "mbcv_mbt_mat_empty"
+
 // ---------- RawResult 访问器 ----------
 
 ///|
@@ -104,6 +107,18 @@ extern "C" fn raw_result_len(res : RawResult, slot : Int) -> Int = "mbcv_mbt_res
 ///|
 #borrow(res)
 extern "C" fn raw_result_array_take(res : RawResult, slot : Int, index : Int) -> Mat = "mbcv_mbt_result_array_take"
+
+///|
+#borrow(res)
+extern "C" fn raw_result_point_field(res : RawResult, slot : Int, index : Int, field : Int) -> Int = "mbcv_mbt_result_point_field"
+
+///|
+#borrow(res)
+extern "C" fn raw_result_contour_len(res : RawResult, slot : Int, contour : Int) -> Int = "mbcv_mbt_result_contour_len"
+
+///|
+#borrow(res)
+extern "C" fn raw_result_contour_point_field(res : RawResult, slot : Int, contour : Int, index : Int, field : Int) -> Int = "mbcv_mbt_result_contour_point_field"
 
 ///|
 #borrow(res)
@@ -162,3 +177,29 @@ extern "C" fn raw_keypoint_list_push(list : KeyPointList, x : Double, y : Double
 ///|
 #borrow(list)
 extern "C" fn raw_keypoint_list_delete(list : KeyPointList) -> Unit = "mbcv_mbt_keypoint_list_delete"
+
+///|
+extern "C" fn raw_point_list_new() -> PointList = "mbcv_mbt_point_list_new"
+
+///|
+#borrow(list)
+extern "C" fn raw_point_list_push(list : PointList, x : Int, y : Int) -> Unit = "mbcv_mbt_point_list_push"
+
+///|
+#borrow(list)
+extern "C" fn raw_point_list_delete(list : PointList) -> Unit = "mbcv_mbt_point_list_delete"
+
+///|
+extern "C" fn raw_contours_list_new() -> ContoursList = "mbcv_mbt_contours_list_new"
+
+///|
+#borrow(list)
+extern "C" fn raw_contours_list_begin(list : ContoursList) -> Unit = "mbcv_mbt_contours_list_begin"
+
+///|
+#borrow(list)
+extern "C" fn raw_contours_list_push_point(list : ContoursList, x : Int, y : Int) -> Unit = "mbcv_mbt_contours_list_push_point"
+
+///|
+#borrow(list)
+extern "C" fn raw_contours_list_delete(list : ContoursList) -> Unit = "mbcv_mbt_contours_list_delete"

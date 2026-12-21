@@ -23,6 +23,8 @@ typedef struct mbcv_error {
 
 void mbcv_error_free(mbcv_error* err);
 void mbcv_mat_delete(mbcv_mat* mat);
+/* 创建空 Mat 句柄（用于可选 Mat 参数的 None 语义）。 */
+mbcv_mat* mbcv_mat_empty(void);
 
 /* Mat 数组容器（用于 vector<Mat> 输入/输出，如 split / findContours / merge） */
 typedef struct mbcv_mat_array mbcv_mat_array;
@@ -47,6 +49,24 @@ typedef struct mbcv_float_array mbcv_float_array;
 mbcv_float_array* mbcv_float_array_new(void);
 void mbcv_float_array_push(mbcv_float_array* arr, float value);
 void mbcv_float_array_delete(mbcv_float_array* arr);
+
+/* Point 数组容器（vector<Point> 输入/输出） */
+typedef struct mbcv_point_array mbcv_point_array;
+mbcv_point_array* mbcv_point_array_new(void);
+void mbcv_point_array_push(mbcv_point_array* arr, int32_t x, int32_t y);
+size_t mbcv_point_array_len(const mbcv_point_array* arr);
+void mbcv_point_array_get(const mbcv_point_array* arr, size_t index, int32_t* out_x, int32_t* out_y);
+void mbcv_point_array_delete(mbcv_point_array* arr);
+
+/* 轮廓数组容器（vector<vector<Point>> 输入/输出） */
+typedef struct mbcv_contours_array mbcv_contours_array;
+mbcv_contours_array* mbcv_contours_array_new(void);
+void mbcv_contours_array_begin(mbcv_contours_array* arr);
+void mbcv_contours_array_push_point(mbcv_contours_array* arr, int32_t x, int32_t y);
+size_t mbcv_contours_array_len(const mbcv_contours_array* arr);
+size_t mbcv_contours_array_contour_len(const mbcv_contours_array* arr, size_t contour);
+void mbcv_contours_array_get(const mbcv_contours_array* arr, size_t contour, size_t index, int32_t* out_x, int32_t* out_y);
+void mbcv_contours_array_delete(mbcv_contours_array* arr);
 
 /* 查询类接口不失败；空句柄防御性返回 0 */
 int32_t mbcv_mat_rows(const mbcv_mat* mat);

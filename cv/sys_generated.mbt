@@ -81,8 +81,8 @@ extern "C" fn raw_filter2D(src : Mat, ddepth : Int, kernel : Mat) -> RawResult =
 extern "C" fn raw_remap(src : Mat, map1 : Mat, map2 : Mat, interpolation : Int, borderMode : Int) -> RawResult = "mbcv_mbt_imgproc_remap"
 
 ///|
-#borrow(image, templ)
-extern "C" fn raw_matchTemplate(image : Mat, templ : Mat, method_ : Int) -> RawResult = "mbcv_mbt_imgproc_matchTemplate"
+#borrow(image, templ, mask)
+extern "C" fn raw_matchTemplate(image : Mat, templ : Mat, method_ : Int, mask : Mat) -> RawResult = "mbcv_mbt_imgproc_matchTemplate"
 
 ///|
 #borrow(image)
@@ -91,6 +91,13 @@ extern "C" fn raw_findContours(image : Mat, mode : Int, method_ : Int) -> RawRes
 ///|
 #borrow(images, channels, mask, histSize, ranges)
 extern "C" fn raw_calcHist(images : MatList, channels : IntList, mask : Mat, histSize : IntList, ranges : FloatList, accumulate : Int) -> RawResult = "mbcv_mbt_imgproc_calcHist"
+
+///|
+extern "C" fn raw_ellipse2Poly(center_x : Int, center_y : Int, axes_w : Int, axes_h : Int, angle : Int, arcStart : Int, arcEnd : Int, delta : Int) -> RawResult = "mbcv_mbt_imgproc_ellipse2Poly"
+
+///|
+#borrow(text)
+extern "C" fn raw_getTextSize(text : String, fontFace : Int, fontScale : Double, thickness : Int) -> RawResult = "mbcv_mbt_imgproc_getTextSize"
 
 ///|
 #borrow(src)
@@ -105,16 +112,16 @@ extern "C" fn raw_copyMakeBorder(src : Mat, top : Int, bottom : Int, left : Int,
 extern "C" fn raw_split(m : Mat) -> RawResult = "mbcv_mbt_core_split"
 
 ///|
-#borrow(src)
-extern "C" fn raw_minMaxLoc(src : Mat) -> RawResult = "mbcv_mbt_core_minMaxLoc"
+#borrow(src, mask)
+extern "C" fn raw_minMaxLoc(src : Mat, mask : Mat) -> RawResult = "mbcv_mbt_core_minMaxLoc"
 
 ///|
 #borrow(mv)
 extern "C" fn raw_merge(mv : MatList) -> RawResult = "mbcv_mbt_core_merge"
 
 ///|
-#borrow(image)
-extern "C" fn raw_goodFeaturesToTrack(image : Mat, maxCorners : Int, qualityLevel : Double, minDistance : Double) -> RawResult = "mbcv_mbt_features_goodFeaturesToTrack"
+#borrow(image, mask)
+extern "C" fn raw_goodFeaturesToTrack(image : Mat, maxCorners : Int, qualityLevel : Double, minDistance : Double, mask : Mat, blockSize : Int, useHarrisDetector : Int, k : Double) -> RawResult = "mbcv_mbt_features_goodFeaturesToTrack"
 
 ///|
 #borrow(filename)
@@ -154,3 +161,10 @@ extern "C" fn raw_getPerspectiveTransform(src : Mat, dst : Mat, solveMethod : In
 ///|
 #borrow(array)
 extern "C" fn raw_moments(array : Mat, binaryImage : Int) -> RawResult = "mbcv_mbt_geometry_moments"
+
+///|
+#borrow(points)
+extern "C" fn raw_minEnclosingCircle(points : Mat) -> RawResult = "mbcv_mbt_geometry_minEnclosingCircle"
+
+///|
+extern "C" fn raw_currentUIFramework() -> RawResult = "mbcv_mbt_highgui_currentUIFramework"

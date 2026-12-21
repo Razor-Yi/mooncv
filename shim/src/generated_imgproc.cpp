@@ -235,14 +235,15 @@ int32_t mbcv_imgproc_remap(const mbcv_mat* src, const mbcv_mat* map1, const mbcv
   });
 }
 
-int32_t mbcv_imgproc_matchTemplate(const mbcv_mat* image, const mbcv_mat* templ, int32_t method_, mbcv_mat** out_result, mbcv_error* err) {
+int32_t mbcv_imgproc_matchTemplate(const mbcv_mat* image, const mbcv_mat* templ, int32_t method_, const mbcv_mat* mask, mbcv_mat** out_result, mbcv_error* err) {
   if (out_result) *out_result = nullptr;
   return mbcv_detail::guard(err, [&] {
     if (!out_result) mbcv_detail::bad_arg("mbcv_imgproc_matchTemplate", "out_result must not be NULL");
     if (!image) mbcv_detail::bad_arg("mbcv_imgproc_matchTemplate", "image must not be NULL");
     if (!templ) mbcv_detail::bad_arg("mbcv_imgproc_matchTemplate", "templ must not be NULL");
+    if (!mask) mbcv_detail::bad_arg("mbcv_imgproc_matchTemplate", "mask must not be NULL");
     cv::Mat result;
-    cv::matchTemplate(image->m, templ->m, result, method_);
+    cv::matchTemplate(image->m, templ->m, result, method_, mask->m);
     *out_result = new mbcv_mat{std::move(result)};
   });
 }
@@ -274,6 +275,37 @@ int32_t mbcv_imgproc_calcHist(const mbcv_mat_array* images, const mbcv_int_array
     cv::Mat hist;
     cv::calcHist(images->items, channels->items, mask->m, hist, histSize->items, ranges->items, (accumulate != 0));
     *out_hist = new mbcv_mat{std::move(hist)};
+  });
+}
+
+int32_t mbcv_imgproc_ellipse2Poly(int32_t center_x, int32_t center_y, int32_t axes_w, int32_t axes_h, int32_t angle, int32_t arcStart, int32_t arcEnd, int32_t delta, mbcv_point_array** out_pts, mbcv_error* err) {
+  if (out_pts) *out_pts = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_pts) mbcv_detail::bad_arg("mbcv_imgproc_ellipse2Poly", "out_pts must not be NULL");
+    std::vector<cv::Point> pts;
+    cv::ellipse2Poly(cv::Point(center_x, center_y), cv::Size(axes_w, axes_h), angle, arcStart, arcEnd, delta, pts);
+    mbcv_point_array* pts_arr = mbcv_point_array_new();
+    for (const auto& pts_pt : pts) {
+      mbcv_point_array_push(pts_arr, pts_pt.x, pts_pt.y);
+    }
+    *out_pts = pts_arr;
+  });
+}
+
+int32_t mbcv_imgproc_getTextSize(const uint8_t* text, size_t text_len, int32_t fontFace, double fontScale, int32_t thickness, int32_t* out_retval_w, int32_t* out_retval_h, int32_t* out_baseLine, mbcv_error* err) {
+  if (out_retval_w) *out_retval_w = 0;
+  if (out_retval_h) *out_retval_h = 0;
+  if (out_baseLine) *out_baseLine = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_retval_w || !out_retval_h) mbcv_detail::bad_arg("mbcv_imgproc_getTextSize", "out_retval pointers must not be NULL");
+    if (!out_baseLine) mbcv_detail::bad_arg("mbcv_imgproc_getTextSize", "out_baseLine must not be NULL");
+    if (!text && text_len != 0) mbcv_detail::bad_arg("mbcv_imgproc_getTextSize", "text must not be NULL");
+    std::string text_s(reinterpret_cast<const char*>(text), text_len);
+    int baseLine = 0;
+    cv::Size retval = cv::getTextSize(text_s, fontFace, fontScale, thickness, &baseLine);
+    *out_retval_w = retval.width;
+    *out_retval_h = retval.height;
+    *out_baseLine = static_cast<int32_t>(baseLine);
   });
 }
 

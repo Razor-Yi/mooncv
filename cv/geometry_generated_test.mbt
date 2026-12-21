@@ -31,3 +31,13 @@ test "generated core: minMaxLoc returns (minVal, maxVal, minLoc, maxLoc)" {
   assert_eq(maxloc.x, 0)
   assert_eq(maxloc.y, 1)
 }
+
+///|
+test "generated geometry: minEnclosingCircle returns Point2f and Double" {
+  let data : Bytes = b"\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x20\x41\x00\x00\x00\x00"
+  let pts = try! @cv.Mat::from_bytes(2, 1, @cv.CV_32FC2, data)
+  let (center, radius) = try! @cv.minEnclosingCircle(pts)
+  assert_true(center.x > 4.99 && center.x < 5.01)
+  assert_true(center.y > -0.01 && center.y < 0.01)
+  assert_true(radius > 4.99 && radius < 5.01)
+}

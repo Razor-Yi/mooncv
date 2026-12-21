@@ -41,7 +41,7 @@ void* mbcv_mbt_core_split(void* mb_m) {
   return mbt_result_wrap(r);
 }
 
-void* mbcv_mbt_core_minMaxLoc(void* mb_src) {
+void* mbcv_mbt_core_minMaxLoc(void* mb_src, void* mb_mask) {
   mbt_result* r = mbt_result_new();
   double out_minVal = 0;
   double out_maxVal = 0;
@@ -49,7 +49,7 @@ void* mbcv_mbt_core_minMaxLoc(void* mb_src) {
   int32_t out_minLoc_y = 0;
   int32_t out_maxLoc_x = 0;
   int32_t out_maxLoc_y = 0;
-  int32_t rc = mbcv_core_minMaxLoc(mbcv_mbt_mat_unwrap(mb_src), &out_minVal, &out_maxVal, &out_minLoc_x, &out_minLoc_y, &out_maxLoc_x, &out_maxLoc_y, mbt_result_err(r));
+  int32_t rc = mbcv_core_minMaxLoc(mbcv_mbt_mat_unwrap(mb_src), mbcv_mbt_mat_unwrap(mb_mask), &out_minVal, &out_maxVal, &out_minLoc_x, &out_minLoc_y, &out_maxLoc_x, &out_maxLoc_y, mbt_result_err(r));
   if (rc != 0) {
     mbt_result_mark_failed(r);
     return mbt_result_wrap(r);

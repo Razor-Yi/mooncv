@@ -4,9 +4,10 @@ Rules (M1):
 - Only module-level functions from the allowlist.
 - Variants must use supported input/output types (Mat + scalar/Size/Point/Scalar).
 - OutputArray `dst`-like parameters are dropped from inputs and returned in Python order.
-- Optional parameters are exposed as labelled optional arguments; if an optional parameter
-  has an unsupported type or a non-scalar default (e.g. Point(-1,-1), Scalar(), Mat()),
-  exposure stops before it and remaining optional arguments are left to C++ defaults.
+- Optional parameters are exposed as labelled optional arguments; `Mat()` / `Mat{}` /
+  `noArray()` defaults map to MoonBit optional-Mat None semantics (empty Mat), while an
+  unsupported type or other non-scalar default (e.g. Point(-1,-1), Scalar()) stops exposure
+  before it and remaining optional arguments are left to C++ defaults.
 - Parameter label `type` is renamed to `typ` (MoonBit keyword) and other keyword conflicts
   get a trailing underscore.
 """
@@ -38,6 +39,8 @@ INPUT_TYPES: dict[str, tuple[str, str]] = {
     "vector_int": ("int_array", "Array[Int]"),
     "vector_KeyPoint": ("keypoints_array", "Array[KeyPoint]"),
     "vector_float": ("float_array", "Array[Float]"),
+    "vector_Point": ("point_array", "Array[Point]"),
+    "vector_vector_Point": ("contours_array", "Array[Array[Point]]"),
     "AlgorithmHint": ("int", "Int"),
 }
 
@@ -51,6 +54,11 @@ RETTYPE_TYPES: dict[str, tuple[str, str]] = {
     "Point": ("point", "Point"),
     "Moments": ("moments", "Moments"),
     "String": ("string", "String"),
+    "std::string": ("string", "String"),
+    "Size": ("size", "Size"),
+    "Point2f": ("point2f", "Point2f"),
+    "vector_Point": ("points", "Array[Point]"),
+    "vector_vector_Point": ("contours", "Array[Array[Point]]"),
 }
 
 OUTPUT_ARG_TYPES: dict[str, tuple[str, str]] = {
@@ -63,6 +71,12 @@ OUTPUT_ARG_TYPES: dict[str, tuple[str, str]] = {
     "int*": ("int", "Int"),
     "Point*": ("point", "Point"),
     "Rect*": ("rect", "Rect"),
+    "Point2f*": ("point2f", "Point2f"),
+    "Point2f": ("point2f", "Point2f"),
+    "Size*": ("size", "Size"),
+    "vector_Point": ("points", "Array[Point]"),
+    "vector_vector_Point": ("contours", "Array[Array[Point]]"),
+    "float": ("float", "Float"),
 }
 
 # Functions whose bool return value means success/failure rather than a result value.
@@ -86,6 +100,12 @@ RETURN_SHAPES: dict[tuple[str, ...], tuple[str, str]] = {
     ("keypoints", "mat"): ("(Array[KeyPoint], Mat)", "expect_keypoints_mat"),
     ("rect",): ("Rect", "expect_rect"),
     ("point",): ("Point", "expect_point"),
+    ("size",): ("Size", "expect_size"),
+    ("size", "int"): ("(Size, Int)", "expect_size_int"),
+    ("point2f",): ("Point2f", "expect_point2f"),
+    ("point2f", "float"): ("(Point2f, Double)", "expect_point2f_float"),
+    ("points",): ("Array[Point]", "expect_points"),
+    ("contours",): ("Array[Array[Point]]", "expect_contours"),
     ("double", "double", "point", "point"): ("(Double, Double, Point, Point)", "expect_minmax"),
     ("moments",): ("Moments", "expect_moments"),
 }
@@ -144,6 +164,8 @@ def _parse_default(
     raw = (arg.get("defval") or "").strip()
     if not raw:
         return None
+    if kind == "mat" and raw in ("Mat()", "Mat{}", "cv::Mat()", "noArray()", "cv::noArray()"):
+        return {"kind": "none"}
     if kind == "int_array":
         if raw in ("std::vector<int>()", "std::vector<int>{}", "std::vector<int>", "{}", "vector<int>()"):
             return {"kind": "literal", "value": "[]"}
@@ -505,6 +527,21 @@ def normalize_classes(
             unsupported.append({"module": "classes", "function": cname, "reasons": ["class not found in parsed headers"]})
             continue
         fact_name = cfg.get("factory")
+        if isinstance(fact_name, str) and fact_name.lower() == "auto":
+            fact_name = None
+        auto_found = False
+        if not fact_name:
+            candidates: list[str] = []
+            for fn_name, fvs in raw.get("functions", {}).items():
+                if any(v.get("rettype") == f"Ptr<{cname}>" for v in fvs):
+                    if fn_name not in candidates:
+                        candidates.append(fn_name)
+            if candidates:
+                pref = [fn_name for fn_name in candidates if fn_name.lower() == cname.lower() + "_create"]
+                pref += [fn_name for fn_name in candidates if fn_name.lower() == "create" + cname.lower()]
+                pref += [fn_name for fn_name in candidates if fn_name.lower().endswith("_create")]
+                fact_name = (pref or sorted(candidates))[0]
+                auto_found = True
         fact_variants = raw.get("functions", {}).get(fact_name, []) if fact_name else []
         module = meta.get("source_module") or "unknown"
         if module == "unknown" and fact_variants:
@@ -576,6 +613,6 @@ def normalize_classes(
             constructor_entries.append(e)
         storage = "value" if constructor_entries and not any(c["name"] == cname for c in classes_out) else "ptr"
         has_ctors = any(e["owner_class"] == cname for e in constructor_entries)
-        classes_out.append({"name": cname, "module": module, "has_factory": factory_entry is not None, "storage": "value" if has_ctors else "ptr"})
+        classes_out.append({"name": cname, "module": module, "factory": fact_name, "factory_auto": auto_found, "has_factory": factory_entry is not None, "storage": "value" if has_ctors else "ptr"})
 
     return classes_out, factories, method_entries, constructor_entries, unsupported

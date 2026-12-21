@@ -28,7 +28,8 @@ extern "C" fn raw_VideoCapture_new() -> RawResult = "mbcv_mbt_videoio_VideoCaptu
 ///|
 /// cv2.VideoCapture() -> <VideoCapture object>
 pub fn VideoCapture::new() -> VideoCapture raise CvError {
-  expect_VideoCapture(raw_VideoCapture_new())
+  let res = raw_VideoCapture_new()
+  expect_VideoCapture(res)
 }
 
 ///|
@@ -38,7 +39,8 @@ extern "C" fn raw_VideoCapture_new_from_file(filename : String, apiPreference : 
 ///|
 /// cv2.VideoCapture(filename[, apiPreference]) -> <VideoCapture object>
 pub fn VideoCapture::new_from_file(filename : String, apiPreference? : Int = CAP_ANY) -> VideoCapture raise CvError {
-  expect_VideoCapture(raw_VideoCapture_new_from_file(filename, apiPreference))
+  let res = raw_VideoCapture_new_from_file(filename, apiPreference)
+  expect_VideoCapture(res)
 }
 
 ///|
@@ -47,7 +49,8 @@ extern "C" fn raw_VideoCapture_new_from_index(index : Int, apiPreference : Int) 
 ///|
 /// cv2.VideoCapture(index[, apiPreference]) -> <VideoCapture object>
 pub fn VideoCapture::new_from_index(index : Int, apiPreference? : Int = CAP_ANY) -> VideoCapture raise CvError {
-  expect_VideoCapture(raw_VideoCapture_new_from_index(index, apiPreference))
+  let res = raw_VideoCapture_new_from_index(index, apiPreference)
+  expect_VideoCapture(res)
 }
 
 ///|
@@ -57,7 +60,8 @@ extern "C" fn raw_VideoCapture_open(self : VideoCapture, filename : String, apiP
 ///|
 /// cv2.open(filename[, apiPreference]) -> retval
 pub fn VideoCapture::open(self : VideoCapture, filename : String, apiPreference? : Int = CAP_ANY) -> Bool raise CvError {
-  expect_bool(raw_VideoCapture_open(self, filename, apiPreference))
+  let res = raw_VideoCapture_open(self, filename, apiPreference)
+  expect_bool(res)
 }
 
 ///|
@@ -67,7 +71,8 @@ extern "C" fn raw_VideoCapture_isOpened(self : VideoCapture) -> RawResult = "mbc
 ///|
 /// cv2.isOpened() -> retval
 pub fn VideoCapture::isOpened(self : VideoCapture) -> Bool raise CvError {
-  expect_bool(raw_VideoCapture_isOpened(self))
+  let res = raw_VideoCapture_isOpened(self)
+  expect_bool(res)
 }
 
 ///|
@@ -77,7 +82,8 @@ extern "C" fn raw_VideoCapture_release(self : VideoCapture) -> RawResult = "mbcv
 ///|
 /// cv2.release() -> None
 pub fn VideoCapture::release(self : VideoCapture) -> Unit raise CvError {
-  expect_unit(raw_VideoCapture_release(self))
+  let res = raw_VideoCapture_release(self)
+  expect_unit(res)
 }
 
 ///|
@@ -87,7 +93,8 @@ extern "C" fn raw_VideoCapture_read(self : VideoCapture) -> RawResult = "mbcv_mb
 ///|
 /// cv2.read([, image]) -> retval, image
 pub fn VideoCapture::read(self : VideoCapture) -> (Bool, Mat) raise CvError {
-  expect_bool_mat(raw_VideoCapture_read(self))
+  let res = raw_VideoCapture_read(self)
+  expect_bool_mat(res)
 }
 
 ///|
@@ -97,7 +104,8 @@ extern "C" fn raw_VideoCapture_grab(self : VideoCapture) -> RawResult = "mbcv_mb
 ///|
 /// cv2.grab() -> retval
 pub fn VideoCapture::grab(self : VideoCapture) -> Bool raise CvError {
-  expect_bool(raw_VideoCapture_grab(self))
+  let res = raw_VideoCapture_grab(self)
+  expect_bool(res)
 }
 
 ///|
@@ -107,7 +115,8 @@ extern "C" fn raw_VideoCapture_get(self : VideoCapture, propId : Int) -> RawResu
 ///|
 /// cv2.get(propId) -> retval
 pub fn VideoCapture::get(self : VideoCapture, propId : Int) -> Double raise CvError {
-  expect_f64(raw_VideoCapture_get(self, propId))
+  let res = raw_VideoCapture_get(self, propId)
+  expect_f64(res)
 }
 
 ///|
@@ -117,5 +126,6 @@ extern "C" fn raw_VideoCapture_set(self : VideoCapture, propId : Int, value : Do
 ///|
 /// cv2.set(propId, value) -> retval
 pub fn VideoCapture::set(self : VideoCapture, propId : Int, value : Double) -> Bool raise CvError {
-  expect_bool(raw_VideoCapture_set(self, propId, value))
+  let res = raw_VideoCapture_set(self, propId, value)
+  expect_bool(res)
 }

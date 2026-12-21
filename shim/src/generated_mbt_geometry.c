@@ -82,3 +82,19 @@ void* mbcv_mbt_geometry_moments(void* mb_array, int32_t binaryImage) {
   mbt_result_put_f64_array(r, 0, out_retval, 24);
   return mbt_result_wrap(r);
 }
+
+void* mbcv_mbt_geometry_minEnclosingCircle(void* mb_points) {
+  mbt_result* r = mbt_result_new();
+  double out_center_x = 0;
+  double out_center_y = 0;
+  float out_radius = 0;
+  int32_t rc = mbcv_geometry_minEnclosingCircle(mbcv_mbt_mat_unwrap(mb_points), &out_center_x, &out_center_y, &out_radius, mbt_result_err(r));
+  if (rc != 0) {
+    mbt_result_mark_failed(r);
+    return mbt_result_wrap(r);
+  }
+  mbt_result_put_f64(r, 0, out_center_x);
+  mbt_result_put_f64(r, 1, out_center_y);
+  mbt_result_put_f64(r, 2, (double)out_radius);
+  return mbt_result_wrap(r);
+}

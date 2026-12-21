@@ -57,6 +57,18 @@ int32_t mbcv_imgproc_CLAHE_setTilesGridSize(const mbcv_CLAHE* self, int32_t tile
   });
 }
 
+int32_t mbcv_imgproc_CLAHE_getTilesGridSize(const mbcv_CLAHE* self, int32_t* out_retval_w, int32_t* out_retval_h, mbcv_error* err) {
+  if (out_retval_w) *out_retval_w = 0;
+  if (out_retval_h) *out_retval_h = 0;
+  return mbcv_detail::guard(err, [&] {
+    if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_imgproc_CLAHE_getTilesGridSize", "self must not be NULL");
+    if (!out_retval_w || !out_retval_h) mbcv_detail::bad_arg("mbcv_imgproc_CLAHE_getTilesGridSize", "out_retval pointers must not be NULL");
+    cv::Size retval = self->ptr->getTilesGridSize();
+    *out_retval_w = retval.width;
+    *out_retval_h = retval.height;
+  });
+}
+
 int32_t mbcv_imgproc_CLAHE_setBitShift(const mbcv_CLAHE* self, int32_t bitShift, mbcv_error* err) {
   return mbcv_detail::guard(err, [&] {
     if (!self || !self->ptr) mbcv_detail::bad_arg("mbcv_imgproc_CLAHE_setBitShift", "self must not be NULL");

@@ -38,6 +38,14 @@ struct mbcv_keypoint_array {
   std::vector<cv::KeyPoint> items;
 };
 
+struct mbcv_point_array {
+  std::vector<cv::Point> items;
+};
+
+struct mbcv_contours_array {
+  std::vector<std::vector<cv::Point>> items;
+};
+
 namespace mbcv_detail {
 
 inline char* dup_cstr(const char* s) {

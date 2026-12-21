@@ -62,6 +62,12 @@ const KIND_F64_ARRAY : Int = 7
 const KIND_KEYPOINT_ARRAY : Int = 8
 
 ///|
+const KIND_POINT_ARRAY : Int = 10
+
+///|
+const KIND_CONTOURS_ARRAY : Int = 11
+
+///|
 const KIND_MAT_ARRAY : Int = 2
 
 ///|
@@ -442,4 +448,154 @@ fn build_keypoint_list(items : Array[KeyPoint]) -> KeyPointList {
 ///|
 fn free_keypoint_list(list : KeyPointList) -> Unit {
   raw_keypoint_list_delete(list)
+}
+
+///|
+fn empty_mat() -> Mat {
+  raw_mat_empty()
+}
+
+///|
+fn expect_size(res : RawResult) -> Size raise CvError {
+  if raw_result_status(res) != 0 {
+    fail_from(res)
+  }
+  if raw_result_kind(res, 0) != KIND_I64 || raw_result_kind(res, 1) != KIND_I64 {
+    raw_result_delete(res)
+    raise CvError(-1, "internal error: expected Size output slots", "ffi.expect_size")
+  }
+  let width = raw_result_take_i64(res, 0).to_int()
+  let height = raw_result_take_i64(res, 1).to_int()
+  raw_result_delete(res)
+  { width: width, height: height }
+}
+
+///|
+fn expect_size_int(res : RawResult) -> (Size, Int) raise CvError {
+  if raw_result_status(res) != 0 {
+    fail_from(res)
+  }
+  if raw_result_kind(res, 0) != KIND_I64 ||
+    raw_result_kind(res, 1) != KIND_I64 ||
+    raw_result_kind(res, 2) != KIND_I64 {
+    raw_result_delete(res)
+    raise CvError(-1, "internal error: expected (Size, Int) output slots", "ffi.expect_size_int")
+  }
+  let width = raw_result_take_i64(res, 0).to_int()
+  let height = raw_result_take_i64(res, 1).to_int()
+  let extra = raw_result_take_i64(res, 2).to_int()
+  raw_result_delete(res)
+  ({ width: width, height: height }, extra)
+}
+
+///|
+fn expect_point2f(res : RawResult) -> Point2f raise CvError {
+  if raw_result_status(res) != 0 {
+    fail_from(res)
+  }
+  if raw_result_kind(res, 0) != KIND_F64 || raw_result_kind(res, 1) != KIND_F64 {
+    raw_result_delete(res)
+    raise CvError(-1, "internal error: expected Point2f output slots", "ffi.expect_point2f")
+  }
+  let x = raw_result_take_f64(res, 0)
+  let y = raw_result_take_f64(res, 1)
+  raw_result_delete(res)
+  { x: x, y: y }
+}
+
+///|
+fn expect_point2f_float(res : RawResult) -> (Point2f, Double) raise CvError {
+  if raw_result_status(res) != 0 {
+    fail_from(res)
+  }
+  if raw_result_kind(res, 0) != KIND_F64 ||
+    raw_result_kind(res, 1) != KIND_F64 ||
+    raw_result_kind(res, 2) != KIND_F64 {
+    raw_result_delete(res)
+    raise CvError(-1, "internal error: expected (Point2f, Double) output slots", "ffi.expect_point2f_float")
+  }
+  let x = raw_result_take_f64(res, 0)
+  let y = raw_result_take_f64(res, 1)
+  let r = raw_result_take_f64(res, 2)
+  raw_result_delete(res)
+  ({ x: x, y: y }, r)
+}
+
+///|
+fn expect_points(res : RawResult) -> Array[Point] raise CvError {
+  if raw_result_status(res) != 0 {
+    fail_from(res)
+  }
+  if raw_result_kind(res, 0) != KIND_POINT_ARRAY {
+    raw_result_delete(res)
+    raise CvError(-1, "internal error: expected Point array output slot 0", "ffi.expect_points")
+  }
+  let n = raw_result_len(res, 0)
+  let points : Array[Point] = []
+  for i = 0; i < n; i = i + 1 {
+    points.push({
+      x: raw_result_point_field(res, 0, i, 0),
+      y: raw_result_point_field(res, 0, i, 1),
+    })
+  }
+  raw_result_delete(res)
+  points
+}
+
+///|
+fn expect_contours(res : RawResult) -> Array[Array[Point]] raise CvError {
+  if raw_result_status(res) != 0 {
+    fail_from(res)
+  }
+  if raw_result_kind(res, 0) != KIND_CONTOURS_ARRAY {
+    raw_result_delete(res)
+    raise CvError(-1, "internal error: expected contours output slot 0", "ffi.expect_contours")
+  }
+  let n = raw_result_len(res, 0)
+  let contours : Array[Array[Point]] = []
+  for ci = 0; ci < n; ci = ci + 1 {
+    let m = raw_result_contour_len(res, 0, ci)
+    let contour : Array[Point] = []
+    for pi = 0; pi < m; pi = pi + 1 {
+      contour.push({
+        x: raw_result_contour_point_field(res, 0, ci, pi, 0),
+        y: raw_result_contour_point_field(res, 0, ci, pi, 1),
+      })
+    }
+    contours.push(contour)
+  }
+  raw_result_delete(res)
+  contours
+}
+
+///|
+fn build_point_list(items : Array[Point]) -> PointList {
+  let list = raw_point_list_new()
+  for i = 0; i < items.length(); i = i + 1 {
+    raw_point_list_push(list, items[i].x, items[i].y)
+  }
+  list
+}
+
+///|
+fn free_point_list(list : PointList) -> Unit {
+  raw_point_list_delete(list)
+}
+
+///|
+fn build_contours_list(items : Array[Array[Point]]) -> ContoursList {
+  let list = raw_contours_list_new()
+  for i = 0; i < items.length(); i = i + 1 {
+    raw_contours_list_begin(list)
+    let contour = items[i]
+    for j = 0; j < contour.length(); j = j + 1 {
+      raw_contours_list_push_point(list, contour[j].x, contour[j].y)
+    }
+  }
+  list
+}
+
+///|
+fn free_contours_list(list : ContoursList) -> Unit {
+  raw_contours_list_delete(list)
 }

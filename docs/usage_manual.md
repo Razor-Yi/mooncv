@@ -160,9 +160,17 @@ test "contours and geometry" {
   let m = try! @cv.moments(img, binaryImage=true)
   println("m00=\{m.m00}, m10=\{m.m10}, m01=\{m.m01}")
 
-  // 多输出用 tuple 解构
+  // 多输出用 tuple 解构；可选 Mat 参数可直接省略（None -> 空 Mat）或按标签传 Mat
   let (min_val, max_val, min_loc, max_loc) = try! @cv.minMaxLoc(img)
   println("min=\{min_val}@(\{min_loc.x},\{min_loc.y}) max=\{max_val}@(\{max_loc.x},\{max_loc.y})")
+  let some_mask = try! @cv.Mat::from_bytes(4, 4, @cv.CV_8UC1, b"\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff")
+  let _ = try! @cv.minMaxLoc(img, mask=some_mask)
+
+  // ellipse2Poly 返回 Array[Point]；minEnclosingCircle 返回 (Point2f, Double)
+  let pts = try! @cv.ellipse2Poly({ x: 10, y: 10 }, { width: 10, height: 5 }, 0, 0, 360, 90)
+  assert_true(pts.length() >= 4)
+  let (text_size, baseline) = try! @cv.getTextSize("Hello", @cv.FONT_HERSHEY_SIMPLEX, 1.0, 1)
+  println("text=\{text_size.width}x\{text_size.height} baseline=\{baseline}")
 }
 ```
 
@@ -228,6 +236,9 @@ test "CLAHE" {
   assert_eq(try! clahe.getClipLimit(), 3.5)
   let grid : @cv.Size = { width: 8, height: 8 }
   try! clahe.setTilesGridSize(grid)
+  let actual_grid = try! clahe.getTilesGridSize()
+  assert_eq(actual_grid.width, 8)
+  assert_eq(actual_grid.height, 8)
   assert_eq(out.channels(), 1)
 }
 ```
@@ -318,6 +329,8 @@ pub fn release(self : VideoCapture) -> Unit raise CvError
 - **零拷贝视图**：`Mat::from_bytes_view` 是只读视图，Mat 持有源 `Bytes` 引用直到 `release()`/被回收；需要修改或长期独立持有数据时用 `from_bytes`/`clone`。
 - **错误**：失败路径统一 `CvError`，优先在边界用 `try { ... } catch { @cv.CvError(code, msg, _) => ... }` 集中处理。
 - **类句柄**：`CLAHE`/`ORB`/`SIFT` 由外部对象 finalizer 回收；`VideoCapture` 建议用完显式 `release()`。
-- **命名**：MoonBit 顶层函数名必须小写开头，因此 `cv2.Canny` → `@cv.canny`、`cv2.GaussianBlur` → `@cv.gaussianBlur`、`cv2.SIFT_create` → `@cv.sift_create`、`cv2.ORB_create` → `@cv.orb_create`；其余函数名与 cv2 一致。
+- **命名**：MoonBit 顶层函数名必须小写开头，因此 `cv2.Canny` → `@cv.canny`、`cv2.GaussianBlur` → `@cv.gaussianBlur`、`cv2.SIFT_create` → `@cv.sift_create`、`cv2.ORB_create` → `@cv.orb_create`；其余函数名与 cv2 一致。类工厂由 codegen 自动发现（`[classes.X]` 可省略 `factory`）。
+- **可选 Mat 参数**：默认值为 `Mat()` 的可选参数生成为可选标签（如 `minMaxLoc(src, mask? : Mat)`）；调用时省略即 None/空 Mat，传入时直接写 `mask=some_mat`（不要包 `Some`）。
+- **新容器与输出**：`vector<Point>` ↔ `Array[Point]`（如 `ellipse2Poly`），`vector<vector<Point>>` ↔ `Array[Array[Point]]`（生成器/运行时已支持输入输出容器）；`Size`/`Point2f` 输出映射为对应 MoonBit 结构体。
 - **仅 native**：本包只支持 MoonBit native（Windows MSVC x64），不支持 wasm/js。
 - 所有函数/类/方法/构造的精确签名和默认值以自动生成的 [api_mapping.md](api_mapping.md) 为准。

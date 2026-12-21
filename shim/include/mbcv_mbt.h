@@ -29,6 +29,7 @@ int32_t mbcv_mbt_mat_type(void* mb_mat);
 int64_t mbcv_mbt_mat_byte_len(void* mb_mat);
 int32_t mbcv_mbt_mat_is_empty(void* mb_mat);
 void mbcv_mbt_mat_release(void* mb_mat);
+void* mbcv_mbt_mat_empty(void);
 
 
 #ifdef __cplusplus

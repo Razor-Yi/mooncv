@@ -5,10 +5,10 @@
 #include <stdint.h>
 #include <stdlib.h>
 
-void* mbcv_mbt_features_goodFeaturesToTrack(void* mb_image, int32_t maxCorners, double qualityLevel, double minDistance) {
+void* mbcv_mbt_features_goodFeaturesToTrack(void* mb_image, int32_t maxCorners, double qualityLevel, double minDistance, void* mb_mask, int32_t blockSize, int32_t useHarrisDetector, double k) {
   mbt_result* r = mbt_result_new();
   mbcv_mat* out_corners = NULL;
-  int32_t rc = mbcv_features_goodFeaturesToTrack(mbcv_mbt_mat_unwrap(mb_image), maxCorners, qualityLevel, minDistance, &out_corners, mbt_result_err(r));
+  int32_t rc = mbcv_features_goodFeaturesToTrack(mbcv_mbt_mat_unwrap(mb_image), maxCorners, qualityLevel, minDistance, mbcv_mbt_mat_unwrap(mb_mask), blockSize, useHarrisDetector, k, &out_corners, mbt_result_err(r));
   if (rc != 0) {
     mbt_result_mark_failed(r);
     return mbt_result_wrap(r);

@@ -33,8 +33,8 @@ void* mbcv_mbt_features_SIFT_create(int32_t nfeatures, int32_t nOctaveLayers, do
 
 void* mbcv_mbt_features_ORB_detectAndCompute(void* mb_self, void* mb_image, void* mb_mask, int32_t useProvidedKeypoints) {
   mbt_result* r = mbt_result_new();
-  void* out_keypoints = NULL;
-  void* out_descriptors = NULL;
+  mbcv_keypoint_array* out_keypoints = NULL;
+  mbcv_mat* out_descriptors = NULL;
   int32_t rc = mbcv_features_ORB_detectAndCompute(mbcv_mbt_class_unwrap(mb_self), mbcv_mbt_mat_unwrap(mb_image), mbcv_mbt_mat_unwrap(mb_mask), useProvidedKeypoints, &out_keypoints, &out_descriptors, mbt_result_err(r));
   if (rc != 0) {
     mbt_result_mark_failed(r);
@@ -47,8 +47,8 @@ void* mbcv_mbt_features_ORB_detectAndCompute(void* mb_self, void* mb_image, void
 
 void* mbcv_mbt_features_ORB_compute(void* mb_self, void* mb_image, void* mb_keypoints_in) {
   mbt_result* r = mbt_result_new();
-  void* out_keypoints = NULL;
-  void* out_descriptors = NULL;
+  mbcv_keypoint_array* out_keypoints = NULL;
+  mbcv_mat* out_descriptors = NULL;
   int32_t rc = mbcv_features_ORB_compute(mbcv_mbt_class_unwrap(mb_self), mbcv_mbt_mat_unwrap(mb_image), mbcv_mbt_keypoint_list_unwrap(mb_keypoints_in), &out_keypoints, &out_descriptors, mbt_result_err(r));
   if (rc != 0) {
     mbt_result_mark_failed(r);
@@ -250,8 +250,8 @@ void* mbcv_mbt_features_ORB_getFastThreshold(void* mb_self) {
 
 void* mbcv_mbt_features_SIFT_detectAndCompute(void* mb_self, void* mb_image, void* mb_mask, int32_t useProvidedKeypoints) {
   mbt_result* r = mbt_result_new();
-  void* out_keypoints = NULL;
-  void* out_descriptors = NULL;
+  mbcv_keypoint_array* out_keypoints = NULL;
+  mbcv_mat* out_descriptors = NULL;
   int32_t rc = mbcv_features_SIFT_detectAndCompute(mbcv_mbt_class_unwrap(mb_self), mbcv_mbt_mat_unwrap(mb_image), mbcv_mbt_mat_unwrap(mb_mask), useProvidedKeypoints, &out_keypoints, &out_descriptors, mbt_result_err(r));
   if (rc != 0) {
     mbt_result_mark_failed(r);
@@ -264,8 +264,8 @@ void* mbcv_mbt_features_SIFT_detectAndCompute(void* mb_self, void* mb_image, voi
 
 void* mbcv_mbt_features_SIFT_compute(void* mb_self, void* mb_image, void* mb_keypoints_in) {
   mbt_result* r = mbt_result_new();
-  void* out_keypoints = NULL;
-  void* out_descriptors = NULL;
+  mbcv_keypoint_array* out_keypoints = NULL;
+  mbcv_mat* out_descriptors = NULL;
   int32_t rc = mbcv_features_SIFT_compute(mbcv_mbt_class_unwrap(mb_self), mbcv_mbt_mat_unwrap(mb_image), mbcv_mbt_keypoint_list_unwrap(mb_keypoints_in), &out_keypoints, &out_descriptors, mbt_result_err(r));
   if (rc != 0) {
     mbt_result_mark_failed(r);

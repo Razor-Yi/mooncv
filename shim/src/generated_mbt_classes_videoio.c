@@ -87,7 +87,7 @@ void* mbcv_mbt_videoio_VideoCapture_release(void* mb_self) {
 void* mbcv_mbt_videoio_VideoCapture_read(void* mb_self) {
   mbt_result* r = mbt_result_new();
   int32_t out_retval = 0;
-  void* out_image = NULL;
+  mbcv_mat* out_image = NULL;
   int32_t rc = mbcv_videoio_VideoCapture_read(mbcv_mbt_class_unwrap(mb_self), &out_retval, &out_image, mbt_result_err(r));
   if (rc != 0) {
     mbt_result_mark_failed(r);
