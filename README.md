@@ -27,6 +27,8 @@ MoonBit 封装 OpenCV 5.1 的工程：**函数/类/常量名对齐 `cv2`，调�
 
 完整 cv2 ↔ MoonBit 签名对照见自动生成的 [docs/api_mapping.md](docs/api_mapping.md)（`codegen/generate.py` 每次运行都会刷新）。
 
+> 使用手册与完整示例代码：[docs/usage_manual.md](docs/usage_manual.md)（Mat 基础、图像处理流水线、错误处理、轮廓/几何/矩、直方图、几何变换、CLAHE/SIFT/ORB/VideoCapture，以及常见注意事项）。
+
 ### 类与工厂（全部由 codegen 自动生成）
 
 自动生成（`codegen/emit_classes.py` + `allowlist.toml` 的 `[classes.X]`）：
@@ -104,7 +106,8 @@ E:\Study\cv2\
 ├─ moon.mod / pyproject.toml / uv.lock / .gitignore
 ├─ README.md
 ├─ docs/
-│  └─ api_mapping.md                     # 自动生成：cv2 ↔ MoonBit 函数/类/方法映射
+│  ├─ api_mapping.md                     # 自动生成：cv2 ↔ MoonBit 函数/类/方法映射
+│  └─ usage_manual.md                    # 使用手册与示例代码
 ├─ codegen/
 │  ├─ extract.py                         # 复用 OpenCV hdr_parser/gen2 抽取函数/类/常量元数据
 │  ├─ normalize.py                       # allowlist/重载选择/类型与返回形状归一化、类与工厂归一化
