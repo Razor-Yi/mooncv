@@ -1,0 +1,10 @@
+# Manual normalization overrides for codegen.
+
+[param_renames]
+# `type` is a MoonBit keyword; keep cv2 semantics with a MoonBit-friendly label.
+"type" = "typ"
+
+[skip_shim]
+# imread/imwrite keep the hand-written UTF-8-path-safe raw shim in shim/src/imgcodecs.cpp;
+# codegen still emits their MoonBit adapters and public wrappers.
+symbols = ["imgcodecs.imread", "imgcodecs.imwrite"]

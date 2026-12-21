@@ -1,0 +1,9 @@
+pkgtype(kind: "library")
+
+options(
+  link: {
+    "native": {
+      "cc-link-flags": "E:/Study/cv2/build/shim/Release/mbcv_mbt.lib E:/Study/cv2/build/shim/Release/mbcv.lib C:/opencv/build/x64/vc16/lib/opencv_world510.lib",
+    },
+  },
+)

@@ -1,0 +1,3888 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "razor/opencv/cv"
+
+// Values
+pub const ACCESS_FAST : Int32 = 67108864
+
+pub const ACCESS_MASK : Int32 = 50331648
+
+pub const ACCESS_READ : Int32 = 16777216
+
+pub const ACCESS_RW : Int32 = 50331648
+
+pub const ACCESS_WRITE : Int32 = 33554432
+
+pub const ADAPTIVE_THRESH_GAUSSIAN_C : Int32 = 1
+
+pub const ADAPTIVE_THRESH_MEAN_C : Int32 = 0
+
+pub const ALGO_HINT_ACCURATE : Int32 = 1
+
+pub const ALGO_HINT_APPROX : Int32 = 2
+
+pub const ALGO_HINT_DEFAULT : Int32 = 0
+
+pub const ALPHA_COMPOSITE_ATOP : Int32 = 9
+
+pub const ALPHA_COMPOSITE_CLEAR : Int32 = 0
+
+pub const ALPHA_COMPOSITE_DEST : Int32 = 2
+
+pub const ALPHA_COMPOSITE_DEST_ATOP : Int32 = 10
+
+pub const ALPHA_COMPOSITE_DEST_IN : Int32 = 6
+
+pub const ALPHA_COMPOSITE_DEST_OUT : Int32 = 8
+
+pub const ALPHA_COMPOSITE_DEST_OVER : Int32 = 4
+
+pub const ALPHA_COMPOSITE_IN : Int32 = 5
+
+pub const ALPHA_COMPOSITE_OUT : Int32 = 7
+
+pub const ALPHA_COMPOSITE_OVER : Int32 = 3
+
+pub const ALPHA_COMPOSITE_PLUS : Int32 = 12
+
+pub const ALPHA_COMPOSITE_SOURCE : Int32 = 1
+
+pub const ALPHA_COMPOSITE_XOR : Int32 = 11
+
+pub const ANNINDEX_DIST_ANGULAR : Int32 = 2
+
+pub const ANNINDEX_DIST_DOTPRODUCT : Int32 = 4
+
+pub const ANNINDEX_DIST_EUCLIDEAN : Int32 = 0
+
+pub const ANNINDEX_DIST_HAMMING : Int32 = 3
+
+pub const ANNINDEX_DIST_MANHATTAN : Int32 = 1
+
+pub const ANNIndex_DIST_ANGULAR : Int32 = 2
+
+pub const ANNIndex_DIST_DOTPRODUCT : Int32 = 4
+
+pub const ANNIndex_DIST_EUCLIDEAN : Int32 = 0
+
+pub const ANNIndex_DIST_HAMMING : Int32 = 3
+
+pub const ANNIndex_DIST_MANHATTAN : Int32 = 1
+
+pub const BORDER_CONSTANT : Int32 = 0
+
+pub const BORDER_DEFAULT : Int32 = 4
+
+pub const BORDER_ISOLATED : Int32 = 16
+
+pub const BORDER_REFLECT : Int32 = 2
+
+pub const BORDER_REFLECT101 : Int32 = 4
+
+pub const BORDER_REFLECT_101 : Int32 = 4
+
+pub const BORDER_REPLICATE : Int32 = 1
+
+pub const BORDER_TRANSPARENT : Int32 = 5
+
+pub const BORDER_WRAP : Int32 = 3
+
+pub const CALIB_CB_ACCURACY : Int32 = 32
+
+pub const CALIB_CB_ADAPTIVE_THRESH : Int32 = 1
+
+pub const CALIB_CB_ASYMMETRIC_GRID : Int32 = 2
+
+pub const CALIB_CB_CLUSTERING : Int32 = 4
+
+pub const CALIB_CB_EXHAUSTIVE : Int32 = 16
+
+pub const CALIB_CB_FAST_CHECK : Int32 = 8
+
+pub const CALIB_CB_FILTER_QUADS : Int32 = 4
+
+pub const CALIB_CB_LARGER : Int32 = 64
+
+pub const CALIB_CB_MARKER : Int32 = 128
+
+pub const CALIB_CB_NORMALIZE_IMAGE : Int32 = 2
+
+pub const CALIB_CB_PLAIN : Int32 = 256
+
+pub const CALIB_CB_SYMMETRIC_GRID : Int32 = 1
+
+pub const CALIB_CHECK_COND : Int32 = 16777216
+
+pub const CALIB_DISABLE_SCHUR_COMPLEMENT : Int32 = 134217728
+
+pub const CALIB_FIX_ASPECT_RATIO : Int32 = 2
+
+pub const CALIB_FIX_FOCAL_LENGTH : Int32 = 16
+
+pub const CALIB_FIX_INTRINSIC : Int32 = 256
+
+pub const CALIB_FIX_K1 : Int32 = 32
+
+pub const CALIB_FIX_K2 : Int32 = 64
+
+pub const CALIB_FIX_K3 : Int32 = 128
+
+pub const CALIB_FIX_K4 : Int32 = 2048
+
+pub const CALIB_FIX_K5 : Int32 = 4096
+
+pub const CALIB_FIX_K6 : Int32 = 8192
+
+pub const CALIB_FIX_PRINCIPAL_POINT : Int32 = 4
+
+pub const CALIB_FIX_S1_S2_S3_S4 : Int32 = 65536
+
+pub const CALIB_FIX_SKEW : Int32 = 33554432
+
+pub const CALIB_FIX_TANGENT_DIST : Int32 = 2097152
+
+pub const CALIB_FIX_TAUX_TAUY : Int32 = 524288
+
+pub const CALIB_HAND_EYE_ANDREFF : Int32 = 3
+
+pub const CALIB_HAND_EYE_DANIILIDIS : Int32 = 4
+
+pub const CALIB_HAND_EYE_HORAUD : Int32 = 2
+
+pub const CALIB_HAND_EYE_PARK : Int32 = 1
+
+pub const CALIB_HAND_EYE_TSAI : Int32 = 0
+
+pub const CALIB_MODEL_FISHEYE : Int32 = 1
+
+pub const CALIB_MODEL_PINHOLE : Int32 = 0
+
+pub const CALIB_RATIONAL_MODEL : Int32 = 16384
+
+pub const CALIB_RECOMPUTE_EXTRINSIC : Int32 = 8388608
+
+pub const CALIB_ROBOT_WORLD_HAND_EYE_LI : Int32 = 1
+
+pub const CALIB_ROBOT_WORLD_HAND_EYE_SHAH : Int32 = 0
+
+pub const CALIB_SAME_FOCAL_LENGTH : Int32 = 512
+
+pub const CALIB_STEREO_REGISTRATION : Int32 = 67108864
+
+pub const CALIB_THIN_PRISM_MODEL : Int32 = 32768
+
+pub const CALIB_TILTED_MODEL : Int32 = 262144
+
+pub const CALIB_USE_EXTRINSIC_GUESS : Int32 = 4194304
+
+pub const CALIB_USE_INTRINSIC_GUESS : Int32 = 1
+
+pub const CALIB_USE_LU : Int32 = 131072
+
+pub const CALIB_USE_QR : Int32 = 1048576
+
+pub const CALIB_ZERO_DISPARITY : Int32 = 1024
+
+pub const CALIB_ZERO_TANGENT_DIST : Int32 = 8
+
+pub const CAP_ANDROID : Int32 = 1000
+
+pub const CAP_ANY : Int32 = 0
+
+pub const CAP_ARAVIS : Int32 = 2100
+
+pub const CAP_AVFOUNDATION : Int32 = 1200
+
+pub const CAP_CMU1394 : Int32 = 300
+
+pub const CAP_DC1394 : Int32 = 300
+
+pub const CAP_DSHOW : Int32 = 700
+
+pub const CAP_FFMPEG : Int32 = 1900
+
+pub const CAP_FIREWARE : Int32 = 300
+
+pub const CAP_FIREWIRE : Int32 = 300
+
+pub const CAP_GPHOTO2 : Int32 = 1700
+
+pub const CAP_GSTREAMER : Int32 = 1800
+
+pub const CAP_IEEE1394 : Int32 = 300
+
+pub const CAP_IMAGES : Int32 = 2000
+
+pub const CAP_INTELPERC : Int32 = 1500
+
+pub const CAP_INTELPERC_DEPTH_GENERATOR : Int32 = 536870912
+
+pub const CAP_INTELPERC_DEPTH_MAP : Int32 = 0
+
+pub const CAP_INTELPERC_GENERATORS_MASK : Int32 = 939524096
+
+pub const CAP_INTELPERC_IMAGE : Int32 = 3
+
+pub const CAP_INTELPERC_IMAGE_GENERATOR : Int32 = 268435456
+
+pub const CAP_INTELPERC_IR_GENERATOR : Int32 = 134217728
+
+pub const CAP_INTELPERC_IR_MAP : Int32 = 2
+
+pub const CAP_INTELPERC_UVDEPTH_MAP : Int32 = 1
+
+pub const CAP_INTEL_MFX : Int32 = 2300
+
+pub const CAP_MSMF : Int32 = 1400
+
+pub const CAP_OBSENSOR : Int32 = 2600
+
+pub const CAP_OBSENSOR_BGR_IMAGE : Int32 = 1
+
+pub const CAP_OBSENSOR_DEPTH_GENERATOR : Int32 = 536870912
+
+pub const CAP_OBSENSOR_DEPTH_MAP : Int32 = 0
+
+pub const CAP_OBSENSOR_GENERATORS_MASK : Int32 = 939524096
+
+pub const CAP_OBSENSOR_IMAGE_GENERATOR : Int32 = 268435456
+
+pub const CAP_OBSENSOR_IR_GENERATOR : Int32 = 134217728
+
+pub const CAP_OBSENSOR_IR_IMAGE : Int32 = 2
+
+pub const CAP_OPENCV_MJPEG : Int32 = 2200
+
+pub const CAP_OPENNI2 : Int32 = 1600
+
+pub const CAP_OPENNI2_ASTRA : Int32 = 1620
+
+pub const CAP_OPENNI2_ASUS : Int32 = 1610
+
+pub const CAP_OPENNI_BGR_IMAGE : Int32 = 5
+
+pub const CAP_OPENNI_DEPTH_GENERATOR : Int32 = -2147483648
+
+pub const CAP_OPENNI_DEPTH_GENERATOR_BASELINE : Int32 = -2147483546
+
+pub const CAP_OPENNI_DEPTH_GENERATOR_FOCAL_LENGTH : Int32 = -2147483545
+
+pub const CAP_OPENNI_DEPTH_GENERATOR_PRESENT : Int32 = -2147483539
+
+pub const CAP_OPENNI_DEPTH_GENERATOR_REGISTRATION : Int32 = -2147483544
+
+pub const CAP_OPENNI_DEPTH_GENERATOR_REGISTRATION_ON : Int32 = -2147483544
+
+pub const CAP_OPENNI_DEPTH_MAP : Int32 = 0
+
+pub const CAP_OPENNI_DISPARITY_MAP : Int32 = 2
+
+pub const CAP_OPENNI_DISPARITY_MAP_32F : Int32 = 3
+
+pub const CAP_OPENNI_GENERATORS_MASK : Int32 = -536870912
+
+pub const CAP_OPENNI_GRAY_IMAGE : Int32 = 6
+
+pub const CAP_OPENNI_IMAGE_GENERATOR : Int32 = 1073741824
+
+pub const CAP_OPENNI_IMAGE_GENERATOR_OUTPUT_MODE : Int32 = 1073741924
+
+pub const CAP_OPENNI_IMAGE_GENERATOR_PRESENT : Int32 = 1073741933
+
+pub const CAP_OPENNI_IR_GENERATOR : Int32 = 536870912
+
+pub const CAP_OPENNI_IR_GENERATOR_PRESENT : Int32 = 536871021
+
+pub const CAP_OPENNI_IR_IMAGE : Int32 = 7
+
+pub const CAP_OPENNI_POINT_CLOUD_MAP : Int32 = 1
+
+pub const CAP_OPENNI_QVGA_30HZ : Int32 = 3
+
+pub const CAP_OPENNI_QVGA_60HZ : Int32 = 4
+
+pub const CAP_OPENNI_SXGA_15HZ : Int32 = 1
+
+pub const CAP_OPENNI_SXGA_30HZ : Int32 = 2
+
+pub const CAP_OPENNI_VALID_DEPTH_MASK : Int32 = 4
+
+pub const CAP_OPENNI_VGA_30HZ : Int32 = 0
+
+pub const CAP_PROP_ANDROID_DEVICE_TORCH : Int32 = 8001
+
+pub const CAP_PROP_APERTURE : Int32 = 17008
+
+pub const CAP_PROP_ARAVIS_AUTOTRIGGER : Int32 = 600
+
+pub const CAP_PROP_AUDIO_BASE_INDEX : Int32 = 63
+
+pub const CAP_PROP_AUDIO_DATA_DEPTH : Int32 = 61
+
+pub const CAP_PROP_AUDIO_POS : Int32 = 59
+
+pub const CAP_PROP_AUDIO_SAMPLES_PER_SECOND : Int32 = 62
+
+pub const CAP_PROP_AUDIO_SHIFT_NSEC : Int32 = 60
+
+pub const CAP_PROP_AUDIO_STREAM : Int32 = 58
+
+pub const CAP_PROP_AUDIO_SYNCHRONIZE : Int32 = 66
+
+pub const CAP_PROP_AUDIO_TOTAL_CHANNELS : Int32 = 64
+
+pub const CAP_PROP_AUDIO_TOTAL_STREAMS : Int32 = 65
+
+pub const CAP_PROP_AUTOFOCUS : Int32 = 39
+
+pub const CAP_PROP_AUTO_EXPOSURE : Int32 = 21
+
+pub const CAP_PROP_AUTO_WB : Int32 = 44
+
+pub const CAP_PROP_BACKEND : Int32 = 42
+
+pub const CAP_PROP_BACKLIGHT : Int32 = 32
+
+pub const CAP_PROP_BITRATE : Int32 = 47
+
+pub const CAP_PROP_BRIGHTNESS : Int32 = 10
+
+pub const CAP_PROP_BUFFERSIZE : Int32 = 38
+
+pub const CAP_PROP_CHANNEL : Int32 = 43
+
+pub const CAP_PROP_CODEC_EXTRADATA_INDEX : Int32 = 68
+
+pub const CAP_PROP_CODEC_PIXEL_FORMAT : Int32 = 46
+
+pub const CAP_PROP_CONTRAST : Int32 = 11
+
+pub const CAP_PROP_CONVERT_RGB : Int32 = 16
+
+pub const CAP_PROP_DC1394_MAX : Int32 = 31
+
+pub const CAP_PROP_DC1394_MODE_AUTO : Int32 = -2
+
+pub const CAP_PROP_DC1394_MODE_MANUAL : Int32 = -3
+
+pub const CAP_PROP_DC1394_MODE_ONE_PUSH_AUTO : Int32 = -1
+
+pub const CAP_PROP_DC1394_OFF : Int32 = -4
+
+pub const CAP_PROP_DTS_DELAY : Int32 = 72
+
+pub const CAP_PROP_EXPOSURE : Int32 = 15
+
+pub const CAP_PROP_EXPOSUREPROGRAM : Int32 = 17009
+
+pub const CAP_PROP_FOCUS : Int32 = 28
+
+pub const CAP_PROP_FORMAT : Int32 = 8
+
+pub const CAP_PROP_FOURCC : Int32 = 6
+
+pub const CAP_PROP_FPS : Int32 = 5
+
+pub const CAP_PROP_FRAME_COUNT : Int32 = 7
+
+pub const CAP_PROP_FRAME_HEIGHT : Int32 = 4
+
+pub const CAP_PROP_FRAME_TYPE : Int32 = 69
+
+pub const CAP_PROP_FRAME_WIDTH : Int32 = 3
+
+pub const CAP_PROP_GAIN : Int32 = 14
+
+pub const CAP_PROP_GAMMA : Int32 = 22
+
+pub const CAP_PROP_GIGA_FRAME_HEIGHT_MAX : Int32 = 10004
+
+pub const CAP_PROP_GIGA_FRAME_OFFSET_X : Int32 = 10001
+
+pub const CAP_PROP_GIGA_FRAME_OFFSET_Y : Int32 = 10002
+
+pub const CAP_PROP_GIGA_FRAME_SENS_HEIGHT : Int32 = 10006
+
+pub const CAP_PROP_GIGA_FRAME_SENS_WIDTH : Int32 = 10005
+
+pub const CAP_PROP_GIGA_FRAME_WIDTH_MAX : Int32 = 10003
+
+pub const CAP_PROP_GPHOTO2_COLLECT_MSGS : Int32 = 17005
+
+pub const CAP_PROP_GPHOTO2_FLUSH_MSGS : Int32 = 17006
+
+pub const CAP_PROP_GPHOTO2_PREVIEW : Int32 = 17001
+
+pub const CAP_PROP_GPHOTO2_RELOAD_CONFIG : Int32 = 17003
+
+pub const CAP_PROP_GPHOTO2_RELOAD_ON_CHANGE : Int32 = 17004
+
+pub const CAP_PROP_GPHOTO2_WIDGET_ENUMERATE : Int32 = 17002
+
+pub const CAP_PROP_GSTREAMER_QUEUE_LENGTH : Int32 = 200
+
+pub const CAP_PROP_GUID : Int32 = 29
+
+pub const CAP_PROP_HUE : Int32 = 13
+
+pub const CAP_PROP_HW_ACCELERATION : Int32 = 50
+
+pub const CAP_PROP_HW_ACCELERATION_USE_OPENCL : Int32 = 52
+
+pub const CAP_PROP_HW_DEVICE : Int32 = 51
+
+pub const CAP_PROP_IMAGES_BASE : Int32 = 18000
+
+pub const CAP_PROP_IMAGES_LAST : Int32 = 19000
+
+pub const CAP_PROP_IMAGE_SEQ_START : Int32 = 73
+
+pub const CAP_PROP_INTELPERC_DEPTH_CONFIDENCE_THRESHOLD : Int32 = 11005
+
+pub const CAP_PROP_INTELPERC_DEPTH_FOCAL_LENGTH_HORZ : Int32 = 11006
+
+pub const CAP_PROP_INTELPERC_DEPTH_FOCAL_LENGTH_VERT : Int32 = 11007
+
+pub const CAP_PROP_INTELPERC_DEPTH_LOW_CONFIDENCE_VALUE : Int32 = 11003
+
+pub const CAP_PROP_INTELPERC_DEPTH_SATURATION_VALUE : Int32 = 11004
+
+pub const CAP_PROP_INTELPERC_PROFILE_COUNT : Int32 = 11001
+
+pub const CAP_PROP_INTELPERC_PROFILE_IDX : Int32 = 11002
+
+pub const CAP_PROP_IOS_DEVICE_EXPOSURE : Int32 = 9002
+
+pub const CAP_PROP_IOS_DEVICE_FLASH : Int32 = 9003
+
+pub const CAP_PROP_IOS_DEVICE_FOCUS : Int32 = 9001
+
+pub const CAP_PROP_IOS_DEVICE_TORCH : Int32 = 9005
+
+pub const CAP_PROP_IOS_DEVICE_WHITEBALANCE : Int32 = 9004
+
+pub const CAP_PROP_IRIS : Int32 = 36
+
+pub const CAP_PROP_ISO_SPEED : Int32 = 30
+
+pub const CAP_PROP_LRF_HAS_KEY_FRAME : Int32 = 67
+
+pub const CAP_PROP_MODE : Int32 = 9
+
+pub const CAP_PROP_MONOCHROME : Int32 = 19
+
+pub const CAP_PROP_N_THREADS : Int32 = 70
+
+pub const CAP_PROP_OBSENSOR_COLOR_DISTORTION_K1 : Int32 = 26010
+
+pub const CAP_PROP_OBSENSOR_COLOR_DISTORTION_K2 : Int32 = 26011
+
+pub const CAP_PROP_OBSENSOR_COLOR_DISTORTION_K3 : Int32 = 26012
+
+pub const CAP_PROP_OBSENSOR_COLOR_DISTORTION_K4 : Int32 = 26013
+
+pub const CAP_PROP_OBSENSOR_COLOR_DISTORTION_K5 : Int32 = 26014
+
+pub const CAP_PROP_OBSENSOR_COLOR_DISTORTION_K6 : Int32 = 26015
+
+pub const CAP_PROP_OBSENSOR_COLOR_DISTORTION_P1 : Int32 = 26016
+
+pub const CAP_PROP_OBSENSOR_COLOR_DISTORTION_P2 : Int32 = 26017
+
+pub const CAP_PROP_OBSENSOR_DEPTH_FPS : Int32 = 26009
+
+pub const CAP_PROP_OBSENSOR_DEPTH_HEIGHT : Int32 = 26008
+
+pub const CAP_PROP_OBSENSOR_DEPTH_POS_MSEC : Int32 = 26006
+
+pub const CAP_PROP_OBSENSOR_DEPTH_WIDTH : Int32 = 26007
+
+pub const CAP_PROP_OBSENSOR_INTRINSIC_CX : Int32 = 26003
+
+pub const CAP_PROP_OBSENSOR_INTRINSIC_CY : Int32 = 26004
+
+pub const CAP_PROP_OBSENSOR_INTRINSIC_FX : Int32 = 26001
+
+pub const CAP_PROP_OBSENSOR_INTRINSIC_FY : Int32 = 26002
+
+pub const CAP_PROP_OBSENSOR_RGB_POS_MSEC : Int32 = 26005
+
+pub const CAP_PROP_OPENNI2_MIRROR : Int32 = 111
+
+pub const CAP_PROP_OPENNI2_SYNC : Int32 = 110
+
+pub const CAP_PROP_OPENNI_APPROX_FRAME_SYNC : Int32 = 105
+
+pub const CAP_PROP_OPENNI_BASELINE : Int32 = 102
+
+pub const CAP_PROP_OPENNI_CIRCLE_BUFFER : Int32 = 107
+
+pub const CAP_PROP_OPENNI_FOCAL_LENGTH : Int32 = 103
+
+pub const CAP_PROP_OPENNI_FRAME_MAX_DEPTH : Int32 = 101
+
+pub const CAP_PROP_OPENNI_GENERATOR_PRESENT : Int32 = 109
+
+pub const CAP_PROP_OPENNI_MAX_BUFFER_SIZE : Int32 = 106
+
+pub const CAP_PROP_OPENNI_MAX_TIME_DURATION : Int32 = 108
+
+pub const CAP_PROP_OPENNI_OUTPUT_MODE : Int32 = 100
+
+pub const CAP_PROP_OPENNI_REGISTRATION : Int32 = 104
+
+pub const CAP_PROP_OPENNI_REGISTRATION_ON : Int32 = 104
+
+pub const CAP_PROP_OPEN_TIMEOUT_MSEC : Int32 = 53
+
+pub const CAP_PROP_ORIENTATION_AUTO : Int32 = 49
+
+pub const CAP_PROP_ORIENTATION_META : Int32 = 48
+
+pub const CAP_PROP_PAN : Int32 = 33
+
+pub const CAP_PROP_POS_AVI_RATIO : Int32 = 2
+
+pub const CAP_PROP_POS_FRAMES : Int32 = 1
+
+pub const CAP_PROP_POS_MSEC : Int32 = 0
+
+pub const CAP_PROP_PTS : Int32 = 71
+
+pub const CAP_PROP_PVAPI_BINNINGX : Int32 = 304
+
+pub const CAP_PROP_PVAPI_BINNINGY : Int32 = 305
+
+pub const CAP_PROP_PVAPI_DECIMATIONHORIZONTAL : Int32 = 302
+
+pub const CAP_PROP_PVAPI_DECIMATIONVERTICAL : Int32 = 303
+
+pub const CAP_PROP_PVAPI_FRAMESTARTTRIGGERMODE : Int32 = 301
+
+pub const CAP_PROP_PVAPI_MULTICASTIP : Int32 = 300
+
+pub const CAP_PROP_PVAPI_PIXELFORMAT : Int32 = 306
+
+pub const CAP_PROP_READ_TIMEOUT_MSEC : Int32 = 54
+
+pub const CAP_PROP_RECTIFICATION : Int32 = 18
+
+pub const CAP_PROP_ROLL : Int32 = 35
+
+pub const CAP_PROP_SAR_DEN : Int32 = 41
+
+pub const CAP_PROP_SAR_NUM : Int32 = 40
+
+pub const CAP_PROP_SATURATION : Int32 = 12
+
+pub const CAP_PROP_SETTINGS : Int32 = 37
+
+pub const CAP_PROP_SHARPNESS : Int32 = 20
+
+pub const CAP_PROP_SPEED : Int32 = 17007
+
+pub const CAP_PROP_STREAM_OPEN_TIME_USEC : Int32 = 55
+
+pub const CAP_PROP_TEMPERATURE : Int32 = 23
+
+pub const CAP_PROP_TILT : Int32 = 34
+
+pub const CAP_PROP_TRIGGER : Int32 = 24
+
+pub const CAP_PROP_TRIGGER_DELAY : Int32 = 25
+
+pub const CAP_PROP_UNKNOWN : Int32 = -1
+
+pub const CAP_PROP_VIDEO_STREAM : Int32 = 57
+
+pub const CAP_PROP_VIDEO_TOTAL_CHANNELS : Int32 = 56
+
+pub const CAP_PROP_VIEWFINDER : Int32 = 17010
+
+pub const CAP_PROP_WB_TEMPERATURE : Int32 = 45
+
+pub const CAP_PROP_WHITE_BALANCE_BLUE_U : Int32 = 17
+
+pub const CAP_PROP_WHITE_BALANCE_RED_V : Int32 = 26
+
+pub const CAP_PROP_XI_ACQ_BUFFER_SIZE : Int32 = 548
+
+pub const CAP_PROP_XI_ACQ_BUFFER_SIZE_UNIT : Int32 = 549
+
+pub const CAP_PROP_XI_ACQ_FRAME_BURST_COUNT : Int32 = 499
+
+pub const CAP_PROP_XI_ACQ_TIMING_MODE : Int32 = 538
+
+pub const CAP_PROP_XI_ACQ_TRANSPORT_BUFFER_COMMIT : Int32 = 552
+
+pub const CAP_PROP_XI_ACQ_TRANSPORT_BUFFER_SIZE : Int32 = 550
+
+pub const CAP_PROP_XI_AEAG : Int32 = 415
+
+pub const CAP_PROP_XI_AEAG_LEVEL : Int32 = 419
+
+pub const CAP_PROP_XI_AEAG_ROI_HEIGHT : Int32 = 442
+
+pub const CAP_PROP_XI_AEAG_ROI_OFFSET_X : Int32 = 439
+
+pub const CAP_PROP_XI_AEAG_ROI_OFFSET_Y : Int32 = 440
+
+pub const CAP_PROP_XI_AEAG_ROI_WIDTH : Int32 = 441
+
+pub const CAP_PROP_XI_AE_MAX_LIMIT : Int32 = 417
+
+pub const CAP_PROP_XI_AG_MAX_LIMIT : Int32 = 418
+
+pub const CAP_PROP_XI_APPLY_CMS : Int32 = 471
+
+pub const CAP_PROP_XI_AUTO_BANDWIDTH_CALCULATION : Int32 = 573
+
+pub const CAP_PROP_XI_AUTO_WB : Int32 = 414
+
+pub const CAP_PROP_XI_AVAILABLE_BANDWIDTH : Int32 = 539
+
+pub const CAP_PROP_XI_BINNING_HORIZONTAL : Int32 = 429
+
+pub const CAP_PROP_XI_BINNING_PATTERN : Int32 = 430
+
+pub const CAP_PROP_XI_BINNING_SELECTOR : Int32 = 427
+
+pub const CAP_PROP_XI_BINNING_VERTICAL : Int32 = 428
+
+pub const CAP_PROP_XI_BPC : Int32 = 445
+
+pub const CAP_PROP_XI_BUFFERS_QUEUE_SIZE : Int32 = 551
+
+pub const CAP_PROP_XI_BUFFER_POLICY : Int32 = 540
+
+pub const CAP_PROP_XI_CC_MATRIX_00 : Int32 = 479
+
+pub const CAP_PROP_XI_CC_MATRIX_01 : Int32 = 480
+
+pub const CAP_PROP_XI_CC_MATRIX_02 : Int32 = 481
+
+pub const CAP_PROP_XI_CC_MATRIX_03 : Int32 = 482
+
+pub const CAP_PROP_XI_CC_MATRIX_10 : Int32 = 483
+
+pub const CAP_PROP_XI_CC_MATRIX_11 : Int32 = 484
+
+pub const CAP_PROP_XI_CC_MATRIX_12 : Int32 = 485
+
+pub const CAP_PROP_XI_CC_MATRIX_13 : Int32 = 486
+
+pub const CAP_PROP_XI_CC_MATRIX_20 : Int32 = 487
+
+pub const CAP_PROP_XI_CC_MATRIX_21 : Int32 = 488
+
+pub const CAP_PROP_XI_CC_MATRIX_22 : Int32 = 489
+
+pub const CAP_PROP_XI_CC_MATRIX_23 : Int32 = 490
+
+pub const CAP_PROP_XI_CC_MATRIX_30 : Int32 = 491
+
+pub const CAP_PROP_XI_CC_MATRIX_31 : Int32 = 492
+
+pub const CAP_PROP_XI_CC_MATRIX_32 : Int32 = 493
+
+pub const CAP_PROP_XI_CC_MATRIX_33 : Int32 = 494
+
+pub const CAP_PROP_XI_CHIP_TEMP : Int32 = 468
+
+pub const CAP_PROP_XI_CMS : Int32 = 470
+
+pub const CAP_PROP_XI_COLOR_FILTER_ARRAY : Int32 = 475
+
+pub const CAP_PROP_XI_COLUMN_FPN_CORRECTION : Int32 = 555
+
+pub const CAP_PROP_XI_COOLING : Int32 = 466
+
+pub const CAP_PROP_XI_COUNTER_SELECTOR : Int32 = 536
+
+pub const CAP_PROP_XI_COUNTER_VALUE : Int32 = 537
+
+pub const CAP_PROP_XI_DATA_FORMAT : Int32 = 401
+
+pub const CAP_PROP_XI_DEBOUNCE_EN : Int32 = 507
+
+pub const CAP_PROP_XI_DEBOUNCE_POL : Int32 = 510
+
+pub const CAP_PROP_XI_DEBOUNCE_T0 : Int32 = 508
+
+pub const CAP_PROP_XI_DEBOUNCE_T1 : Int32 = 509
+
+pub const CAP_PROP_XI_DEBUG_LEVEL : Int32 = 572
+
+pub const CAP_PROP_XI_DECIMATION_HORIZONTAL : Int32 = 433
+
+pub const CAP_PROP_XI_DECIMATION_PATTERN : Int32 = 434
+
+pub const CAP_PROP_XI_DECIMATION_SELECTOR : Int32 = 431
+
+pub const CAP_PROP_XI_DECIMATION_VERTICAL : Int32 = 432
+
+pub const CAP_PROP_XI_DEFAULT_CC_MATRIX : Int32 = 495
+
+pub const CAP_PROP_XI_DEVICE_MODEL_ID : Int32 = 521
+
+pub const CAP_PROP_XI_DEVICE_RESET : Int32 = 554
+
+pub const CAP_PROP_XI_DEVICE_SN : Int32 = 522
+
+pub const CAP_PROP_XI_DOWNSAMPLING : Int32 = 400
+
+pub const CAP_PROP_XI_DOWNSAMPLING_TYPE : Int32 = 426
+
+pub const CAP_PROP_XI_EXPOSURE : Int32 = 421
+
+pub const CAP_PROP_XI_EXPOSURE_BURST_COUNT : Int32 = 422
+
+pub const CAP_PROP_XI_EXP_PRIORITY : Int32 = 416
+
+pub const CAP_PROP_XI_FFS_ACCESS_KEY : Int32 = 583
+
+pub const CAP_PROP_XI_FFS_FILE_ID : Int32 = 594
+
+pub const CAP_PROP_XI_FFS_FILE_SIZE : Int32 = 580
+
+pub const CAP_PROP_XI_FRAMERATE : Int32 = 535
+
+pub const CAP_PROP_XI_FREE_FFS_SIZE : Int32 = 581
+
+pub const CAP_PROP_XI_GAIN : Int32 = 424
+
+pub const CAP_PROP_XI_GAIN_SELECTOR : Int32 = 423
+
+pub const CAP_PROP_XI_GAMMAC : Int32 = 477
+
+pub const CAP_PROP_XI_GAMMAY : Int32 = 476
+
+pub const CAP_PROP_XI_GPI_LEVEL : Int32 = 408
+
+pub const CAP_PROP_XI_GPI_MODE : Int32 = 407
+
+pub const CAP_PROP_XI_GPI_SELECTOR : Int32 = 406
+
+pub const CAP_PROP_XI_GPO_MODE : Int32 = 410
+
+pub const CAP_PROP_XI_GPO_SELECTOR : Int32 = 409
+
+pub const CAP_PROP_XI_HDR : Int32 = 559
+
+pub const CAP_PROP_XI_HDR_KNEEPOINT_COUNT : Int32 = 560
+
+pub const CAP_PROP_XI_HDR_T1 : Int32 = 561
+
+pub const CAP_PROP_XI_HDR_T2 : Int32 = 562
+
+pub const CAP_PROP_XI_HEIGHT : Int32 = 452
+
+pub const CAP_PROP_XI_HOUS_BACK_SIDE_TEMP : Int32 = 590
+
+pub const CAP_PROP_XI_HOUS_TEMP : Int32 = 469
+
+pub const CAP_PROP_XI_HW_REVISION : Int32 = 571
+
+pub const CAP_PROP_XI_IMAGE_BLACK_LEVEL : Int32 = 565
+
+pub const CAP_PROP_XI_IMAGE_DATA_BIT_DEPTH : Int32 = 462
+
+pub const CAP_PROP_XI_IMAGE_DATA_FORMAT : Int32 = 435
+
+pub const CAP_PROP_XI_IMAGE_DATA_FORMAT_RGB32_ALPHA : Int32 = 529
+
+pub const CAP_PROP_XI_IMAGE_IS_COLOR : Int32 = 474
+
+pub const CAP_PROP_XI_IMAGE_PAYLOAD_SIZE : Int32 = 530
+
+pub const CAP_PROP_XI_IS_COOLED : Int32 = 465
+
+pub const CAP_PROP_XI_IS_DEVICE_EXIST : Int32 = 547
+
+pub const CAP_PROP_XI_KNEEPOINT1 : Int32 = 563
+
+pub const CAP_PROP_XI_KNEEPOINT2 : Int32 = 564
+
+pub const CAP_PROP_XI_LED_MODE : Int32 = 412
+
+pub const CAP_PROP_XI_LED_SELECTOR : Int32 = 411
+
+pub const CAP_PROP_XI_LENS_APERTURE_VALUE : Int32 = 512
+
+pub const CAP_PROP_XI_LENS_FEATURE : Int32 = 518
+
+pub const CAP_PROP_XI_LENS_FEATURE_SELECTOR : Int32 = 517
+
+pub const CAP_PROP_XI_LENS_FOCAL_LENGTH : Int32 = 516
+
+pub const CAP_PROP_XI_LENS_FOCUS_DISTANCE : Int32 = 515
+
+pub const CAP_PROP_XI_LENS_FOCUS_MOVE : Int32 = 514
+
+pub const CAP_PROP_XI_LENS_FOCUS_MOVEMENT_VALUE : Int32 = 513
+
+pub const CAP_PROP_XI_LENS_MODE : Int32 = 511
+
+pub const CAP_PROP_XI_LIMIT_BANDWIDTH : Int32 = 459
+
+pub const CAP_PROP_XI_LUT_EN : Int32 = 541
+
+pub const CAP_PROP_XI_LUT_INDEX : Int32 = 542
+
+pub const CAP_PROP_XI_LUT_VALUE : Int32 = 543
+
+pub const CAP_PROP_XI_MANUAL_WB : Int32 = 413
+
+pub const CAP_PROP_XI_OFFSET_X : Int32 = 402
+
+pub const CAP_PROP_XI_OFFSET_Y : Int32 = 403
+
+pub const CAP_PROP_XI_OUTPUT_DATA_BIT_DEPTH : Int32 = 461
+
+pub const CAP_PROP_XI_OUTPUT_DATA_PACKING : Int32 = 463
+
+pub const CAP_PROP_XI_OUTPUT_DATA_PACKING_TYPE : Int32 = 464
+
+pub const CAP_PROP_XI_RECENT_FRAME : Int32 = 553
+
+pub const CAP_PROP_XI_REGION_MODE : Int32 = 595
+
+pub const CAP_PROP_XI_REGION_SELECTOR : Int32 = 589
+
+pub const CAP_PROP_XI_ROW_FPN_CORRECTION : Int32 = 591
+
+pub const CAP_PROP_XI_SENSOR_BOARD_TEMP : Int32 = 596
+
+pub const CAP_PROP_XI_SENSOR_CLOCK_FREQ_HZ : Int32 = 532
+
+pub const CAP_PROP_XI_SENSOR_CLOCK_FREQ_INDEX : Int32 = 533
+
+pub const CAP_PROP_XI_SENSOR_DATA_BIT_DEPTH : Int32 = 460
+
+pub const CAP_PROP_XI_SENSOR_FEATURE_SELECTOR : Int32 = 585
+
+pub const CAP_PROP_XI_SENSOR_FEATURE_VALUE : Int32 = 586
+
+pub const CAP_PROP_XI_SENSOR_MODE : Int32 = 558
+
+pub const CAP_PROP_XI_SENSOR_OUTPUT_CHANNEL_COUNT : Int32 = 534
+
+pub const CAP_PROP_XI_SENSOR_TAPS : Int32 = 437
+
+pub const CAP_PROP_XI_SHARPNESS : Int32 = 478
+
+pub const CAP_PROP_XI_SHUTTER_TYPE : Int32 = 436
+
+pub const CAP_PROP_XI_TARGET_TEMP : Int32 = 467
+
+pub const CAP_PROP_XI_TEST_PATTERN : Int32 = 588
+
+pub const CAP_PROP_XI_TEST_PATTERN_GENERATOR_SELECTOR : Int32 = 587
+
+pub const CAP_PROP_XI_TIMEOUT : Int32 = 420
+
+pub const CAP_PROP_XI_TRANSPORT_PIXEL_FORMAT : Int32 = 531
+
+pub const CAP_PROP_XI_TRG_DELAY : Int32 = 544
+
+pub const CAP_PROP_XI_TRG_SELECTOR : Int32 = 498
+
+pub const CAP_PROP_XI_TRG_SOFTWARE : Int32 = 405
+
+pub const CAP_PROP_XI_TRG_SOURCE : Int32 = 404
+
+pub const CAP_PROP_XI_TS_RST_MODE : Int32 = 545
+
+pub const CAP_PROP_XI_TS_RST_SOURCE : Int32 = 546
+
+pub const CAP_PROP_XI_USED_FFS_SIZE : Int32 = 582
+
+pub const CAP_PROP_XI_WB_KB : Int32 = 450
+
+pub const CAP_PROP_XI_WB_KG : Int32 = 449
+
+pub const CAP_PROP_XI_WB_KR : Int32 = 448
+
+pub const CAP_PROP_XI_WIDTH : Int32 = 451
+
+pub const CAP_PROP_ZOOM : Int32 = 27
+
+pub const CAP_PVAPI : Int32 = 800
+
+pub const CAP_PVAPI_DECIMATION_2OUTOF16 : Int32 = 8
+
+pub const CAP_PVAPI_DECIMATION_2OUTOF4 : Int32 = 2
+
+pub const CAP_PVAPI_DECIMATION_2OUTOF8 : Int32 = 4
+
+pub const CAP_PVAPI_DECIMATION_OFF : Int32 = 1
+
+pub const CAP_PVAPI_FSTRIGMODE_FIXEDRATE : Int32 = 3
+
+pub const CAP_PVAPI_FSTRIGMODE_FREERUN : Int32 = 0
+
+pub const CAP_PVAPI_FSTRIGMODE_SOFTWARE : Int32 = 4
+
+pub const CAP_PVAPI_FSTRIGMODE_SYNCIN1 : Int32 = 1
+
+pub const CAP_PVAPI_FSTRIGMODE_SYNCIN2 : Int32 = 2
+
+pub const CAP_PVAPI_PIXELFORMAT_BAYER16 : Int32 = 4
+
+pub const CAP_PVAPI_PIXELFORMAT_BAYER8 : Int32 = 3
+
+pub const CAP_PVAPI_PIXELFORMAT_BGR24 : Int32 = 6
+
+pub const CAP_PVAPI_PIXELFORMAT_BGRA32 : Int32 = 8
+
+pub const CAP_PVAPI_PIXELFORMAT_MONO16 : Int32 = 2
+
+pub const CAP_PVAPI_PIXELFORMAT_MONO8 : Int32 = 1
+
+pub const CAP_PVAPI_PIXELFORMAT_RGB24 : Int32 = 5
+
+pub const CAP_PVAPI_PIXELFORMAT_RGBA32 : Int32 = 7
+
+pub const CAP_REALSENSE : Int32 = 1500
+
+pub const CAP_UEYE : Int32 = 2500
+
+pub const CAP_V4L : Int32 = 200
+
+pub const CAP_V4L2 : Int32 = 200
+
+pub const CAP_WINRT : Int32 = 1410
+
+pub const CAP_XIAPI : Int32 = 1100
+
+pub const CAP_XINE : Int32 = 2400
+
+pub const CCL_BBDT : Int32 = 4
+
+pub const CCL_BOLELLI : Int32 = 2
+
+pub const CCL_DEFAULT : Int32 = -1
+
+pub const CCL_GRANA : Int32 = 1
+
+pub const CCL_SAUF : Int32 = 3
+
+pub const CCL_SPAGHETTI : Int32 = 5
+
+pub const CCL_WU : Int32 = 0
+
+pub const CC_STAT_AREA : Int32 = 4
+
+pub const CC_STAT_HEIGHT : Int32 = 3
+
+pub const CC_STAT_LEFT : Int32 = 0
+
+pub const CC_STAT_MAX : Int32 = 5
+
+pub const CC_STAT_TOP : Int32 = 1
+
+pub const CC_STAT_WIDTH : Int32 = 2
+
+pub const CHAIN_APPROX_NONE : Int32 = 1
+
+pub const CHAIN_APPROX_SIMPLE : Int32 = 2
+
+pub const CHAIN_APPROX_TC89_KCOS : Int32 = 4
+
+pub const CHAIN_APPROX_TC89_L1 : Int32 = 3
+
+pub const CHAIN_CODE : Int32 = 0
+
+pub const CIRCLES_GRID_FINDER_PARAMETERS_ASYMMETRIC_GRID : Int32 = 1
+
+pub const CIRCLES_GRID_FINDER_PARAMETERS_SYMMETRIC_GRID : Int32 = 0
+
+pub const CMP_EQ : Int32 = 0
+
+pub const CMP_GE : Int32 = 2
+
+pub const CMP_GT : Int32 = 1
+
+pub const CMP_LE : Int32 = 4
+
+pub const CMP_LT : Int32 = 3
+
+pub const CMP_NE : Int32 = 5
+
+pub const COLORMAP_AUTUMN : Int32 = 0
+
+pub const COLORMAP_BONE : Int32 = 1
+
+pub const COLORMAP_CIVIDIS : Int32 = 17
+
+pub const COLORMAP_COOL : Int32 = 8
+
+pub const COLORMAP_DEEPGREEN : Int32 = 21
+
+pub const COLORMAP_HOT : Int32 = 11
+
+pub const COLORMAP_HSV : Int32 = 9
+
+pub const COLORMAP_INFERNO : Int32 = 14
+
+pub const COLORMAP_JET : Int32 = 2
+
+pub const COLORMAP_MAGMA : Int32 = 13
+
+pub const COLORMAP_OCEAN : Int32 = 5
+
+pub const COLORMAP_PARULA : Int32 = 12
+
+pub const COLORMAP_PINK : Int32 = 10
+
+pub const COLORMAP_PLASMA : Int32 = 15
+
+pub const COLORMAP_RAINBOW : Int32 = 4
+
+pub const COLORMAP_SPRING : Int32 = 7
+
+pub const COLORMAP_SUMMER : Int32 = 6
+
+pub const COLORMAP_TURBO : Int32 = 20
+
+pub const COLORMAP_TWILIGHT : Int32 = 18
+
+pub const COLORMAP_TWILIGHT_SHIFTED : Int32 = 19
+
+pub const COLORMAP_VIRIDIS : Int32 = 16
+
+pub const COLORMAP_WINTER : Int32 = 3
+
+pub const COLOR_BAYER_BG2BGR : Int32 = 46
+
+pub const COLOR_BAYER_BG2BGRA : Int32 = 139
+
+pub const COLOR_BAYER_BG2BGR_EA : Int32 = 135
+
+pub const COLOR_BAYER_BG2BGR_VNG : Int32 = 62
+
+pub const COLOR_BAYER_BG2GRAY : Int32 = 86
+
+pub const COLOR_BAYER_BG2RGB : Int32 = 48
+
+pub const COLOR_BAYER_BG2RGBA : Int32 = 141
+
+pub const COLOR_BAYER_BG2RGB_EA : Int32 = 137
+
+pub const COLOR_BAYER_BG2RGB_VNG : Int32 = 64
+
+pub const COLOR_BAYER_BGGR2BGR : Int32 = 48
+
+pub const COLOR_BAYER_BGGR2BGRA : Int32 = 141
+
+pub const COLOR_BAYER_BGGR2BGR_EA : Int32 = 137
+
+pub const COLOR_BAYER_BGGR2BGR_VNG : Int32 = 64
+
+pub const COLOR_BAYER_BGGR2GRAY : Int32 = 88
+
+pub const COLOR_BAYER_BGGR2RGB : Int32 = 46
+
+pub const COLOR_BAYER_BGGR2RGBA : Int32 = 139
+
+pub const COLOR_BAYER_BGGR2RGB_EA : Int32 = 135
+
+pub const COLOR_BAYER_BGGR2RGB_VNG : Int32 = 62
+
+pub const COLOR_BAYER_GB2BGR : Int32 = 47
+
+pub const COLOR_BAYER_GB2BGRA : Int32 = 140
+
+pub const COLOR_BAYER_GB2BGR_EA : Int32 = 136
+
+pub const COLOR_BAYER_GB2BGR_VNG : Int32 = 63
+
+pub const COLOR_BAYER_GB2GRAY : Int32 = 87
+
+pub const COLOR_BAYER_GB2RGB : Int32 = 49
+
+pub const COLOR_BAYER_GB2RGBA : Int32 = 142
+
+pub const COLOR_BAYER_GB2RGB_EA : Int32 = 138
+
+pub const COLOR_BAYER_GB2RGB_VNG : Int32 = 65
+
+pub const COLOR_BAYER_GBRG2BGR : Int32 = 49
+
+pub const COLOR_BAYER_GBRG2BGRA : Int32 = 142
+
+pub const COLOR_BAYER_GBRG2BGR_EA : Int32 = 138
+
+pub const COLOR_BAYER_GBRG2BGR_VNG : Int32 = 65
+
+pub const COLOR_BAYER_GBRG2GRAY : Int32 = 89
+
+pub const COLOR_BAYER_GBRG2RGB : Int32 = 47
+
+pub const COLOR_BAYER_GBRG2RGBA : Int32 = 140
+
+pub const COLOR_BAYER_GBRG2RGB_EA : Int32 = 136
+
+pub const COLOR_BAYER_GBRG2RGB_VNG : Int32 = 63
+
+pub const COLOR_BAYER_GR2BGR : Int32 = 49
+
+pub const COLOR_BAYER_GR2BGRA : Int32 = 142
+
+pub const COLOR_BAYER_GR2BGR_EA : Int32 = 138
+
+pub const COLOR_BAYER_GR2BGR_VNG : Int32 = 65
+
+pub const COLOR_BAYER_GR2GRAY : Int32 = 89
+
+pub const COLOR_BAYER_GR2RGB : Int32 = 47
+
+pub const COLOR_BAYER_GR2RGBA : Int32 = 140
+
+pub const COLOR_BAYER_GR2RGB_EA : Int32 = 136
+
+pub const COLOR_BAYER_GR2RGB_VNG : Int32 = 63
+
+pub const COLOR_BAYER_GRBG2BGR : Int32 = 47
+
+pub const COLOR_BAYER_GRBG2BGRA : Int32 = 140
+
+pub const COLOR_BAYER_GRBG2BGR_EA : Int32 = 136
+
+pub const COLOR_BAYER_GRBG2BGR_VNG : Int32 = 63
+
+pub const COLOR_BAYER_GRBG2GRAY : Int32 = 87
+
+pub const COLOR_BAYER_GRBG2RGB : Int32 = 49
+
+pub const COLOR_BAYER_GRBG2RGBA : Int32 = 142
+
+pub const COLOR_BAYER_GRBG2RGB_EA : Int32 = 138
+
+pub const COLOR_BAYER_GRBG2RGB_VNG : Int32 = 65
+
+pub const COLOR_BAYER_RG2BGR : Int32 = 48
+
+pub const COLOR_BAYER_RG2BGRA : Int32 = 141
+
+pub const COLOR_BAYER_RG2BGR_EA : Int32 = 137
+
+pub const COLOR_BAYER_RG2BGR_VNG : Int32 = 64
+
+pub const COLOR_BAYER_RG2GRAY : Int32 = 88
+
+pub const COLOR_BAYER_RG2RGB : Int32 = 46
+
+pub const COLOR_BAYER_RG2RGBA : Int32 = 139
+
+pub const COLOR_BAYER_RG2RGB_EA : Int32 = 135
+
+pub const COLOR_BAYER_RG2RGB_VNG : Int32 = 62
+
+pub const COLOR_BAYER_RGGB2BGR : Int32 = 46
+
+pub const COLOR_BAYER_RGGB2BGRA : Int32 = 139
+
+pub const COLOR_BAYER_RGGB2BGR_EA : Int32 = 135
+
+pub const COLOR_BAYER_RGGB2BGR_VNG : Int32 = 62
+
+pub const COLOR_BAYER_RGGB2GRAY : Int32 = 86
+
+pub const COLOR_BAYER_RGGB2RGB : Int32 = 48
+
+pub const COLOR_BAYER_RGGB2RGBA : Int32 = 141
+
+pub const COLOR_BAYER_RGGB2RGB_EA : Int32 = 137
+
+pub const COLOR_BAYER_RGGB2RGB_VNG : Int32 = 64
+
+pub const COLOR_BGR2BGR555 : Int32 = 22
+
+pub const COLOR_BGR2BGR565 : Int32 = 12
+
+pub const COLOR_BGR2BGRA : Int32 = 0
+
+pub const COLOR_BGR2GRAY : Int32 = 6
+
+pub const COLOR_BGR2HLS : Int32 = 52
+
+pub const COLOR_BGR2HLS_FULL : Int32 = 68
+
+pub const COLOR_BGR2HSV : Int32 = 40
+
+pub const COLOR_BGR2HSV_FULL : Int32 = 66
+
+pub const COLOR_BGR2LAB : Int32 = 44
+
+pub const COLOR_BGR2LUV : Int32 = 50
+
+pub const COLOR_BGR2Lab : Int32 = 44
+
+pub const COLOR_BGR2Luv : Int32 = 50
+
+pub const COLOR_BGR2OKLAB : Int32 = 155
+
+pub const COLOR_BGR2Oklab : Int32 = 155
+
+pub const COLOR_BGR2RGB : Int32 = 4
+
+pub const COLOR_BGR2RGBA : Int32 = 2
+
+pub const COLOR_BGR2XYZ : Int32 = 32
+
+pub const COLOR_BGR2YCR_CB : Int32 = 36
+
+pub const COLOR_BGR2YCrCb : Int32 = 36
+
+pub const COLOR_BGR2YUV : Int32 = 82
+
+pub const COLOR_BGR2YUV_I420 : Int32 = 128
+
+pub const COLOR_BGR2YUV_IYUV : Int32 = 128
+
+pub const COLOR_BGR2YUV_UYNV : Int32 = 144
+
+pub const COLOR_BGR2YUV_UYVY : Int32 = 144
+
+pub const COLOR_BGR2YUV_Y422 : Int32 = 144
+
+pub const COLOR_BGR2YUV_YUNV : Int32 = 148
+
+pub const COLOR_BGR2YUV_YUY2 : Int32 = 148
+
+pub const COLOR_BGR2YUV_YUYV : Int32 = 148
+
+pub const COLOR_BGR2YUV_YV12 : Int32 = 132
+
+pub const COLOR_BGR2YUV_YVYU : Int32 = 150
+
+pub const COLOR_BGR5552BGR : Int32 = 24
+
+pub const COLOR_BGR5552BGRA : Int32 = 28
+
+pub const COLOR_BGR5552GRAY : Int32 = 31
+
+pub const COLOR_BGR5552RGB : Int32 = 25
+
+pub const COLOR_BGR5552RGBA : Int32 = 29
+
+pub const COLOR_BGR5652BGR : Int32 = 14
+
+pub const COLOR_BGR5652BGRA : Int32 = 18
+
+pub const COLOR_BGR5652GRAY : Int32 = 21
+
+pub const COLOR_BGR5652RGB : Int32 = 15
+
+pub const COLOR_BGR5652RGBA : Int32 = 19
+
+pub const COLOR_BGRA2BGR : Int32 = 1
+
+pub const COLOR_BGRA2BGR555 : Int32 = 26
+
+pub const COLOR_BGRA2BGR565 : Int32 = 16
+
+pub const COLOR_BGRA2GRAY : Int32 = 10
+
+pub const COLOR_BGRA2RGB : Int32 = 3
+
+pub const COLOR_BGRA2RGBA : Int32 = 5
+
+pub const COLOR_BGRA2YUV_I420 : Int32 = 130
+
+pub const COLOR_BGRA2YUV_IYUV : Int32 = 130
+
+pub const COLOR_BGRA2YUV_UYNV : Int32 = 146
+
+pub const COLOR_BGRA2YUV_UYVY : Int32 = 146
+
+pub const COLOR_BGRA2YUV_Y422 : Int32 = 146
+
+pub const COLOR_BGRA2YUV_YUNV : Int32 = 152
+
+pub const COLOR_BGRA2YUV_YUY2 : Int32 = 152
+
+pub const COLOR_BGRA2YUV_YUYV : Int32 = 152
+
+pub const COLOR_BGRA2YUV_YV12 : Int32 = 134
+
+pub const COLOR_BGRA2YUV_YVYU : Int32 = 154
+
+pub const COLOR_BayerBG2BGR : Int32 = 46
+
+pub const COLOR_BayerBG2BGRA : Int32 = 139
+
+pub const COLOR_BayerBG2BGR_EA : Int32 = 135
+
+pub const COLOR_BayerBG2BGR_VNG : Int32 = 62
+
+pub const COLOR_BayerBG2GRAY : Int32 = 86
+
+pub const COLOR_BayerBG2RGB : Int32 = 48
+
+pub const COLOR_BayerBG2RGBA : Int32 = 141
+
+pub const COLOR_BayerBG2RGB_EA : Int32 = 137
+
+pub const COLOR_BayerBG2RGB_VNG : Int32 = 64
+
+pub const COLOR_BayerBGGR2BGR : Int32 = 48
+
+pub const COLOR_BayerBGGR2BGRA : Int32 = 141
+
+pub const COLOR_BayerBGGR2BGR_EA : Int32 = 137
+
+pub const COLOR_BayerBGGR2BGR_VNG : Int32 = 64
+
+pub const COLOR_BayerBGGR2GRAY : Int32 = 88
+
+pub const COLOR_BayerBGGR2RGB : Int32 = 46
+
+pub const COLOR_BayerBGGR2RGBA : Int32 = 139
+
+pub const COLOR_BayerBGGR2RGB_EA : Int32 = 135
+
+pub const COLOR_BayerBGGR2RGB_VNG : Int32 = 62
+
+pub const COLOR_BayerGB2BGR : Int32 = 47
+
+pub const COLOR_BayerGB2BGRA : Int32 = 140
+
+pub const COLOR_BayerGB2BGR_EA : Int32 = 136
+
+pub const COLOR_BayerGB2BGR_VNG : Int32 = 63
+
+pub const COLOR_BayerGB2GRAY : Int32 = 87
+
+pub const COLOR_BayerGB2RGB : Int32 = 49
+
+pub const COLOR_BayerGB2RGBA : Int32 = 142
+
+pub const COLOR_BayerGB2RGB_EA : Int32 = 138
+
+pub const COLOR_BayerGB2RGB_VNG : Int32 = 65
+
+pub const COLOR_BayerGBRG2BGR : Int32 = 49
+
+pub const COLOR_BayerGBRG2BGRA : Int32 = 142
+
+pub const COLOR_BayerGBRG2BGR_EA : Int32 = 138
+
+pub const COLOR_BayerGBRG2BGR_VNG : Int32 = 65
+
+pub const COLOR_BayerGBRG2GRAY : Int32 = 89
+
+pub const COLOR_BayerGBRG2RGB : Int32 = 47
+
+pub const COLOR_BayerGBRG2RGBA : Int32 = 140
+
+pub const COLOR_BayerGBRG2RGB_EA : Int32 = 136
+
+pub const COLOR_BayerGBRG2RGB_VNG : Int32 = 63
+
+pub const COLOR_BayerGR2BGR : Int32 = 49
+
+pub const COLOR_BayerGR2BGRA : Int32 = 142
+
+pub const COLOR_BayerGR2BGR_EA : Int32 = 138
+
+pub const COLOR_BayerGR2BGR_VNG : Int32 = 65
+
+pub const COLOR_BayerGR2GRAY : Int32 = 89
+
+pub const COLOR_BayerGR2RGB : Int32 = 47
+
+pub const COLOR_BayerGR2RGBA : Int32 = 140
+
+pub const COLOR_BayerGR2RGB_EA : Int32 = 136
+
+pub const COLOR_BayerGR2RGB_VNG : Int32 = 63
+
+pub const COLOR_BayerGRBG2BGR : Int32 = 47
+
+pub const COLOR_BayerGRBG2BGRA : Int32 = 140
+
+pub const COLOR_BayerGRBG2BGR_EA : Int32 = 136
+
+pub const COLOR_BayerGRBG2BGR_VNG : Int32 = 63
+
+pub const COLOR_BayerGRBG2GRAY : Int32 = 87
+
+pub const COLOR_BayerGRBG2RGB : Int32 = 49
+
+pub const COLOR_BayerGRBG2RGBA : Int32 = 142
+
+pub const COLOR_BayerGRBG2RGB_EA : Int32 = 138
+
+pub const COLOR_BayerGRBG2RGB_VNG : Int32 = 65
+
+pub const COLOR_BayerRG2BGR : Int32 = 48
+
+pub const COLOR_BayerRG2BGRA : Int32 = 141
+
+pub const COLOR_BayerRG2BGR_EA : Int32 = 137
+
+pub const COLOR_BayerRG2BGR_VNG : Int32 = 64
+
+pub const COLOR_BayerRG2GRAY : Int32 = 88
+
+pub const COLOR_BayerRG2RGB : Int32 = 46
+
+pub const COLOR_BayerRG2RGBA : Int32 = 139
+
+pub const COLOR_BayerRG2RGB_EA : Int32 = 135
+
+pub const COLOR_BayerRG2RGB_VNG : Int32 = 62
+
+pub const COLOR_BayerRGGB2BGR : Int32 = 46
+
+pub const COLOR_BayerRGGB2BGRA : Int32 = 139
+
+pub const COLOR_BayerRGGB2BGR_EA : Int32 = 135
+
+pub const COLOR_BayerRGGB2BGR_VNG : Int32 = 62
+
+pub const COLOR_BayerRGGB2GRAY : Int32 = 86
+
+pub const COLOR_BayerRGGB2RGB : Int32 = 48
+
+pub const COLOR_BayerRGGB2RGBA : Int32 = 141
+
+pub const COLOR_BayerRGGB2RGB_EA : Int32 = 137
+
+pub const COLOR_BayerRGGB2RGB_VNG : Int32 = 64
+
+pub const COLOR_COLORCVT_MAX : Int32 = 159
+
+pub const COLOR_GRAY2BGR : Int32 = 8
+
+pub const COLOR_GRAY2BGR555 : Int32 = 30
+
+pub const COLOR_GRAY2BGR565 : Int32 = 20
+
+pub const COLOR_GRAY2BGRA : Int32 = 9
+
+pub const COLOR_GRAY2RGB : Int32 = 8
+
+pub const COLOR_GRAY2RGBA : Int32 = 9
+
+pub const COLOR_HLS2BGR : Int32 = 60
+
+pub const COLOR_HLS2BGR_FULL : Int32 = 72
+
+pub const COLOR_HLS2RGB : Int32 = 61
+
+pub const COLOR_HLS2RGB_FULL : Int32 = 73
+
+pub const COLOR_HSV2BGR : Int32 = 54
+
+pub const COLOR_HSV2BGR_FULL : Int32 = 70
+
+pub const COLOR_HSV2RGB : Int32 = 55
+
+pub const COLOR_HSV2RGB_FULL : Int32 = 71
+
+pub const COLOR_LAB2BGR : Int32 = 56
+
+pub const COLOR_LAB2LBGR : Int32 = 78
+
+pub const COLOR_LAB2LRGB : Int32 = 79
+
+pub const COLOR_LAB2RGB : Int32 = 57
+
+pub const COLOR_LBGR2LAB : Int32 = 74
+
+pub const COLOR_LBGR2LUV : Int32 = 76
+
+pub const COLOR_LBGR2Lab : Int32 = 74
+
+pub const COLOR_LBGR2Luv : Int32 = 76
+
+pub const COLOR_LRGB2LAB : Int32 = 75
+
+pub const COLOR_LRGB2LUV : Int32 = 77
+
+pub const COLOR_LRGB2Lab : Int32 = 75
+
+pub const COLOR_LRGB2Luv : Int32 = 77
+
+pub const COLOR_LUV2BGR : Int32 = 58
+
+pub const COLOR_LUV2LBGR : Int32 = 80
+
+pub const COLOR_LUV2LRGB : Int32 = 81
+
+pub const COLOR_LUV2RGB : Int32 = 59
+
+pub const COLOR_Lab2BGR : Int32 = 56
+
+pub const COLOR_Lab2LBGR : Int32 = 78
+
+pub const COLOR_Lab2LRGB : Int32 = 79
+
+pub const COLOR_Lab2RGB : Int32 = 57
+
+pub const COLOR_Luv2BGR : Int32 = 58
+
+pub const COLOR_Luv2LBGR : Int32 = 80
+
+pub const COLOR_Luv2LRGB : Int32 = 81
+
+pub const COLOR_Luv2RGB : Int32 = 59
+
+pub const COLOR_M_RGBA2RGBA : Int32 = 126
+
+pub const COLOR_OKLAB2BGR : Int32 = 157
+
+pub const COLOR_OKLAB2RGB : Int32 = 158
+
+pub const COLOR_Oklab2BGR : Int32 = 157
+
+pub const COLOR_Oklab2RGB : Int32 = 158
+
+pub const COLOR_RGB2BGR : Int32 = 4
+
+pub const COLOR_RGB2BGR555 : Int32 = 23
+
+pub const COLOR_RGB2BGR565 : Int32 = 13
+
+pub const COLOR_RGB2BGRA : Int32 = 2
+
+pub const COLOR_RGB2GRAY : Int32 = 7
+
+pub const COLOR_RGB2HLS : Int32 = 53
+
+pub const COLOR_RGB2HLS_FULL : Int32 = 69
+
+pub const COLOR_RGB2HSV : Int32 = 41
+
+pub const COLOR_RGB2HSV_FULL : Int32 = 67
+
+pub const COLOR_RGB2LAB : Int32 = 45
+
+pub const COLOR_RGB2LUV : Int32 = 51
+
+pub const COLOR_RGB2Lab : Int32 = 45
+
+pub const COLOR_RGB2Luv : Int32 = 51
+
+pub const COLOR_RGB2OKLAB : Int32 = 156
+
+pub const COLOR_RGB2Oklab : Int32 = 156
+
+pub const COLOR_RGB2RGBA : Int32 = 0
+
+pub const COLOR_RGB2XYZ : Int32 = 33
+
+pub const COLOR_RGB2YCR_CB : Int32 = 37
+
+pub const COLOR_RGB2YCrCb : Int32 = 37
+
+pub const COLOR_RGB2YUV : Int32 = 83
+
+pub const COLOR_RGB2YUV_I420 : Int32 = 127
+
+pub const COLOR_RGB2YUV_IYUV : Int32 = 127
+
+pub const COLOR_RGB2YUV_UYNV : Int32 = 143
+
+pub const COLOR_RGB2YUV_UYVY : Int32 = 143
+
+pub const COLOR_RGB2YUV_Y422 : Int32 = 143
+
+pub const COLOR_RGB2YUV_YUNV : Int32 = 147
+
+pub const COLOR_RGB2YUV_YUY2 : Int32 = 147
+
+pub const COLOR_RGB2YUV_YUYV : Int32 = 147
+
+pub const COLOR_RGB2YUV_YV12 : Int32 = 131
+
+pub const COLOR_RGB2YUV_YVYU : Int32 = 149
+
+pub const COLOR_RGBA2BGR : Int32 = 3
+
+pub const COLOR_RGBA2BGR555 : Int32 = 27
+
+pub const COLOR_RGBA2BGR565 : Int32 = 17
+
+pub const COLOR_RGBA2BGRA : Int32 = 5
+
+pub const COLOR_RGBA2GRAY : Int32 = 11
+
+pub const COLOR_RGBA2M_RGBA : Int32 = 125
+
+pub const COLOR_RGBA2RGB : Int32 = 1
+
+pub const COLOR_RGBA2YUV_I420 : Int32 = 129
+
+pub const COLOR_RGBA2YUV_IYUV : Int32 = 129
+
+pub const COLOR_RGBA2YUV_UYNV : Int32 = 145
+
+pub const COLOR_RGBA2YUV_UYVY : Int32 = 145
+
+pub const COLOR_RGBA2YUV_Y422 : Int32 = 145
+
+pub const COLOR_RGBA2YUV_YUNV : Int32 = 151
+
+pub const COLOR_RGBA2YUV_YUY2 : Int32 = 151
+
+pub const COLOR_RGBA2YUV_YUYV : Int32 = 151
+
+pub const COLOR_RGBA2YUV_YV12 : Int32 = 133
+
+pub const COLOR_RGBA2YUV_YVYU : Int32 = 153
+
+pub const COLOR_RGBA2mRGBA : Int32 = 125
+
+pub const COLOR_XYZ2BGR : Int32 = 34
+
+pub const COLOR_XYZ2RGB : Int32 = 35
+
+pub const COLOR_YCR_CB2BGR : Int32 = 38
+
+pub const COLOR_YCR_CB2RGB : Int32 = 39
+
+pub const COLOR_YCrCb2BGR : Int32 = 38
+
+pub const COLOR_YCrCb2RGB : Int32 = 39
+
+pub const COLOR_YUV2BGR : Int32 = 84
+
+pub const COLOR_YUV2BGRA_I420 : Int32 = 105
+
+pub const COLOR_YUV2BGRA_IYUV : Int32 = 105
+
+pub const COLOR_YUV2BGRA_NV12 : Int32 = 95
+
+pub const COLOR_YUV2BGRA_NV21 : Int32 = 97
+
+pub const COLOR_YUV2BGRA_UYNV : Int32 = 112
+
+pub const COLOR_YUV2BGRA_UYVY : Int32 = 112
+
+pub const COLOR_YUV2BGRA_Y422 : Int32 = 112
+
+pub const COLOR_YUV2BGRA_YUNV : Int32 = 120
+
+pub const COLOR_YUV2BGRA_YUY2 : Int32 = 120
+
+pub const COLOR_YUV2BGRA_YUYV : Int32 = 120
+
+pub const COLOR_YUV2BGRA_YV12 : Int32 = 103
+
+pub const COLOR_YUV2BGRA_YVYU : Int32 = 122
+
+pub const COLOR_YUV2BGR_I420 : Int32 = 101
+
+pub const COLOR_YUV2BGR_IYUV : Int32 = 101
+
+pub const COLOR_YUV2BGR_NV12 : Int32 = 91
+
+pub const COLOR_YUV2BGR_NV21 : Int32 = 93
+
+pub const COLOR_YUV2BGR_UYNV : Int32 = 108
+
+pub const COLOR_YUV2BGR_UYVY : Int32 = 108
+
+pub const COLOR_YUV2BGR_Y422 : Int32 = 108
+
+pub const COLOR_YUV2BGR_YUNV : Int32 = 116
+
+pub const COLOR_YUV2BGR_YUY2 : Int32 = 116
+
+pub const COLOR_YUV2BGR_YUYV : Int32 = 116
+
+pub const COLOR_YUV2BGR_YV12 : Int32 = 99
+
+pub const COLOR_YUV2BGR_YVYU : Int32 = 118
+
+pub const COLOR_YUV2GRAY_420 : Int32 = 106
+
+pub const COLOR_YUV2GRAY_I420 : Int32 = 106
+
+pub const COLOR_YUV2GRAY_IYUV : Int32 = 106
+
+pub const COLOR_YUV2GRAY_NV12 : Int32 = 106
+
+pub const COLOR_YUV2GRAY_NV21 : Int32 = 106
+
+pub const COLOR_YUV2GRAY_UYNV : Int32 = 123
+
+pub const COLOR_YUV2GRAY_UYVY : Int32 = 123
+
+pub const COLOR_YUV2GRAY_Y422 : Int32 = 123
+
+pub const COLOR_YUV2GRAY_YUNV : Int32 = 124
+
+pub const COLOR_YUV2GRAY_YUY2 : Int32 = 124
+
+pub const COLOR_YUV2GRAY_YUYV : Int32 = 124
+
+pub const COLOR_YUV2GRAY_YV12 : Int32 = 106
+
+pub const COLOR_YUV2GRAY_YVYU : Int32 = 124
+
+pub const COLOR_YUV2RGB : Int32 = 85
+
+pub const COLOR_YUV2RGBA_I420 : Int32 = 104
+
+pub const COLOR_YUV2RGBA_IYUV : Int32 = 104
+
+pub const COLOR_YUV2RGBA_NV12 : Int32 = 94
+
+pub const COLOR_YUV2RGBA_NV21 : Int32 = 96
+
+pub const COLOR_YUV2RGBA_UYNV : Int32 = 111
+
+pub const COLOR_YUV2RGBA_UYVY : Int32 = 111
+
+pub const COLOR_YUV2RGBA_Y422 : Int32 = 111
+
+pub const COLOR_YUV2RGBA_YUNV : Int32 = 119
+
+pub const COLOR_YUV2RGBA_YUY2 : Int32 = 119
+
+pub const COLOR_YUV2RGBA_YUYV : Int32 = 119
+
+pub const COLOR_YUV2RGBA_YV12 : Int32 = 102
+
+pub const COLOR_YUV2RGBA_YVYU : Int32 = 121
+
+pub const COLOR_YUV2RGB_I420 : Int32 = 100
+
+pub const COLOR_YUV2RGB_IYUV : Int32 = 100
+
+pub const COLOR_YUV2RGB_NV12 : Int32 = 90
+
+pub const COLOR_YUV2RGB_NV21 : Int32 = 92
+
+pub const COLOR_YUV2RGB_UYNV : Int32 = 107
+
+pub const COLOR_YUV2RGB_UYVY : Int32 = 107
+
+pub const COLOR_YUV2RGB_Y422 : Int32 = 107
+
+pub const COLOR_YUV2RGB_YUNV : Int32 = 115
+
+pub const COLOR_YUV2RGB_YUY2 : Int32 = 115
+
+pub const COLOR_YUV2RGB_YUYV : Int32 = 115
+
+pub const COLOR_YUV2RGB_YV12 : Int32 = 98
+
+pub const COLOR_YUV2RGB_YVYU : Int32 = 117
+
+pub const COLOR_YUV420P2BGR : Int32 = 99
+
+pub const COLOR_YUV420P2BGRA : Int32 = 103
+
+pub const COLOR_YUV420P2GRAY : Int32 = 106
+
+pub const COLOR_YUV420P2RGB : Int32 = 98
+
+pub const COLOR_YUV420P2RGBA : Int32 = 102
+
+pub const COLOR_YUV420SP2BGR : Int32 = 93
+
+pub const COLOR_YUV420SP2BGRA : Int32 = 97
+
+pub const COLOR_YUV420SP2GRAY : Int32 = 106
+
+pub const COLOR_YUV420SP2RGB : Int32 = 92
+
+pub const COLOR_YUV420SP2RGBA : Int32 = 96
+
+pub const COLOR_YUV420p2BGR : Int32 = 99
+
+pub const COLOR_YUV420p2BGRA : Int32 = 103
+
+pub const COLOR_YUV420p2GRAY : Int32 = 106
+
+pub const COLOR_YUV420p2RGB : Int32 = 98
+
+pub const COLOR_YUV420p2RGBA : Int32 = 102
+
+pub const COLOR_YUV420sp2BGR : Int32 = 93
+
+pub const COLOR_YUV420sp2BGRA : Int32 = 97
+
+pub const COLOR_YUV420sp2GRAY : Int32 = 106
+
+pub const COLOR_YUV420sp2RGB : Int32 = 92
+
+pub const COLOR_YUV420sp2RGBA : Int32 = 96
+
+pub const COLOR_mRGBA2RGBA : Int32 = 126
+
+pub const CONTOURS_MATCH_I1 : Int32 = 1
+
+pub const CONTOURS_MATCH_I2 : Int32 = 2
+
+pub const CONTOURS_MATCH_I3 : Int32 = 3
+
+pub const COVAR_COLS : Int32 = 16
+
+pub const COVAR_NORMAL : Int32 = 1
+
+pub const COVAR_ROWS : Int32 = 8
+
+pub const COVAR_SCALE : Int32 = 4
+
+pub const COVAR_SCRAMBLED : Int32 = 0
+
+pub const COVAR_USE_AVG : Int32 = 2
+
+pub const COV_POLISHER : Int32 = 3
+
+pub const CV_16BF : Int32 = 8
+
+pub const CV_16BFC1 : Int32 = 8
+
+pub const CV_16BFC2 : Int32 = 40
+
+pub const CV_16BFC3 : Int32 = 72
+
+pub const CV_16BFC4 : Int32 = 104
+
+pub const CV_16F : Int32 = 7
+
+pub const CV_16FC1 : Int32 = 7
+
+pub const CV_16FC2 : Int32 = 39
+
+pub const CV_16FC3 : Int32 = 71
+
+pub const CV_16FC4 : Int32 = 103
+
+pub const CV_16S : Int32 = 3
+
+pub const CV_16SC1 : Int32 = 3
+
+pub const CV_16SC2 : Int32 = 35
+
+pub const CV_16SC3 : Int32 = 67
+
+pub const CV_16SC4 : Int32 = 99
+
+pub const CV_16U : Int32 = 2
+
+pub const CV_16UC1 : Int32 = 2
+
+pub const CV_16UC2 : Int32 = 34
+
+pub const CV_16UC3 : Int32 = 66
+
+pub const CV_16UC4 : Int32 = 98
+
+pub const CV_32F : Int32 = 5
+
+pub const CV_32FC1 : Int32 = 5
+
+pub const CV_32FC2 : Int32 = 37
+
+pub const CV_32FC3 : Int32 = 69
+
+pub const CV_32FC4 : Int32 = 101
+
+pub const CV_32S : Int32 = 4
+
+pub const CV_32SC1 : Int32 = 4
+
+pub const CV_32SC2 : Int32 = 36
+
+pub const CV_32SC3 : Int32 = 68
+
+pub const CV_32SC4 : Int32 = 100
+
+pub const CV_32U : Int32 = 12
+
+pub const CV_32UC1 : Int32 = 12
+
+pub const CV_32UC2 : Int32 = 44
+
+pub const CV_32UC3 : Int32 = 76
+
+pub const CV_32UC4 : Int32 = 108
+
+pub const CV_64F : Int32 = 6
+
+pub const CV_64FC1 : Int32 = 6
+
+pub const CV_64FC2 : Int32 = 38
+
+pub const CV_64FC3 : Int32 = 70
+
+pub const CV_64FC4 : Int32 = 102
+
+pub const CV_64S : Int32 = 11
+
+pub const CV_64SC1 : Int32 = 11
+
+pub const CV_64SC2 : Int32 = 43
+
+pub const CV_64SC3 : Int32 = 75
+
+pub const CV_64SC4 : Int32 = 107
+
+pub const CV_64U : Int32 = 10
+
+pub const CV_64UC1 : Int32 = 10
+
+pub const CV_64UC2 : Int32 = 42
+
+pub const CV_64UC3 : Int32 = 74
+
+pub const CV_64UC4 : Int32 = 106
+
+pub const CV_8F_E4M3FN : Int32 = 13
+
+pub const CV_8F_E4M3FNC1 : Int32 = 13
+
+pub const CV_8F_E4M3FNC2 : Int32 = 45
+
+pub const CV_8F_E4M3FNC3 : Int32 = 77
+
+pub const CV_8F_E4M3FNC4 : Int32 = 109
+
+pub const CV_8F_E4M3FNUZ : Int32 = 14
+
+pub const CV_8F_E4M3FNUZC1 : Int32 = 14
+
+pub const CV_8F_E4M3FNUZC2 : Int32 = 46
+
+pub const CV_8F_E4M3FNUZC3 : Int32 = 78
+
+pub const CV_8F_E4M3FNUZC4 : Int32 = 110
+
+pub const CV_8S : Int32 = 1
+
+pub const CV_8SC1 : Int32 = 1
+
+pub const CV_8SC2 : Int32 = 33
+
+pub const CV_8SC3 : Int32 = 65
+
+pub const CV_8SC4 : Int32 = 97
+
+pub const CV_8U : Int32 = 0
+
+pub const CV_8UC1 : Int32 = 0
+
+pub const CV_8UC2 : Int32 = 32
+
+pub const CV_8UC3 : Int32 = 64
+
+pub const CV_8UC4 : Int32 = 96
+
+pub const CV_Bool : Int32 = 9
+
+pub const CV_BoolC1 : Int32 = 9
+
+pub const CV_BoolC2 : Int32 = 41
+
+pub const CV_BoolC3 : Int32 = 73
+
+pub const CV_BoolC4 : Int32 = 105
+
+pub const CirclesGridFinderParameters_ASYMMETRIC_GRID : Int32 = 1
+
+pub const CirclesGridFinderParameters_SYMMETRIC_GRID : Int32 = 0
+
+pub const DATA_LAYOUT_BLOCK : Int32 = 7
+
+pub const DATA_LAYOUT_NCDHW : Int32 = 3
+
+pub const DATA_LAYOUT_NCHW : Int32 = 2
+
+pub const DATA_LAYOUT_ND : Int32 = 1
+
+pub const DATA_LAYOUT_NDHWC : Int32 = 5
+
+pub const DATA_LAYOUT_NHWC : Int32 = 4
+
+pub const DATA_LAYOUT_PLANAR : Int32 = 6
+
+pub const DATA_LAYOUT_UNKNOWN : Int32 = 0
+
+pub const DCT_INVERSE : Int32 = 1
+
+pub const DCT_ROWS : Int32 = 4
+
+pub const DECOMP_CHOLESKY : Int32 = 3
+
+pub const DECOMP_EIG : Int32 = 2
+
+pub const DECOMP_LU : Int32 = 0
+
+pub const DECOMP_NORMAL : Int32 = 16
+
+pub const DECOMP_QR : Int32 = 4
+
+pub const DECOMP_SVD : Int32 = 1
+
+pub const DESCRIPTOR_MATCHER_BRUTEFORCE : Int32 = 2
+
+pub const DESCRIPTOR_MATCHER_BRUTEFORCE_HAMMING : Int32 = 4
+
+pub const DESCRIPTOR_MATCHER_BRUTEFORCE_HAMMINGLUT : Int32 = 5
+
+pub const DESCRIPTOR_MATCHER_BRUTEFORCE_L1 : Int32 = 3
+
+pub const DESCRIPTOR_MATCHER_BRUTEFORCE_SL2 : Int32 = 6
+
+pub const DESCRIPTOR_MATCHER_FLANNBASED : Int32 = 1
+
+pub const DFT_COMPLEX_INPUT : Int32 = 64
+
+pub const DFT_COMPLEX_OUTPUT : Int32 = 16
+
+pub const DFT_INVERSE : Int32 = 1
+
+pub const DFT_REAL_OUTPUT : Int32 = 32
+
+pub const DFT_ROWS : Int32 = 4
+
+pub const DFT_SCALE : Int32 = 2
+
+pub const DISOPTICAL_FLOW_PRESET_FAST : Int32 = 1
+
+pub const DISOPTICAL_FLOW_PRESET_MEDIUM : Int32 = 2
+
+pub const DISOPTICAL_FLOW_PRESET_ULTRAFAST : Int32 = 0
+
+pub const DISOpticalFlow_PRESET_FAST : Int32 = 1
+
+pub const DISOpticalFlow_PRESET_MEDIUM : Int32 = 2
+
+pub const DISOpticalFlow_PRESET_ULTRAFAST : Int32 = 0
+
+pub const DIST_C : Int32 = 3
+
+pub const DIST_FAIR : Int32 = 5
+
+pub const DIST_HUBER : Int32 = 7
+
+pub const DIST_L1 : Int32 = 1
+
+pub const DIST_L12 : Int32 = 4
+
+pub const DIST_L2 : Int32 = 2
+
+pub const DIST_LABEL_CCOMP : Int32 = 0
+
+pub const DIST_LABEL_PIXEL : Int32 = 1
+
+pub const DIST_MASK_3 : Int32 = 3
+
+pub const DIST_MASK_5 : Int32 = 5
+
+pub const DIST_MASK_PRECISE : Int32 = 0
+
+pub const DIST_USER : Int32 = -1
+
+pub const DIST_WELSCH : Int32 = 6
+
+pub const DNN_LAYOUT_BLOCK : Int32 = 7
+
+pub const DNN_LAYOUT_NCDHW : Int32 = 3
+
+pub const DNN_LAYOUT_NCHW : Int32 = 2
+
+pub const DNN_LAYOUT_ND : Int32 = 1
+
+pub const DNN_LAYOUT_NDHWC : Int32 = 5
+
+pub const DNN_LAYOUT_NHWC : Int32 = 4
+
+pub const DNN_LAYOUT_PLANAR : Int32 = 6
+
+pub const DNN_LAYOUT_UNKNOWN : Int32 = 0
+
+pub const DRAW_MATCHES_FLAGS_DEFAULT : Int32 = 0
+
+pub const DRAW_MATCHES_FLAGS_DRAW_OVER_OUTIMG : Int32 = 1
+
+pub const DRAW_MATCHES_FLAGS_DRAW_RICH_KEYPOINTS : Int32 = 4
+
+pub const DRAW_MATCHES_FLAGS_NOT_DRAW_SINGLE_POINTS : Int32 = 2
+
+pub const DescriptorMatcher_BRUTEFORCE : Int32 = 2
+
+pub const DescriptorMatcher_BRUTEFORCE_HAMMING : Int32 = 4
+
+pub const DescriptorMatcher_BRUTEFORCE_HAMMINGLUT : Int32 = 5
+
+pub const DescriptorMatcher_BRUTEFORCE_L1 : Int32 = 3
+
+pub const DescriptorMatcher_BRUTEFORCE_SL2 : Int32 = 6
+
+pub const DescriptorMatcher_FLANNBASED : Int32 = 1
+
+pub const DrawMatchesFlags_DEFAULT : Int32 = 0
+
+pub const DrawMatchesFlags_DRAW_OVER_OUTIMG : Int32 = 1
+
+pub const DrawMatchesFlags_DRAW_RICH_KEYPOINTS : Int32 = 4
+
+pub const DrawMatchesFlags_NOT_DRAW_SINGLE_POINTS : Int32 = 2
+
+pub const EVENT_FLAG_ALTKEY : Int32 = 32
+
+pub const EVENT_FLAG_CTRLKEY : Int32 = 8
+
+pub const EVENT_FLAG_LBUTTON : Int32 = 1
+
+pub const EVENT_FLAG_MBUTTON : Int32 = 4
+
+pub const EVENT_FLAG_RBUTTON : Int32 = 2
+
+pub const EVENT_FLAG_SHIFTKEY : Int32 = 16
+
+pub const EVENT_LBUTTONDBLCLK : Int32 = 7
+
+pub const EVENT_LBUTTONDOWN : Int32 = 1
+
+pub const EVENT_LBUTTONUP : Int32 = 4
+
+pub const EVENT_MBUTTONDBLCLK : Int32 = 9
+
+pub const EVENT_MBUTTONDOWN : Int32 = 3
+
+pub const EVENT_MBUTTONUP : Int32 = 6
+
+pub const EVENT_MOUSEHWHEEL : Int32 = 11
+
+pub const EVENT_MOUSEMOVE : Int32 = 0
+
+pub const EVENT_MOUSEWHEEL : Int32 = 10
+
+pub const EVENT_RBUTTONDBLCLK : Int32 = 8
+
+pub const EVENT_RBUTTONDOWN : Int32 = 2
+
+pub const EVENT_RBUTTONUP : Int32 = 5
+
+pub const FACE_RECOGNIZER_SF_FR_COSINE : Int32 = 0
+
+pub const FACE_RECOGNIZER_SF_FR_NORM_L2 : Int32 = 1
+
+pub const FAST_FEATURE_DETECTOR_FAST_N : Int32 = 10002
+
+pub const FAST_FEATURE_DETECTOR_NONMAX_SUPPRESSION : Int32 = 10001
+
+pub const FAST_FEATURE_DETECTOR_THRESHOLD : Int32 = 10000
+
+pub const FAST_FEATURE_DETECTOR_TYPE_5_8 : Int32 = 0
+
+pub const FAST_FEATURE_DETECTOR_TYPE_7_12 : Int32 = 1
+
+pub const FAST_FEATURE_DETECTOR_TYPE_9_16 : Int32 = 2
+
+pub const FILE_NODE_EMPTY : Int32 = 16
+
+pub const FILE_NODE_FLOAT : Int32 = 2
+
+pub const FILE_NODE_FLOW : Int32 = 8
+
+pub const FILE_NODE_INT : Int32 = 1
+
+pub const FILE_NODE_MAP : Int32 = 5
+
+pub const FILE_NODE_NAMED : Int32 = 32
+
+pub const FILE_NODE_NONE : Int32 = 0
+
+pub const FILE_NODE_REAL : Int32 = 2
+
+pub const FILE_NODE_SEQ : Int32 = 4
+
+pub const FILE_NODE_STR : Int32 = 3
+
+pub const FILE_NODE_STRING : Int32 = 3
+
+pub const FILE_NODE_TYPE_MASK : Int32 = 7
+
+pub const FILE_NODE_UNIFORM : Int32 = 8
+
+pub const FILE_STORAGE_APPEND : Int32 = 2
+
+pub const FILE_STORAGE_BASE64 : Int32 = 64
+
+pub const FILE_STORAGE_FORMAT_AUTO : Int32 = 0
+
+pub const FILE_STORAGE_FORMAT_JSON : Int32 = 24
+
+pub const FILE_STORAGE_FORMAT_MASK : Int32 = 56
+
+pub const FILE_STORAGE_FORMAT_XML : Int32 = 8
+
+pub const FILE_STORAGE_FORMAT_YAML : Int32 = 16
+
+pub const FILE_STORAGE_FORMAT_YAML_1_0 : Int32 = 32
+
+pub const FILE_STORAGE_INSIDE_MAP : Int32 = 4
+
+pub const FILE_STORAGE_MEMORY : Int32 = 4
+
+pub const FILE_STORAGE_NAME_EXPECTED : Int32 = 2
+
+pub const FILE_STORAGE_READ : Int32 = 0
+
+pub const FILE_STORAGE_UNDEFINED : Int32 = 0
+
+pub const FILE_STORAGE_VALUE_EXPECTED : Int32 = 1
+
+pub const FILE_STORAGE_WRITE : Int32 = 1
+
+pub const FILE_STORAGE_WRITE_BASE64 : Int32 = 65
+
+pub const FILLED : Int32 = -1
+
+pub const FILTER_SCHARR : Int32 = -1
+
+pub const FLOODFILL_FIXED_RANGE : Int32 = 65536
+
+pub const FLOODFILL_MASK_ONLY : Int32 = 131072
+
+pub const FM_7POINT : Int32 = 1
+
+pub const FM_8POINT : Int32 = 2
+
+pub const FM_LMEDS : Int32 = 4
+
+pub const FM_RANSAC : Int32 = 8
+
+pub const FONT_HERSHEY_COMPLEX : Int32 = 3
+
+pub const FONT_HERSHEY_COMPLEX_SMALL : Int32 = 5
+
+pub const FONT_HERSHEY_DUPLEX : Int32 = 2
+
+pub const FONT_HERSHEY_PLAIN : Int32 = 1
+
+pub const FONT_HERSHEY_SCRIPT_COMPLEX : Int32 = 7
+
+pub const FONT_HERSHEY_SCRIPT_SIMPLEX : Int32 = 6
+
+pub const FONT_HERSHEY_SIMPLEX : Int32 = 0
+
+pub const FONT_HERSHEY_TRIPLEX : Int32 = 4
+
+pub const FONT_ITALIC : Int32 = 16
+
+pub const FORMATTER_FMT_C : Int32 = 5
+
+pub const FORMATTER_FMT_CSV : Int32 = 2
+
+pub const FORMATTER_FMT_DEFAULT : Int32 = 0
+
+pub const FORMATTER_FMT_MATLAB : Int32 = 1
+
+pub const FORMATTER_FMT_NUMPY : Int32 = 4
+
+pub const FORMATTER_FMT_PYTHON : Int32 = 3
+
+pub const FaceRecognizerSF_FR_COSINE : Int32 = 0
+
+pub const FaceRecognizerSF_FR_NORM_L2 : Int32 = 1
+
+pub const FastFeatureDetector_FAST_N : Int32 = 10002
+
+pub const FastFeatureDetector_NONMAX_SUPPRESSION : Int32 = 10001
+
+pub const FastFeatureDetector_THRESHOLD : Int32 = 10000
+
+pub const FastFeatureDetector_TYPE_5_8 : Int32 = 0
+
+pub const FastFeatureDetector_TYPE_7_12 : Int32 = 1
+
+pub const FastFeatureDetector_TYPE_9_16 : Int32 = 2
+
+pub const FileNode_EMPTY : Int32 = 16
+
+pub const FileNode_FLOAT : Int32 = 2
+
+pub const FileNode_FLOW : Int32 = 8
+
+pub const FileNode_INT : Int32 = 1
+
+pub const FileNode_MAP : Int32 = 5
+
+pub const FileNode_NAMED : Int32 = 32
+
+pub const FileNode_NONE : Int32 = 0
+
+pub const FileNode_REAL : Int32 = 2
+
+pub const FileNode_SEQ : Int32 = 4
+
+pub const FileNode_STR : Int32 = 3
+
+pub const FileNode_STRING : Int32 = 3
+
+pub const FileNode_TYPE_MASK : Int32 = 7
+
+pub const FileNode_UNIFORM : Int32 = 8
+
+pub const FileStorage_APPEND : Int32 = 2
+
+pub const FileStorage_BASE64 : Int32 = 64
+
+pub const FileStorage_FORMAT_AUTO : Int32 = 0
+
+pub const FileStorage_FORMAT_JSON : Int32 = 24
+
+pub const FileStorage_FORMAT_MASK : Int32 = 56
+
+pub const FileStorage_FORMAT_XML : Int32 = 8
+
+pub const FileStorage_FORMAT_YAML : Int32 = 16
+
+pub const FileStorage_FORMAT_YAML_1_0 : Int32 = 32
+
+pub const FileStorage_INSIDE_MAP : Int32 = 4
+
+pub const FileStorage_MEMORY : Int32 = 4
+
+pub const FileStorage_NAME_EXPECTED : Int32 = 2
+
+pub const FileStorage_READ : Int32 = 0
+
+pub const FileStorage_UNDEFINED : Int32 = 0
+
+pub const FileStorage_VALUE_EXPECTED : Int32 = 1
+
+pub const FileStorage_WRITE : Int32 = 1
+
+pub const FileStorage_WRITE_BASE64 : Int32 = 65
+
+pub const Formatter_FMT_C : Int32 = 5
+
+pub const Formatter_FMT_CSV : Int32 = 2
+
+pub const Formatter_FMT_DEFAULT : Int32 = 0
+
+pub const Formatter_FMT_MATLAB : Int32 = 1
+
+pub const Formatter_FMT_NUMPY : Int32 = 4
+
+pub const Formatter_FMT_PYTHON : Int32 = 3
+
+pub const GAUSSIAN_SPLAT_ALPHA : Int32 = 12
+
+pub const GAUSSIAN_SPLAT_COV : Int32 = 3
+
+pub const GAUSSIAN_SPLAT_POS : Int32 = 0
+
+pub const GAUSSIAN_SPLAT_RGB : Int32 = 9
+
+pub const GAUSSIAN_SPLAT_STRIDE : Int32 = 13
+
+pub const GC_BGD : Int32 = 0
+
+pub const GC_EVAL : Int32 = 2
+
+pub const GC_EVAL_FREEZE_MODEL : Int32 = 3
+
+pub const GC_FGD : Int32 = 1
+
+pub const GC_INIT_WITH_MASK : Int32 = 1
+
+pub const GC_INIT_WITH_RECT : Int32 = 0
+
+pub const GC_PR_BGD : Int32 = 2
+
+pub const GC_PR_FGD : Int32 = 3
+
+pub const GEMM_1_T : Int32 = 1
+
+pub const GEMM_2_T : Int32 = 2
+
+pub const GEMM_3_T : Int32 = 4
+
+pub const HISTCMP_BHATTACHARYYA : Int32 = 3
+
+pub const HISTCMP_CHISQR : Int32 = 1
+
+pub const HISTCMP_CHISQR_ALT : Int32 = 4
+
+pub const HISTCMP_CORREL : Int32 = 0
+
+pub const HISTCMP_HELLINGER : Int32 = 3
+
+pub const HISTCMP_INTERSECT : Int32 = 2
+
+pub const HISTCMP_KL_DIV : Int32 = 5
+
+pub const HOUGH_GRADIENT : Int32 = 3
+
+pub const HOUGH_GRADIENT_ALT : Int32 = 4
+
+pub const HOUGH_MULTI_SCALE : Int32 = 2
+
+pub const HOUGH_PROBABILISTIC : Int32 = 1
+
+pub const HOUGH_STANDARD : Int32 = 0
+
+pub const IMAGE_METADATA_CICP : Int32 = 3
+
+pub const IMAGE_METADATA_EXIF : Int32 = 0
+
+pub const IMAGE_METADATA_ICCP : Int32 = 2
+
+pub const IMAGE_METADATA_MAX : Int32 = 3
+
+pub const IMAGE_METADATA_UNKNOWN : Int32 = -1
+
+pub const IMAGE_METADATA_XMP : Int32 = 1
+
+pub const IMREAD_ANYCOLOR : Int32 = 4
+
+pub const IMREAD_ANYDEPTH : Int32 = 2
+
+pub const IMREAD_COLOR : Int32 = 1
+
+pub const IMREAD_COLOR_BGR : Int32 = 1
+
+pub const IMREAD_COLOR_RGB : Int32 = 256
+
+pub const IMREAD_GRAYSCALE : Int32 = 0
+
+pub const IMREAD_IGNORE_ORIENTATION : Int32 = 128
+
+pub const IMREAD_LOAD_GDAL : Int32 = 8
+
+pub const IMREAD_REDUCED_COLOR_2 : Int32 = 17
+
+pub const IMREAD_REDUCED_COLOR_4 : Int32 = 33
+
+pub const IMREAD_REDUCED_COLOR_8 : Int32 = 65
+
+pub const IMREAD_REDUCED_GRAYSCALE_2 : Int32 = 16
+
+pub const IMREAD_REDUCED_GRAYSCALE_4 : Int32 = 32
+
+pub const IMREAD_REDUCED_GRAYSCALE_8 : Int32 = 64
+
+pub const IMREAD_UNCHANGED : Int32 = -1
+
+pub const IMWRITE_AVIF_ALPHA_QUALITY : Int32 = 515
+
+pub const IMWRITE_AVIF_DEPTH : Int32 = 513
+
+pub const IMWRITE_AVIF_QUALITY : Int32 = 512
+
+pub const IMWRITE_AVIF_SPEED : Int32 = 514
+
+pub const IMWRITE_BMP_COMPRESSION : Int32 = 768
+
+pub const IMWRITE_BMP_COMPRESSION_BITFIELDS : Int32 = 3
+
+pub const IMWRITE_BMP_COMPRESSION_RGB : Int32 = 0
+
+pub const IMWRITE_EXR_COMPRESSION : Int32 = 49
+
+pub const IMWRITE_EXR_COMPRESSION_B44 : Int32 = 6
+
+pub const IMWRITE_EXR_COMPRESSION_B44A : Int32 = 7
+
+pub const IMWRITE_EXR_COMPRESSION_DWAA : Int32 = 8
+
+pub const IMWRITE_EXR_COMPRESSION_DWAB : Int32 = 9
+
+pub const IMWRITE_EXR_COMPRESSION_NO : Int32 = 0
+
+pub const IMWRITE_EXR_COMPRESSION_PIZ : Int32 = 4
+
+pub const IMWRITE_EXR_COMPRESSION_PXR24 : Int32 = 5
+
+pub const IMWRITE_EXR_COMPRESSION_RLE : Int32 = 1
+
+pub const IMWRITE_EXR_COMPRESSION_ZIP : Int32 = 3
+
+pub const IMWRITE_EXR_COMPRESSION_ZIPS : Int32 = 2
+
+pub const IMWRITE_EXR_DWA_COMPRESSION_LEVEL : Int32 = 50
+
+pub const IMWRITE_EXR_TYPE : Int32 = 48
+
+pub const IMWRITE_EXR_TYPE_FLOAT : Int32 = 2
+
+pub const IMWRITE_EXR_TYPE_HALF : Int32 = 1
+
+pub const IMWRITE_GIF_COLORTABLE : Int32 = 1029
+
+pub const IMWRITE_GIF_COLORTABLE_SIZE_128 : Int32 = 7
+
+pub const IMWRITE_GIF_COLORTABLE_SIZE_16 : Int32 = 4
+
+pub const IMWRITE_GIF_COLORTABLE_SIZE_256 : Int32 = 8
+
+pub const IMWRITE_GIF_COLORTABLE_SIZE_32 : Int32 = 5
+
+pub const IMWRITE_GIF_COLORTABLE_SIZE_64 : Int32 = 6
+
+pub const IMWRITE_GIF_COLORTABLE_SIZE_8 : Int32 = 3
+
+pub const IMWRITE_GIF_DITHER : Int32 = 1027
+
+pub const IMWRITE_GIF_FAST_FLOYD_DITHER : Int32 = 2
+
+pub const IMWRITE_GIF_FAST_NO_DITHER : Int32 = 1
+
+pub const IMWRITE_GIF_LOOP : Int32 = 1024
+
+pub const IMWRITE_GIF_QUALITY : Int32 = 1026
+
+pub const IMWRITE_GIF_SPEED : Int32 = 1025
+
+pub const IMWRITE_GIF_TRANSPARENCY : Int32 = 1028
+
+pub const IMWRITE_HDR_COMPRESSION : Int32 = 80
+
+pub const IMWRITE_HDR_COMPRESSION_NONE : Int32 = 0
+
+pub const IMWRITE_HDR_COMPRESSION_RLE : Int32 = 1
+
+pub const IMWRITE_JPEG2000_COMPRESSION_X1000 : Int32 = 272
+
+pub const IMWRITE_JPEGXL_DECODING_SPEED : Int32 = 643
+
+pub const IMWRITE_JPEGXL_DISTANCE : Int32 = 642
+
+pub const IMWRITE_JPEGXL_EFFORT : Int32 = 641
+
+pub const IMWRITE_JPEGXL_QUALITY : Int32 = 640
+
+pub const IMWRITE_JPEG_CHROMA_QUALITY : Int32 = 6
+
+pub const IMWRITE_JPEG_LUMA_QUALITY : Int32 = 5
+
+pub const IMWRITE_JPEG_OPTIMIZE : Int32 = 3
+
+pub const IMWRITE_JPEG_PROGRESSIVE : Int32 = 2
+
+pub const IMWRITE_JPEG_QUALITY : Int32 = 1
+
+pub const IMWRITE_JPEG_RST_INTERVAL : Int32 = 4
+
+pub const IMWRITE_JPEG_SAMPLING_FACTOR : Int32 = 7
+
+pub const IMWRITE_JPEG_SAMPLING_FACTOR_411 : Int32 = 4264209
+
+pub const IMWRITE_JPEG_SAMPLING_FACTOR_420 : Int32 = 2232593
+
+pub const IMWRITE_JPEG_SAMPLING_FACTOR_422 : Int32 = 2167057
+
+pub const IMWRITE_JPEG_SAMPLING_FACTOR_440 : Int32 = 1184017
+
+pub const IMWRITE_JPEG_SAMPLING_FACTOR_444 : Int32 = 1118481
+
+pub const IMWRITE_PAM_FORMAT_BLACKANDWHITE : Int32 = 1
+
+pub const IMWRITE_PAM_FORMAT_GRAYSCALE : Int32 = 2
+
+pub const IMWRITE_PAM_FORMAT_GRAYSCALE_ALPHA : Int32 = 3
+
+pub const IMWRITE_PAM_FORMAT_NULL : Int32 = 0
+
+pub const IMWRITE_PAM_FORMAT_RGB : Int32 = 4
+
+pub const IMWRITE_PAM_FORMAT_RGB_ALPHA : Int32 = 5
+
+pub const IMWRITE_PAM_TUPLETYPE : Int32 = 128
+
+pub const IMWRITE_PNG_ALL_FILTERS : Int32 = 248
+
+pub const IMWRITE_PNG_BILEVEL : Int32 = 18
+
+pub const IMWRITE_PNG_COMPRESSION : Int32 = 16
+
+pub const IMWRITE_PNG_FAST_FILTERS : Int32 = 56
+
+pub const IMWRITE_PNG_FILTER : Int32 = 19
+
+pub const IMWRITE_PNG_FILTER_AVG : Int32 = 64
+
+pub const IMWRITE_PNG_FILTER_NONE : Int32 = 8
+
+pub const IMWRITE_PNG_FILTER_PAETH : Int32 = 128
+
+pub const IMWRITE_PNG_FILTER_SUB : Int32 = 16
+
+pub const IMWRITE_PNG_FILTER_UP : Int32 = 32
+
+pub const IMWRITE_PNG_STRATEGY : Int32 = 17
+
+pub const IMWRITE_PNG_STRATEGY_DEFAULT : Int32 = 0
+
+pub const IMWRITE_PNG_STRATEGY_FILTERED : Int32 = 1
+
+pub const IMWRITE_PNG_STRATEGY_FIXED : Int32 = 4
+
+pub const IMWRITE_PNG_STRATEGY_HUFFMAN_ONLY : Int32 = 2
+
+pub const IMWRITE_PNG_STRATEGY_RLE : Int32 = 3
+
+pub const IMWRITE_PNG_ZLIBBUFFER_SIZE : Int32 = 20
+
+pub const IMWRITE_PXM_BINARY : Int32 = 32
+
+pub const IMWRITE_TIFF_COMPRESSION : Int32 = 259
+
+pub const IMWRITE_TIFF_COMPRESSION_ADOBE_DEFLATE : Int32 = 8
+
+pub const IMWRITE_TIFF_COMPRESSION_CCITTFAX3 : Int32 = 3
+
+pub const IMWRITE_TIFF_COMPRESSION_CCITTFAX4 : Int32 = 4
+
+pub const IMWRITE_TIFF_COMPRESSION_CCITTRLE : Int32 = 2
+
+pub const IMWRITE_TIFF_COMPRESSION_CCITTRLEW : Int32 = 32771
+
+pub const IMWRITE_TIFF_COMPRESSION_CCITT_T4 : Int32 = 3
+
+pub const IMWRITE_TIFF_COMPRESSION_CCITT_T6 : Int32 = 4
+
+pub const IMWRITE_TIFF_COMPRESSION_DCS : Int32 = 32947
+
+pub const IMWRITE_TIFF_COMPRESSION_DEFLATE : Int32 = 32946
+
+pub const IMWRITE_TIFF_COMPRESSION_IT8BL : Int32 = 32898
+
+pub const IMWRITE_TIFF_COMPRESSION_IT8CTPAD : Int32 = 32895
+
+pub const IMWRITE_TIFF_COMPRESSION_IT8LW : Int32 = 32896
+
+pub const IMWRITE_TIFF_COMPRESSION_IT8MP : Int32 = 32897
+
+pub const IMWRITE_TIFF_COMPRESSION_JBIG : Int32 = 34661
+
+pub const IMWRITE_TIFF_COMPRESSION_JP2000 : Int32 = 34712
+
+pub const IMWRITE_TIFF_COMPRESSION_JPEG : Int32 = 7
+
+pub const IMWRITE_TIFF_COMPRESSION_JXL : Int32 = 50002
+
+pub const IMWRITE_TIFF_COMPRESSION_LERC : Int32 = 34887
+
+pub const IMWRITE_TIFF_COMPRESSION_LEVEL : Int32 = 260
+
+pub const IMWRITE_TIFF_COMPRESSION_LZMA : Int32 = 34925
+
+pub const IMWRITE_TIFF_COMPRESSION_LZW : Int32 = 5
+
+pub const IMWRITE_TIFF_COMPRESSION_NEXT : Int32 = 32766
+
+pub const IMWRITE_TIFF_COMPRESSION_NONE : Int32 = 1
+
+pub const IMWRITE_TIFF_COMPRESSION_OJPEG : Int32 = 6
+
+pub const IMWRITE_TIFF_COMPRESSION_PACKBITS : Int32 = 32773
+
+pub const IMWRITE_TIFF_COMPRESSION_PIXARFILM : Int32 = 32908
+
+pub const IMWRITE_TIFF_COMPRESSION_PIXARLOG : Int32 = 32909
+
+pub const IMWRITE_TIFF_COMPRESSION_SGILOG : Int32 = 34676
+
+pub const IMWRITE_TIFF_COMPRESSION_SGILOG24 : Int32 = 34677
+
+pub const IMWRITE_TIFF_COMPRESSION_T43 : Int32 = 10
+
+pub const IMWRITE_TIFF_COMPRESSION_T85 : Int32 = 9
+
+pub const IMWRITE_TIFF_COMPRESSION_THUNDERSCAN : Int32 = 32809
+
+pub const IMWRITE_TIFF_COMPRESSION_WEBP : Int32 = 50001
+
+pub const IMWRITE_TIFF_COMPRESSION_ZSTD : Int32 = 50000
+
+pub const IMWRITE_TIFF_PREDICTOR : Int32 = 317
+
+pub const IMWRITE_TIFF_PREDICTOR_FLOATINGPOINT : Int32 = 3
+
+pub const IMWRITE_TIFF_PREDICTOR_HORIZONTAL : Int32 = 2
+
+pub const IMWRITE_TIFF_PREDICTOR_NONE : Int32 = 1
+
+pub const IMWRITE_TIFF_RESOLUTION_UNIT_CENTIMETER : Int32 = 3
+
+pub const IMWRITE_TIFF_RESOLUTION_UNIT_INCH : Int32 = 2
+
+pub const IMWRITE_TIFF_RESOLUTION_UNIT_NONE : Int32 = 1
+
+pub const IMWRITE_TIFF_RESUNIT : Int32 = 256
+
+pub const IMWRITE_TIFF_ROWSPERSTRIP : Int32 = 278
+
+pub const IMWRITE_TIFF_XDPI : Int32 = 257
+
+pub const IMWRITE_TIFF_YDPI : Int32 = 258
+
+pub const IMWRITE_WEBP_LOSSLESS_MODE : Int32 = 65
+
+pub const IMWRITE_WEBP_LOSSLESS_OFF : Int32 = 0
+
+pub const IMWRITE_WEBP_LOSSLESS_ON : Int32 = 1
+
+pub const IMWRITE_WEBP_LOSSLESS_PRESERVE_COLOR : Int32 = 2
+
+pub const IMWRITE_WEBP_QUALITY : Int32 = 64
+
+pub const INPAINT_NS : Int32 = 0
+
+pub const INPAINT_TELEA : Int32 = 1
+
+pub const INTERSECT_FULL : Int32 = 2
+
+pub const INTERSECT_NONE : Int32 = 0
+
+pub const INTERSECT_PARTIAL : Int32 = 1
+
+pub const INTER_AREA : Int32 = 3
+
+pub const INTER_BITS : Int32 = 5
+
+pub const INTER_BITS2 : Int32 = 10
+
+pub const INTER_CUBIC : Int32 = 2
+
+pub const INTER_LANCZOS4 : Int32 = 4
+
+pub const INTER_LINEAR : Int32 = 1
+
+pub const INTER_LINEAR_EXACT : Int32 = 5
+
+pub const INTER_MAX : Int32 = 7
+
+pub const INTER_NEAREST : Int32 = 0
+
+pub const INTER_NEAREST_EXACT : Int32 = 6
+
+pub const INTER_TAB_SIZE : Int32 = 32
+
+pub const INTER_TAB_SIZE2 : Int32 = 1024
+
+pub const KMEANS_PP_CENTERS : Int32 = 2
+
+pub const KMEANS_RANDOM_CENTERS : Int32 = 0
+
+pub const KMEANS_USE_INITIAL_LABELS : Int32 = 1
+
+pub const LDR_SIZE : Int32 = 256
+
+pub const LG_ALIKED : Int32 = 0
+
+pub const LG_DISK : Int32 = 1
+
+pub const LG_NORM_MAX_SIDE : Int32 = 1
+
+pub const LG_NORM_MODEL : Int32 = 0
+
+pub const LINE_4 : Int32 = 4
+
+pub const LINE_8 : Int32 = 8
+
+pub const LINE_AA : Int32 = 16
+
+pub const LINK_RUNS : Int32 = 5
+
+pub const LMEDS : Int32 = 4
+
+pub const LOCAL_OPTIM_GC : Int32 = 3
+
+pub const LOCAL_OPTIM_INNER_AND_ITER_LO : Int32 = 2
+
+pub const LOCAL_OPTIM_INNER_LO : Int32 = 1
+
+pub const LOCAL_OPTIM_NULL : Int32 = 0
+
+pub const LOCAL_OPTIM_SIGMA : Int32 = 4
+
+pub const LSD_REFINE_ADV : Int32 = 2
+
+pub const LSD_REFINE_NONE : Int32 = 0
+
+pub const LSD_REFINE_STD : Int32 = 1
+
+pub const LSQ_POLISHER : Int32 = 1
+
+pub const MAGSAC : Int32 = 2
+
+pub const MARKER_CROSS : Int32 = 0
+
+pub const MARKER_DIAMOND : Int32 = 3
+
+pub const MARKER_SQUARE : Int32 = 4
+
+pub const MARKER_STAR : Int32 = 2
+
+pub const MARKER_TILTED_CROSS : Int32 = 1
+
+pub const MARKER_TRIANGLE_DOWN : Int32 = 6
+
+pub const MARKER_TRIANGLE_UP : Int32 = 5
+
+pub const MATRIX_TYPE_AUTO : Int32 = 0
+
+pub const MATRIX_TYPE_DENSE : Int32 = 1
+
+pub const MATRIX_TYPE_SPARSE : Int32 = 2
+
+pub const MAT_AUTO_STEP : Int32 = 0
+
+pub const MAT_CONTINUOUS_FLAG : Int32 = 16384
+
+pub const MAT_DEPTH_MASK : Int32 = 7
+
+pub const MAT_MAGIC_MASK : Int32 = -65536
+
+pub const MAT_MAGIC_VAL : Int32 = 1124007936
+
+pub const MAT_SHAPE_MAX_DIMS : Int32 = 10
+
+pub const MAT_SUBMATRIX_FLAG : Int32 = 32768
+
+pub const MAT_TYPE_MASK : Int32 = 4095
+
+pub const MIXED_CLONE : Int32 = 2
+
+pub const MIXED_CLONE_WIDE : Int32 = 10
+
+pub const MONOCHROME_TRANSFER : Int32 = 3
+
+pub const MONOCHROME_TRANSFER_WIDE : Int32 = 11
+
+pub const MORPH_BLACKHAT : Int32 = 6
+
+pub const MORPH_CLOSE : Int32 = 3
+
+pub const MORPH_CROSS : Int32 = 1
+
+pub const MORPH_DIAMOND : Int32 = 3
+
+pub const MORPH_DILATE : Int32 = 1
+
+pub const MORPH_ELLIPSE : Int32 = 2
+
+pub const MORPH_ERODE : Int32 = 0
+
+pub const MORPH_GRADIENT : Int32 = 4
+
+pub const MORPH_HITMISS : Int32 = 7
+
+pub const MORPH_OPEN : Int32 = 2
+
+pub const MORPH_RECT : Int32 = 0
+
+pub const MORPH_TOPHAT : Int32 = 5
+
+pub const MOTION_AFFINE : Int32 = 2
+
+pub const MOTION_EUCLIDEAN : Int32 = 1
+
+pub const MOTION_HOMOGRAPHY : Int32 = 3
+
+pub const MOTION_TRANSLATION : Int32 = 0
+
+pub const MST_KRUSKAL : Int32 = 1
+
+pub const MST_PRIM : Int32 = 0
+
+pub const MatShape_MAX_DIMS : Int32 = 10
+
+pub const Mat_AUTO_STEP : Int32 = 0
+
+pub const Mat_CONTINUOUS_FLAG : Int32 = 16384
+
+pub const Mat_DEPTH_MASK : Int32 = 7
+
+pub const Mat_MAGIC_MASK : Int32 = -65536
+
+pub const Mat_MAGIC_VAL : Int32 = 1124007936
+
+pub const Mat_SUBMATRIX_FLAG : Int32 = 32768
+
+pub const Mat_TYPE_MASK : Int32 = 4095
+
+pub const MatrixType_AUTO : Int32 = 0
+
+pub const MatrixType_DENSE : Int32 = 1
+
+pub const MatrixType_SPARSE : Int32 = 2
+
+pub const NEIGH_FLANN_KNN : Int32 = 0
+
+pub const NEIGH_FLANN_RADIUS : Int32 = 2
+
+pub const NEIGH_GRID : Int32 = 1
+
+pub const NONE_POLISHER : Int32 = 0
+
+pub const NORMAL_CLONE : Int32 = 1
+
+pub const NORMAL_CLONE_WIDE : Int32 = 9
+
+pub const NORMCONV_FILTER : Int32 = 2
+
+pub const NORM_HAMMING : Int32 = 6
+
+pub const NORM_HAMMING2 : Int32 = 7
+
+pub const NORM_INF : Int32 = 1
+
+pub const NORM_L1 : Int32 = 2
+
+pub const NORM_L2 : Int32 = 4
+
+pub const NORM_L2SQR : Int32 = 5
+
+pub const NORM_MINMAX : Int32 = 32
+
+pub const NORM_RELATIVE : Int32 = 8
+
+pub const NORM_TYPE_MASK : Int32 = 7
+
+pub const N_PYRAMIDS : Int32 = 9
+
+pub const ODOMETRY_ALGO_TYPE_COMMON : Int32 = 0
+
+pub const ODOMETRY_ALGO_TYPE_FAST : Int32 = 1
+
+pub const ODOMETRY_TYPE_DEPTH : Int32 = 0
+
+pub const ODOMETRY_TYPE_RGB : Int32 = 1
+
+pub const ODOMETRY_TYPE_RGB_DEPTH : Int32 = 2
+
+pub const OPTFLOW_FARNEBACK_GAUSSIAN : Int32 = 256
+
+pub const OPTFLOW_LK_GET_MIN_EIGENVALS : Int32 = 8
+
+pub const OPTFLOW_USE_INITIAL_FLOW : Int32 = 4
+
+pub const ORB_FAST_SCORE : Int32 = 1
+
+pub const ORB_HARRIS_SCORE : Int32 = 0
+
+pub const OdometryAlgoType_COMMON : Int32 = 0
+
+pub const OdometryAlgoType_FAST : Int32 = 1
+
+pub const OdometryType_DEPTH : Int32 = 0
+
+pub const OdometryType_RGB : Int32 = 1
+
+pub const OdometryType_RGB_DEPTH : Int32 = 2
+
+pub const PARAM_ALGORITHM : Int32 = 6
+
+pub const PARAM_BOOLEAN : Int32 = 1
+
+pub const PARAM_FLOAT : Int32 = 7
+
+pub const PARAM_INT : Int32 = 0
+
+pub const PARAM_MAT : Int32 = 4
+
+pub const PARAM_MAT_VECTOR : Int32 = 5
+
+pub const PARAM_REAL : Int32 = 2
+
+pub const PARAM_SCALAR : Int32 = 12
+
+pub const PARAM_STRING : Int32 = 3
+
+pub const PARAM_UCHAR : Int32 = 11
+
+pub const PARAM_UINT64 : Int32 = 9
+
+pub const PARAM_UNSIGNED_INT : Int32 = 8
+
+pub const PCA_DATA_AS_COL : Int32 = 1
+
+pub const PCA_DATA_AS_ROW : Int32 = 0
+
+pub const PCA_USE_AVG : Int32 = 2
+
+pub const PROJ_SPHERICAL_EQRECT : Int32 = 1
+
+pub const PROJ_SPHERICAL_ORTHO : Int32 = 0
+
+pub const PUT_TEXT_ALIGN_CENTER : Int32 = 1
+
+pub const PUT_TEXT_ALIGN_LEFT : Int32 = 0
+
+pub const PUT_TEXT_ALIGN_MASK : Int32 = 3
+
+pub const PUT_TEXT_ALIGN_RIGHT : Int32 = 2
+
+pub const PUT_TEXT_ORIGIN_BL : Int32 = 32
+
+pub const PUT_TEXT_ORIGIN_TL : Int32 = 0
+
+pub const PUT_TEXT_WRAP : Int32 = 128
+
+pub const PYR_CLOUD : Int32 = 3
+
+pub const PYR_DEPTH : Int32 = 1
+
+pub const PYR_DIX : Int32 = 4
+
+pub const PYR_DIY : Int32 = 5
+
+pub const PYR_IMAGE : Int32 = 0
+
+pub const PYR_MASK : Int32 = 2
+
+pub const PYR_NORM : Int32 = 7
+
+pub const PYR_NORMMASK : Int32 = 8
+
+pub const PYR_TEXMASK : Int32 = 6
+
+pub const Param_ALGORITHM : Int32 = 6
+
+pub const Param_BOOLEAN : Int32 = 1
+
+pub const Param_FLOAT : Int32 = 7
+
+pub const Param_INT : Int32 = 0
+
+pub const Param_MAT : Int32 = 4
+
+pub const Param_MAT_VECTOR : Int32 = 5
+
+pub const Param_REAL : Int32 = 2
+
+pub const Param_SCALAR : Int32 = 12
+
+pub const Param_STRING : Int32 = 3
+
+pub const Param_UCHAR : Int32 = 11
+
+pub const Param_UINT64 : Int32 = 9
+
+pub const Param_UNSIGNED_INT : Int32 = 8
+
+pub const QRCODE_ENCODER_CORRECT_LEVEL_H : Int32 = 3
+
+pub const QRCODE_ENCODER_CORRECT_LEVEL_L : Int32 = 0
+
+pub const QRCODE_ENCODER_CORRECT_LEVEL_M : Int32 = 1
+
+pub const QRCODE_ENCODER_CORRECT_LEVEL_Q : Int32 = 2
+
+pub const QRCODE_ENCODER_ECI_SHIFT_JIS : Int32 = 20
+
+pub const QRCODE_ENCODER_ECI_UTF8 : Int32 = 26
+
+pub const QRCODE_ENCODER_MODE_ALPHANUMERIC : Int32 = 2
+
+pub const QRCODE_ENCODER_MODE_AUTO : Int32 = -1
+
+pub const QRCODE_ENCODER_MODE_BYTE : Int32 = 4
+
+pub const QRCODE_ENCODER_MODE_ECI : Int32 = 7
+
+pub const QRCODE_ENCODER_MODE_KANJI : Int32 = 8
+
+pub const QRCODE_ENCODER_MODE_NUMERIC : Int32 = 1
+
+pub const QRCODE_ENCODER_MODE_STRUCTURED_APPEND : Int32 = 3
+
+pub const QRCodeEncoder_CORRECT_LEVEL_H : Int32 = 3
+
+pub const QRCodeEncoder_CORRECT_LEVEL_L : Int32 = 0
+
+pub const QRCodeEncoder_CORRECT_LEVEL_M : Int32 = 1
+
+pub const QRCodeEncoder_CORRECT_LEVEL_Q : Int32 = 2
+
+pub const QRCodeEncoder_ECI_SHIFT_JIS : Int32 = 20
+
+pub const QRCodeEncoder_ECI_UTF8 : Int32 = 26
+
+pub const QRCodeEncoder_MODE_ALPHANUMERIC : Int32 = 2
+
+pub const QRCodeEncoder_MODE_AUTO : Int32 = -1
+
+pub const QRCodeEncoder_MODE_BYTE : Int32 = 4
+
+pub const QRCodeEncoder_MODE_ECI : Int32 = 7
+
+pub const QRCodeEncoder_MODE_KANJI : Int32 = 8
+
+pub const QRCodeEncoder_MODE_NUMERIC : Int32 = 1
+
+pub const QRCodeEncoder_MODE_STRUCTURED_APPEND : Int32 = 3
+
+pub const QT_CHECKBOX : Int32 = 1
+
+pub const QT_FONT_BLACK : Int32 = 87
+
+pub const QT_FONT_BOLD : Int32 = 75
+
+pub const QT_FONT_DEMIBOLD : Int32 = 63
+
+pub const QT_FONT_LIGHT : Int32 = 25
+
+pub const QT_FONT_NORMAL : Int32 = 50
+
+pub const QT_NEW_BUTTONBAR : Int32 = 1024
+
+pub const QT_PUSH_BUTTON : Int32 = 0
+
+pub const QT_RADIOBOX : Int32 = 2
+
+pub const QT_STYLE_ITALIC : Int32 = 1
+
+pub const QT_STYLE_NORMAL : Int32 = 0
+
+pub const QT_STYLE_OBLIQUE : Int32 = 2
+
+pub const QUAT_ASSUME_NOT_UNIT : Int32 = 0
+
+pub const QUAT_ASSUME_UNIT : Int32 = 1
+
+pub const QUAT_ENUM_EULER_ANGLES_MAX_VALUE : Int32 = 24
+
+pub const QUAT_ENUM_EXT_XYX : Int32 = 18
+
+pub const QUAT_ENUM_EXT_XYZ : Int32 = 12
+
+pub const QUAT_ENUM_EXT_XZX : Int32 = 19
+
+pub const QUAT_ENUM_EXT_XZY : Int32 = 13
+
+pub const QUAT_ENUM_EXT_YXY : Int32 = 20
+
+pub const QUAT_ENUM_EXT_YXZ : Int32 = 14
+
+pub const QUAT_ENUM_EXT_YZX : Int32 = 15
+
+pub const QUAT_ENUM_EXT_YZY : Int32 = 21
+
+pub const QUAT_ENUM_EXT_ZXY : Int32 = 16
+
+pub const QUAT_ENUM_EXT_ZXZ : Int32 = 22
+
+pub const QUAT_ENUM_EXT_ZYX : Int32 = 17
+
+pub const QUAT_ENUM_EXT_ZYZ : Int32 = 23
+
+pub const QUAT_ENUM_INT_XYX : Int32 = 6
+
+pub const QUAT_ENUM_INT_XYZ : Int32 = 0
+
+pub const QUAT_ENUM_INT_XZX : Int32 = 7
+
+pub const QUAT_ENUM_INT_XZY : Int32 = 1
+
+pub const QUAT_ENUM_INT_YXY : Int32 = 8
+
+pub const QUAT_ENUM_INT_YXZ : Int32 = 2
+
+pub const QUAT_ENUM_INT_YZX : Int32 = 3
+
+pub const QUAT_ENUM_INT_YZY : Int32 = 9
+
+pub const QUAT_ENUM_INT_ZXY : Int32 = 4
+
+pub const QUAT_ENUM_INT_ZXZ : Int32 = 10
+
+pub const QUAT_ENUM_INT_ZYX : Int32 = 5
+
+pub const QUAT_ENUM_INT_ZYZ : Int32 = 11
+
+pub const QuatEnum_EULER_ANGLES_MAX_VALUE : Int32 = 24
+
+pub const QuatEnum_EXT_XYX : Int32 = 18
+
+pub const QuatEnum_EXT_XYZ : Int32 = 12
+
+pub const QuatEnum_EXT_XZX : Int32 = 19
+
+pub const QuatEnum_EXT_XZY : Int32 = 13
+
+pub const QuatEnum_EXT_YXY : Int32 = 20
+
+pub const QuatEnum_EXT_YXZ : Int32 = 14
+
+pub const QuatEnum_EXT_YZX : Int32 = 15
+
+pub const QuatEnum_EXT_YZY : Int32 = 21
+
+pub const QuatEnum_EXT_ZXY : Int32 = 16
+
+pub const QuatEnum_EXT_ZXZ : Int32 = 22
+
+pub const QuatEnum_EXT_ZYX : Int32 = 17
+
+pub const QuatEnum_EXT_ZYZ : Int32 = 23
+
+pub const QuatEnum_INT_XYX : Int32 = 6
+
+pub const QuatEnum_INT_XYZ : Int32 = 0
+
+pub const QuatEnum_INT_XZX : Int32 = 7
+
+pub const QuatEnum_INT_XZY : Int32 = 1
+
+pub const QuatEnum_INT_YXY : Int32 = 8
+
+pub const QuatEnum_INT_YXZ : Int32 = 2
+
+pub const QuatEnum_INT_YZX : Int32 = 3
+
+pub const QuatEnum_INT_YZY : Int32 = 9
+
+pub const QuatEnum_INT_ZXY : Int32 = 4
+
+pub const QuatEnum_INT_ZXZ : Int32 = 10
+
+pub const QuatEnum_INT_ZYX : Int32 = 5
+
+pub const QuatEnum_INT_ZYZ : Int32 = 11
+
+pub const RANSAC : Int32 = 8
+
+pub const RASTERIZE_COMPAT_DISABLED : Int32 = 0
+
+pub const RASTERIZE_COMPAT_INVDEPTH : Int32 = 1
+
+pub const RASTERIZE_CULLING_CCW : Int32 = 2
+
+pub const RASTERIZE_CULLING_CW : Int32 = 1
+
+pub const RASTERIZE_CULLING_NONE : Int32 = 0
+
+pub const RASTERIZE_SHADING_FLAT : Int32 = 1
+
+pub const RASTERIZE_SHADING_SHADED : Int32 = 2
+
+pub const RASTERIZE_SHADING_WHITE : Int32 = 0
+
+pub const RECURS_FILTER : Int32 = 1
+
+pub const REDUCE_AVG : Int32 = 1
+
+pub const REDUCE_L1 : Int32 = 6
+
+pub const REDUCE_L2 : Int32 = 7
+
+pub const REDUCE_LOG_SUM : Int32 = 8
+
+pub const REDUCE_LOG_SUM_EXP : Int32 = 9
+
+pub const REDUCE_MAX : Int32 = 2
+
+pub const REDUCE_MIN : Int32 = 3
+
+pub const REDUCE_PROD : Int32 = 5
+
+pub const REDUCE_SUM : Int32 = 0
+
+pub const REDUCE_SUM2 : Int32 = 4
+
+pub const RETR_CCOMP : Int32 = 2
+
+pub const RETR_EXTERNAL : Int32 = 0
+
+pub const RETR_FLOODFILL : Int32 = 4
+
+pub const RETR_LIST : Int32 = 1
+
+pub const RETR_TREE : Int32 = 3
+
+pub const RGBD_NORMALS_RGBD_NORMALS_METHOD_CROSS_PRODUCT : Int32 = 3
+
+pub const RGBD_NORMALS_RGBD_NORMALS_METHOD_FALS : Int32 = 0
+
+pub const RGBD_NORMALS_RGBD_NORMALS_METHOD_LINEMOD : Int32 = 1
+
+pub const RGBD_NORMALS_RGBD_NORMALS_METHOD_SRI : Int32 = 2
+
+pub const RGBD_PLANE_METHOD_DEFAULT : Int32 = 0
+
+pub const RHO : Int32 = 16
+
+pub const RNG_NORMAL : Int32 = 1
+
+pub const RNG_UNIFORM : Int32 = 0
+
+pub const ROTATE_180 : Int32 = 1
+
+pub const ROTATE_90_CLOCKWISE : Int32 = 0
+
+pub const ROTATE_90_COUNTERCLOCKWISE : Int32 = 2
+
+pub const RgbdNormals_RGBD_NORMALS_METHOD_CROSS_PRODUCT : Int32 = 3
+
+pub const RgbdNormals_RGBD_NORMALS_METHOD_FALS : Int32 = 0
+
+pub const RgbdNormals_RGBD_NORMALS_METHOD_LINEMOD : Int32 = 1
+
+pub const RgbdNormals_RGBD_NORMALS_METHOD_SRI : Int32 = 2
+
+pub const SAC_METHOD_RANSAC : Int32 = 0
+
+pub const SAC_MODEL_PLANE : Int32 = 0
+
+pub const SAC_MODEL_SPHERE : Int32 = 1
+
+pub const SAMPLING_NAPSAC : Int32 = 2
+
+pub const SAMPLING_PROGRESSIVE_NAPSAC : Int32 = 1
+
+pub const SAMPLING_PROSAC : Int32 = 3
+
+pub const SAMPLING_UNIFORM : Int32 = 0
+
+pub const SCORE_METHOD_LMEDS : Int32 = 3
+
+pub const SCORE_METHOD_MAGSAC : Int32 = 2
+
+pub const SCORE_METHOD_MSAC : Int32 = 1
+
+pub const SCORE_METHOD_RANSAC : Int32 = 0
+
+pub const SOLVELP_LOST : Int32 = -3
+
+pub const SOLVELP_MULTI : Int32 = 1
+
+pub const SOLVELP_SINGLE : Int32 = 0
+
+pub const SOLVELP_UNBOUNDED : Int32 = -2
+
+pub const SOLVELP_UNFEASIBLE : Int32 = -1
+
+pub const SOLVEPNP_AP3P : Int32 = 3
+
+pub const SOLVEPNP_EPNP : Int32 = 1
+
+pub const SOLVEPNP_IPPE : Int32 = 4
+
+pub const SOLVEPNP_IPPE_SQUARE : Int32 = 5
+
+pub const SOLVEPNP_ITERATIVE : Int32 = 0
+
+pub const SOLVEPNP_MAX_COUNT : Int32 = 7
+
+pub const SOLVEPNP_P3P : Int32 = 2
+
+pub const SOLVEPNP_SQPNP : Int32 = 6
+
+pub const SORT_ASCENDING : Int32 = 0
+
+pub const SORT_DESCENDING : Int32 = 16
+
+pub const SORT_EVERY_COLUMN : Int32 = 1
+
+pub const SORT_EVERY_ROW : Int32 = 0
+
+pub const SPARSE_MAT_HASH_BIT : Int32 = -2147483648
+
+pub const SPARSE_MAT_HASH_SCALE : Int32 = 1540483477
+
+pub const SPARSE_MAT_MAGIC_VAL : Int32 = 1123876864
+
+pub const SPARSE_MAT_MAX_DIM : Int32 = 32
+
+pub const STEREO_BM_PREFILTER_NORMALIZED_RESPONSE : Int32 = 0
+
+pub const STEREO_BM_PREFILTER_XSOBEL : Int32 = 1
+
+pub const STEREO_MATCHER_DISP_SCALE : Int32 = 16
+
+pub const STEREO_MATCHER_DISP_SHIFT : Int32 = 4
+
+pub const STEREO_SGBM_MODE_HH : Int32 = 1
+
+pub const STEREO_SGBM_MODE_HH4 : Int32 = 3
+
+pub const STEREO_SGBM_MODE_SGBM : Int32 = 0
+
+pub const STEREO_SGBM_MODE_SGBM_3WAY : Int32 = 2
+
+pub const STEREO_ZERO_DISPARITY : Int32 = 1024
+
+pub const STITCHER_ERR_CAMERA_PARAMS_ADJUST_FAIL : Int32 = 3
+
+pub const STITCHER_ERR_HOMOGRAPHY_EST_FAIL : Int32 = 2
+
+pub const STITCHER_ERR_NEED_MORE_IMGS : Int32 = 1
+
+pub const STITCHER_OK : Int32 = 0
+
+pub const STITCHER_PANORAMA : Int32 = 0
+
+pub const STITCHER_SCANS : Int32 = 1
+
+pub const SUBDIV2D_NEXT_AROUND_DST : Int32 = 34
+
+pub const SUBDIV2D_NEXT_AROUND_LEFT : Int32 = 19
+
+pub const SUBDIV2D_NEXT_AROUND_ORG : Int32 = 0
+
+pub const SUBDIV2D_NEXT_AROUND_RIGHT : Int32 = 49
+
+pub const SUBDIV2D_PREV_AROUND_DST : Int32 = 51
+
+pub const SUBDIV2D_PREV_AROUND_LEFT : Int32 = 32
+
+pub const SUBDIV2D_PREV_AROUND_ORG : Int32 = 17
+
+pub const SUBDIV2D_PREV_AROUND_RIGHT : Int32 = 2
+
+pub const SUBDIV2D_PTLOC_ERROR : Int32 = -2
+
+pub const SUBDIV2D_PTLOC_INSIDE : Int32 = 0
+
+pub const SUBDIV2D_PTLOC_ON_EDGE : Int32 = 2
+
+pub const SUBDIV2D_PTLOC_OUTSIDE_RECT : Int32 = -1
+
+pub const SUBDIV2D_PTLOC_VERTEX : Int32 = 1
+
+pub const SVD_FULL_UV : Int32 = 4
+
+pub const SVD_MODIFY_A : Int32 = 1
+
+pub const SVD_NO_UV : Int32 = 2
+
+pub const SparseMat_HASH_BIT : Int32 = -2147483648
+
+pub const SparseMat_HASH_SCALE : Int32 = 1540483477
+
+pub const SparseMat_MAGIC_VAL : Int32 = 1123876864
+
+pub const SparseMat_MAX_DIM : Int32 = 32
+
+pub const StereoBM_PREFILTER_NORMALIZED_RESPONSE : Int32 = 0
+
+pub const StereoBM_PREFILTER_XSOBEL : Int32 = 1
+
+pub const StereoMatcher_DISP_SCALE : Int32 = 16
+
+pub const StereoMatcher_DISP_SHIFT : Int32 = 4
+
+pub const StereoSGBM_MODE_HH : Int32 = 1
+
+pub const StereoSGBM_MODE_HH4 : Int32 = 3
+
+pub const StereoSGBM_MODE_SGBM : Int32 = 0
+
+pub const StereoSGBM_MODE_SGBM_3WAY : Int32 = 2
+
+pub const Stitcher_ERR_CAMERA_PARAMS_ADJUST_FAIL : Int32 = 3
+
+pub const Stitcher_ERR_HOMOGRAPHY_EST_FAIL : Int32 = 2
+
+pub const Stitcher_ERR_NEED_MORE_IMGS : Int32 = 1
+
+pub const Stitcher_OK : Int32 = 0
+
+pub const Stitcher_PANORAMA : Int32 = 0
+
+pub const Stitcher_SCANS : Int32 = 1
+
+pub const Subdiv2D_NEXT_AROUND_DST : Int32 = 34
+
+pub const Subdiv2D_NEXT_AROUND_LEFT : Int32 = 19
+
+pub const Subdiv2D_NEXT_AROUND_ORG : Int32 = 0
+
+pub const Subdiv2D_NEXT_AROUND_RIGHT : Int32 = 49
+
+pub const Subdiv2D_PREV_AROUND_DST : Int32 = 51
+
+pub const Subdiv2D_PREV_AROUND_LEFT : Int32 = 32
+
+pub const Subdiv2D_PREV_AROUND_ORG : Int32 = 17
+
+pub const Subdiv2D_PREV_AROUND_RIGHT : Int32 = 2
+
+pub const Subdiv2D_PTLOC_ERROR : Int32 = -2
+
+pub const Subdiv2D_PTLOC_INSIDE : Int32 = 0
+
+pub const Subdiv2D_PTLOC_ON_EDGE : Int32 = 2
+
+pub const Subdiv2D_PTLOC_OUTSIDE_RECT : Int32 = -1
+
+pub const Subdiv2D_PTLOC_VERTEX : Int32 = 1
+
+pub const TERM_CRITERIA_COUNT : Int32 = 1
+
+pub const TERM_CRITERIA_EPS : Int32 = 2
+
+pub const TERM_CRITERIA_MAX_ITER : Int32 = 1
+
+pub const THRESH_BINARY : Int32 = 0
+
+pub const THRESH_BINARY_INV : Int32 = 1
+
+pub const THRESH_DRYRUN : Int32 = 128
+
+pub const THRESH_MASK : Int32 = 7
+
+pub const THRESH_OTSU : Int32 = 8
+
+pub const THRESH_TOZERO : Int32 = 3
+
+pub const THRESH_TOZERO_INV : Int32 = 4
+
+pub const THRESH_TRIANGLE : Int32 = 16
+
+pub const THRESH_TRUNC : Int32 = 2
+
+pub const TM_CCOEFF : Int32 = 4
+
+pub const TM_CCOEFF_NORMED : Int32 = 5
+
+pub const TM_CCORR : Int32 = 2
+
+pub const TM_CCORR_NORMED : Int32 = 3
+
+pub const TM_SQDIFF : Int32 = 0
+
+pub const TM_SQDIFF_NORMED : Int32 = 1
+
+pub const TermCriteria_COUNT : Int32 = 1
+
+pub const TermCriteria_EPS : Int32 = 2
+
+pub const TermCriteria_MAX_ITER : Int32 = 1
+
+pub const UMAT_AUTO_STEP : Int32 = 0
+
+pub const UMAT_CONTINUOUS_FLAG : Int32 = 16384
+
+pub const UMAT_DATA_ASYNC_CLEANUP : Int32 = 128
+
+pub const UMAT_DATA_COPY_ON_MAP : Int32 = 1
+
+pub const UMAT_DATA_DEVICE_COPY_OBSOLETE : Int32 = 4
+
+pub const UMAT_DATA_DEVICE_MEM_MAPPED : Int32 = 64
+
+pub const UMAT_DATA_HOST_COPY_OBSOLETE : Int32 = 2
+
+pub const UMAT_DATA_TEMP_COPIED_UMAT : Int32 = 24
+
+pub const UMAT_DATA_TEMP_UMAT : Int32 = 8
+
+pub const UMAT_DATA_USER_ALLOCATED : Int32 = 32
+
+pub const UMAT_DEPTH_MASK : Int32 = 7
+
+pub const UMAT_MAGIC_MASK : Int32 = -65536
+
+pub const UMAT_MAGIC_VAL : Int32 = 1124007936
+
+pub const UMAT_SUBMATRIX_FLAG : Int32 = 32768
+
+pub const UMAT_TYPE_MASK : Int32 = 4095
+
+pub const UMatData_ASYNC_CLEANUP : Int32 = 128
+
+pub const UMatData_COPY_ON_MAP : Int32 = 1
+
+pub const UMatData_DEVICE_COPY_OBSOLETE : Int32 = 4
+
+pub const UMatData_DEVICE_MEM_MAPPED : Int32 = 64
+
+pub const UMatData_HOST_COPY_OBSOLETE : Int32 = 2
+
+pub const UMatData_TEMP_COPIED_UMAT : Int32 = 24
+
+pub const UMatData_TEMP_UMAT : Int32 = 8
+
+pub const UMatData_USER_ALLOCATED : Int32 = 32
+
+pub const UMat_AUTO_STEP : Int32 = 0
+
+pub const UMat_CONTINUOUS_FLAG : Int32 = 16384
+
+pub const UMat_DEPTH_MASK : Int32 = 7
+
+pub const UMat_MAGIC_MASK : Int32 = -65536
+
+pub const UMat_MAGIC_VAL : Int32 = 1124007936
+
+pub const UMat_SUBMATRIX_FLAG : Int32 = 32768
+
+pub const UMat_TYPE_MASK : Int32 = 4095
+
+pub const USAC_ACCURATE : Int32 = 36
+
+pub const USAC_DEFAULT : Int32 = 32
+
+pub const USAC_FAST : Int32 = 35
+
+pub const USAC_FM_8PTS : Int32 = 34
+
+pub const USAC_MAGSAC : Int32 = 38
+
+pub const USAC_PARALLEL : Int32 = 33
+
+pub const USAC_PROSAC : Int32 = 37
+
+pub const USAGE_ALLOCATE_DEVICE_MEMORY : Int32 = 2
+
+pub const USAGE_ALLOCATE_HOST_MEMORY : Int32 = 1
+
+pub const USAGE_ALLOCATE_SHARED_MEMORY : Int32 = 4
+
+pub const USAGE_DEFAULT : Int32 = 0
+
+pub const VARIABLE_TYPE_LINEAR : Int32 = 0
+
+pub const VARIABLE_TYPE_SE3 : Int32 = 2
+
+pub const VARIABLE_TYPE_SO3 : Int32 = 1
+
+pub const VIDEOWRITER_PRESET_FAST : Int32 = 4
+
+pub const VIDEOWRITER_PRESET_FASTER : Int32 = 3
+
+pub const VIDEOWRITER_PRESET_MEDIUM : Int32 = 5
+
+pub const VIDEOWRITER_PRESET_PLACEBO : Int32 = 9
+
+pub const VIDEOWRITER_PRESET_SLOW : Int32 = 6
+
+pub const VIDEOWRITER_PRESET_SLOWER : Int32 = 7
+
+pub const VIDEOWRITER_PRESET_SUPERFAST : Int32 = 1
+
+pub const VIDEOWRITER_PRESET_ULTRAFAST : Int32 = 0
+
+pub const VIDEOWRITER_PRESET_VERYFAST : Int32 = 2
+
+pub const VIDEOWRITER_PRESET_VERYSLOW : Int32 = 8
+
+pub const VIDEOWRITER_PROP_BITRATE : Int32 = 16
+
+pub const VIDEOWRITER_PROP_COLOR_SPACE : Int32 = 14
+
+pub const VIDEOWRITER_PROP_CRF : Int32 = 17
+
+pub const VIDEOWRITER_PROP_DEPTH : Int32 = 5
+
+pub const VIDEOWRITER_PROP_DTS_DELAY : Int32 = 13
+
+pub const VIDEOWRITER_PROP_ENABLE_ALPHA : Int32 = 15
+
+pub const VIDEOWRITER_PROP_FRAMEBYTES : Int32 = 2
+
+pub const VIDEOWRITER_PROP_GOP_SIZE : Int32 = 19
+
+pub const VIDEOWRITER_PROP_HW_ACCELERATION : Int32 = 6
+
+pub const VIDEOWRITER_PROP_HW_ACCELERATION_USE_OPENCL : Int32 = 8
+
+pub const VIDEOWRITER_PROP_HW_DEVICE : Int32 = 7
+
+pub const VIDEOWRITER_PROP_IS_COLOR : Int32 = 4
+
+pub const VIDEOWRITER_PROP_KEY_FLAG : Int32 = 11
+
+pub const VIDEOWRITER_PROP_KEY_INTERVAL : Int32 = 10
+
+pub const VIDEOWRITER_PROP_NSTRIPES : Int32 = 3
+
+pub const VIDEOWRITER_PROP_PRESET : Int32 = 18
+
+pub const VIDEOWRITER_PROP_PTS : Int32 = 12
+
+pub const VIDEOWRITER_PROP_QUALITY : Int32 = 1
+
+pub const VIDEOWRITER_PROP_RAW_VIDEO : Int32 = 9
+
+pub const VIDEOWRITER_PROP_UNKNOWN : Int32 = -1
+
+pub const VIDEO_ACCELERATION_ANY : Int32 = 1
+
+pub const VIDEO_ACCELERATION_D3D11 : Int32 = 2
+
+pub const VIDEO_ACCELERATION_DRM : Int32 = 5
+
+pub const VIDEO_ACCELERATION_MFX : Int32 = 4
+
+pub const VIDEO_ACCELERATION_NONE : Int32 = 0
+
+pub const VIDEO_ACCELERATION_VAAPI : Int32 = 3
+
+pub const VOLUME_TYPE_COLOR_HASH_TSDF : Int32 = 3
+
+pub const VOLUME_TYPE_COLOR_TSDF : Int32 = 2
+
+pub const VOLUME_TYPE_HASH_TSDF : Int32 = 1
+
+pub const VOLUME_TYPE_TSDF : Int32 = 0
+
+pub const VOLUME_VOLUME_UNIT : Int32 = 0
+
+pub const VOLUME_VOXEL : Int32 = 1
+
+pub const VariableType_LINEAR : Int32 = 0
+
+pub const VariableType_SE3 : Int32 = 2
+
+pub const VariableType_SO3 : Int32 = 1
+
+pub const VolumeType_ColorHashTSDF : Int32 = 3
+
+pub const VolumeType_ColorTSDF : Int32 = 2
+
+pub const VolumeType_HashTSDF : Int32 = 1
+
+pub const VolumeType_TSDF : Int32 = 0
+
+pub const Volume_VOLUME_UNIT : Int32 = 0
+
+pub const Volume_VOXEL : Int32 = 1
+
+pub const WARP_FILL_OUTLIERS : Int32 = 8
+
+pub const WARP_INVERSE_MAP : Int32 = 16
+
+pub const WARP_POLAR_LINEAR : Int32 = 0
+
+pub const WARP_POLAR_LOG : Int32 = 256
+
+pub const WARP_RELATIVE_MAP : Int32 = 32
+
+pub const WINDOW_AUTOSIZE : Int32 = 1
+
+pub const WINDOW_FREERATIO : Int32 = 256
+
+pub const WINDOW_FULLSCREEN : Int32 = 1
+
+pub const WINDOW_GUI_EXPANDED : Int32 = 0
+
+pub const WINDOW_GUI_NORMAL : Int32 = 16
+
+pub const WINDOW_KEEPRATIO : Int32 = 0
+
+pub const WINDOW_NORMAL : Int32 = 0
+
+pub const WINDOW_OPENGL : Int32 = 4096
+
+pub const WND_PROP_ASPECT_RATIO : Int32 = 2
+
+pub const WND_PROP_AUTOSIZE : Int32 = 1
+
+pub const WND_PROP_FULLSCREEN : Int32 = 0
+
+pub const WND_PROP_OPENGL : Int32 = 3
+
+pub const WND_PROP_TOPMOST : Int32 = 5
+
+pub const WND_PROP_VISIBLE : Int32 = 4
+
+pub const WND_PROP_VSYNC : Int32 = 6
+
+pub fn adaptiveThreshold(Mat, Double, Int32, Int32, Int32, Double) -> Mat raise CvError
+
+pub fn bilateralFilter(Mat, Int32, Double, Double, borderType? : Int32) -> Mat raise CvError
+
+pub fn blur(Mat, Size) -> Mat raise CvError
+
+pub fn canny(Mat, Double, Double, apertureSize? : Int32, l2gradient? : Bool) -> Mat raise CvError
+
+pub fn cvtColor(Mat, Int32, dstCn? : Int32, hint? : Int32) -> Mat raise CvError
+
+pub fn dilate(Mat, Mat) -> Mat raise CvError
+
+pub fn equalizeHist(Mat) -> Mat raise CvError
+
+pub fn erode(Mat, Mat) -> Mat raise CvError
+
+pub fn filter2D(Mat, Int32, Mat) -> Mat raise CvError
+
+pub fn gaussianBlur(Mat, Size, Double, sigmaY? : Double, borderType? : Int32, hint? : Int32) -> Mat raise CvError
+
+pub fn getStructuringElement(Int32, Size) -> Mat raise CvError
+
+pub fn imread(String, flags? : Int32) -> Mat raise CvError
+
+pub fn imwrite(String, Mat) -> Unit raise CvError
+
+pub fn laplacian(Mat, Int32, ksize? : Int32, scale? : Double, delta? : Double, borderType? : Int32) -> Mat raise CvError
+
+pub fn matchTemplate(Mat, Mat, Int32) -> Mat raise CvError
+
+pub fn medianBlur(Mat, Int32) -> Mat raise CvError
+
+pub fn morphologyEx(Mat, Int32, Mat) -> Mat raise CvError
+
+pub fn remap(Mat, Mat, Mat, Int32, borderMode? : Int32) -> Mat raise CvError
+
+pub fn resize(Mat, Size, fx? : Double, fy? : Double, interpolation? : Int32) -> Mat raise CvError
+
+pub fn sobel(Mat, Int32, Int32, Int32, ksize? : Int32, scale? : Double, delta? : Double, borderType? : Int32) -> Mat raise CvError
+
+pub fn threshold(Mat, Double, Double, Int32) -> (Double, Mat) raise CvError
+
+pub fn warpAffine(Mat, Mat, Size, flags? : Int32, borderMode? : Int32) -> Mat raise CvError
+
+pub fn warpPerspective(Mat, Mat, Size, flags? : Int32, borderMode? : Int32) -> Mat raise CvError
+
+// Errors
+pub suberror CvError {
+  CvError(Int32, String, String)
+}
+
+// Types and methods
+pub type Mat
+pub fn Mat::byte_len(Self) -> Int64
+pub fn Mat::channels(Self) -> Int32
+pub fn Mat::clone(Self) -> Self raise CvError
+pub fn Mat::cols(Self) -> Int32
+pub fn Mat::from_bytes(Int32, Int32, Int32, Bytes) -> Self raise CvError
+pub fn Mat::is_empty(Self) -> Bool
+pub fn Mat::new(Int32, Int32, Int32) -> Self raise CvError
+pub fn Mat::release(Self) -> Unit
+pub fn Mat::rows(Self) -> Int32
+pub fn Mat::to_bytes(Self) -> Bytes raise CvError
+pub fn Mat::typ(Self) -> Int32
+pub fn Mat::zeros(Int32, Int32, Int32) -> Self raise CvError
+
+pub struct Point {
+  x : Int32
+  y : Int32
+}
+
+pub type RawResult
+
+pub struct Rect {
+  x : Int32
+  y : Int32
+  width : Int32
+  height : Int32
+}
+
+pub struct Scalar {
+  v0 : Double
+  v1 : Double
+  v2 : Double
+  v3 : Double
+}
+
+pub struct Size {
+  width : Int32
+  height : Int32
+}
+
+// Type aliases
+pub type ImreadFlags = Int32
+
+pub type MatType = Int32
+
+// Traits

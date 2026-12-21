@@ -1,0 +1,61 @@
+# M1/M2 generated API surface. Names follow Python-visible cv2 names;
+# modules follow OpenCV 5 source layout.
+
+[imgproc]
+functions = [
+  "cvtColor",
+  "resize",
+  "GaussianBlur",
+  "blur",
+  "medianBlur",
+  "bilateralFilter",
+  "threshold",
+  "adaptiveThreshold",
+  "Canny",
+  "Sobel",
+  "Laplacian",
+  "dilate",
+  "erode",
+  "morphologyEx",
+  "getStructuringElement",
+  "equalizeHist",
+  "warpAffine",
+  "warpPerspective",
+  "filter2D",
+  "remap",
+  "matchTemplate",
+  "findContours",
+  "calcHist",
+]
+
+[core]
+functions = [
+  "convertScaleAbs",
+  "copyMakeBorder",
+  "split",
+  "minMaxLoc",
+  "merge",
+]
+
+[features]
+functions = [
+  "goodFeaturesToTrack",
+]
+
+[imgcodecs]
+functions = [
+  "imread",
+  "imwrite",
+  "imencode",
+  "imdecode",
+]
+
+[geometry]
+functions = [
+  "boundingRect",
+  "contourArea",
+  "arcLength",
+  "getRotationMatrix2D",
+  "getPerspectiveTransform",
+  "moments",
+]

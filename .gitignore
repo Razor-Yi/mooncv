@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+_build/
+build/
+_m*_*.png
+_mbcv_smoke.png
+_parity_*.png
+codegen/out/
