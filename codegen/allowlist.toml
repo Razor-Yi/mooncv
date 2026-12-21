@@ -64,6 +64,12 @@ functions = [
   "HoughLinesPointSet",
   "pyrMeanShiftFiltering",
   "undistort",
+  "circle",
+  "rectangle",
+  "line",
+  "putText",
+  "drawMarker",
+  "ellipse",
 ]
 
 [core]

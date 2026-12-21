@@ -77,6 +77,12 @@ pub fn Mat::clone(self : Mat) -> Mat raise CvError {
 }
 
 ///|
+/// 裁剪 ROI 并深拷贝：从 (x, y) 起取 `width x height` 区域。
+pub fn Mat::roi(self : Mat, x : Int, y : Int, width : Int, height : Int) -> Mat raise CvError {
+  expect_mat(raw_mat_roi(self, x, y, width, height))
+}
+
+///|
 /// 释放底层像素数据（句柄保留，rows/cols 变为 0）。
 pub fn Mat::release(self : Mat) -> Unit {
   raw_mat_release(self)

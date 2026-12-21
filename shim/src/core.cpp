@@ -255,4 +255,19 @@ int32_t mbcv_mat_clone(const mbcv_mat* mat, mbcv_mat** out, mbcv_error* err) {
   });
 }
 
+int32_t mbcv_mat_roi(const mbcv_mat* mat, int32_t x, int32_t y, int32_t width, int32_t height,
+                     mbcv_mat** out, mbcv_error* err) {
+  if (out) *out = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out) mbcv_detail::bad_arg("mbcv_mat_roi", "out must not be NULL");
+    if (!mat) mbcv_detail::bad_arg("mbcv_mat_roi", "mat must not be NULL");
+    if (x < 0 || y < 0 || width <= 0 || height <= 0)
+      mbcv_detail::bad_arg("mbcv_mat_roi", "roi rect must be positive and non-negative origin");
+    if (x > mat->m.cols || y > mat->m.rows || width > mat->m.cols - x || height > mat->m.rows - y)
+      mbcv_detail::bad_arg("mbcv_mat_roi", "roi rect is outside the Mat bounds");
+    cv::Mat crop = mat->m(cv::Rect(x, y, width, height)).clone();
+    *out = new mbcv_mat{std::move(crop)};
+  });
+}
+
 }  // extern "C"

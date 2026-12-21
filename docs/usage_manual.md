@@ -325,7 +325,7 @@ pub fn release(self : VideoCapture) -> Unit raise CvError
 
 ## 9. 扩展 API 与类示例
 
-当前生成范围已扩展到 **152 个模块函数 / 12 个类 / 209 个方法**（完整签名见 [api_mapping.md](api_mapping.md)）。以下为新增能力的代表性用法。
+当前生成范围已扩展到 **158 个模块函数 / 12 个类 / 209 个方法**（完整签名见 [api_mapping.md](api_mapping.md)）。以下为新增能力的代表性用法。
 
 ### 核心算术与矩阵运算
 

@@ -29,6 +29,10 @@ extern "C" fn raw_mat_clone(m : Mat) -> RawResult = "mbcv_mbt_core_mat_clone"
 
 ///|
 #borrow(m)
+extern "C" fn raw_mat_roi(m : Mat, x : Int, y : Int, width : Int, height : Int) -> RawResult = "mbcv_mbt_core_mat_roi"
+
+///|
+#borrow(m)
 extern "C" fn raw_mat_rows(m : Mat) -> Int = "mbcv_mbt_mat_rows"
 
 ///|

@@ -696,4 +696,72 @@ int32_t mbcv_imgproc_undistort(const mbcv_mat* src, const mbcv_mat* camera_matri
   });
 }
 
+int32_t mbcv_imgproc_circle(const mbcv_mat* img_in, int32_t center_x, int32_t center_y, int32_t radius, double color_v0, double color_v1, double color_v2, double color_v3, int32_t thickness, int32_t line_type, int32_t shift, mbcv_mat** out_img, mbcv_error* err) {
+  if (out_img) *out_img = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_img) mbcv_detail::bad_arg("mbcv_imgproc_circle", "out_img must not be NULL");
+    if (!img_in) mbcv_detail::bad_arg("mbcv_imgproc_circle", "img_in must not be NULL");
+    cv::Mat img = img_in->m;
+    cv::circle(img, cv::Point(center_x, center_y), radius, cv::Scalar(color_v0, color_v1, color_v2, color_v3), thickness, line_type, shift);
+    *out_img = new mbcv_mat{std::move(img)};
+  });
+}
+
+int32_t mbcv_imgproc_rectangle(const mbcv_mat* img_in, int32_t pt1_x, int32_t pt1_y, int32_t pt2_x, int32_t pt2_y, double color_v0, double color_v1, double color_v2, double color_v3, int32_t thickness, int32_t line_type, int32_t shift, mbcv_mat** out_img, mbcv_error* err) {
+  if (out_img) *out_img = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_img) mbcv_detail::bad_arg("mbcv_imgproc_rectangle", "out_img must not be NULL");
+    if (!img_in) mbcv_detail::bad_arg("mbcv_imgproc_rectangle", "img_in must not be NULL");
+    cv::Mat img = img_in->m;
+    cv::rectangle(img, cv::Point(pt1_x, pt1_y), cv::Point(pt2_x, pt2_y), cv::Scalar(color_v0, color_v1, color_v2, color_v3), thickness, line_type, shift);
+    *out_img = new mbcv_mat{std::move(img)};
+  });
+}
+
+int32_t mbcv_imgproc_line(const mbcv_mat* img_in, int32_t pt1_x, int32_t pt1_y, int32_t pt2_x, int32_t pt2_y, double color_v0, double color_v1, double color_v2, double color_v3, int32_t thickness, int32_t line_type, int32_t shift, mbcv_mat** out_img, mbcv_error* err) {
+  if (out_img) *out_img = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_img) mbcv_detail::bad_arg("mbcv_imgproc_line", "out_img must not be NULL");
+    if (!img_in) mbcv_detail::bad_arg("mbcv_imgproc_line", "img_in must not be NULL");
+    cv::Mat img = img_in->m;
+    cv::line(img, cv::Point(pt1_x, pt1_y), cv::Point(pt2_x, pt2_y), cv::Scalar(color_v0, color_v1, color_v2, color_v3), thickness, line_type, shift);
+    *out_img = new mbcv_mat{std::move(img)};
+  });
+}
+
+int32_t mbcv_imgproc_putText(const mbcv_mat* img_in, const uint8_t* text, size_t text_len, int32_t org_x, int32_t org_y, int32_t font_face, double font_scale, double color_v0, double color_v1, double color_v2, double color_v3, int32_t thickness, int32_t line_type, int32_t bottom_left_origin, mbcv_mat** out_img, mbcv_error* err) {
+  if (out_img) *out_img = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_img) mbcv_detail::bad_arg("mbcv_imgproc_putText", "out_img must not be NULL");
+    if (!img_in) mbcv_detail::bad_arg("mbcv_imgproc_putText", "img_in must not be NULL");
+    if (!text && text_len != 0) mbcv_detail::bad_arg("mbcv_imgproc_putText", "text must not be NULL");
+    std::string text_s(reinterpret_cast<const char*>(text), text_len);
+    cv::Mat img = img_in->m;
+    cv::putText(img, text_s, cv::Point(org_x, org_y), font_face, font_scale, cv::Scalar(color_v0, color_v1, color_v2, color_v3), thickness, line_type, (bottom_left_origin != 0));
+    *out_img = new mbcv_mat{std::move(img)};
+  });
+}
+
+int32_t mbcv_imgproc_drawMarker(const mbcv_mat* img_in, int32_t position_x, int32_t position_y, double color_v0, double color_v1, double color_v2, double color_v3, int32_t marker_type, int32_t marker_size, int32_t thickness, int32_t line_type, mbcv_mat** out_img, mbcv_error* err) {
+  if (out_img) *out_img = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_img) mbcv_detail::bad_arg("mbcv_imgproc_drawMarker", "out_img must not be NULL");
+    if (!img_in) mbcv_detail::bad_arg("mbcv_imgproc_drawMarker", "img_in must not be NULL");
+    cv::Mat img = img_in->m;
+    cv::drawMarker(img, cv::Point(position_x, position_y), cv::Scalar(color_v0, color_v1, color_v2, color_v3), marker_type, marker_size, thickness, line_type);
+    *out_img = new mbcv_mat{std::move(img)};
+  });
+}
+
+int32_t mbcv_imgproc_ellipse(const mbcv_mat* img_in, int32_t center_x, int32_t center_y, int32_t axes_w, int32_t axes_h, double angle, double start_angle, double end_angle, double color_v0, double color_v1, double color_v2, double color_v3, int32_t thickness, int32_t line_type, int32_t shift, mbcv_mat** out_img, mbcv_error* err) {
+  if (out_img) *out_img = nullptr;
+  return mbcv_detail::guard(err, [&] {
+    if (!out_img) mbcv_detail::bad_arg("mbcv_imgproc_ellipse", "out_img must not be NULL");
+    if (!img_in) mbcv_detail::bad_arg("mbcv_imgproc_ellipse", "img_in must not be NULL");
+    cv::Mat img = img_in->m;
+    cv::ellipse(img, cv::Point(center_x, center_y), cv::Size(axes_w, axes_h), angle, start_angle, end_angle, cv::Scalar(color_v0, color_v1, color_v2, color_v3), thickness, line_type, shift);
+    *out_img = new mbcv_mat{std::move(img)};
+  });
+}
+
 }  // extern "C"

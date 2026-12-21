@@ -434,3 +434,45 @@ pub fn undistort(src : Mat, camera_matrix : Mat, dist_coeffs : Mat, new_camera_m
   let res = raw_undistort(src, camera_matrix, dist_coeffs, new_camera_matrix_arg)
   expect_mat(res)
 }
+
+///|
+/// cv2.circle(img, center, radius, color[, thickness[, lineType[, shift]]]) -> img
+pub fn circle(img_in : Mat, center : Point, radius : Int, color : Scalar, thickness? : Int = 1, line_type? : Int = LINE_8, shift? : Int = 0) -> Mat raise CvError {
+  let res = raw_circle(img_in, center.x, center.y, radius, color.v0, color.v1, color.v2, color.v3, thickness, line_type, shift)
+  expect_mat(res)
+}
+
+///|
+/// cv2.rectangle(img, pt1, pt2, color[, thickness[, lineType[, shift]]]) -> img
+pub fn rectangle(img_in : Mat, pt1 : Point, pt2 : Point, color : Scalar, thickness? : Int = 1, line_type? : Int = LINE_8, shift? : Int = 0) -> Mat raise CvError {
+  let res = raw_rectangle(img_in, pt1.x, pt1.y, pt2.x, pt2.y, color.v0, color.v1, color.v2, color.v3, thickness, line_type, shift)
+  expect_mat(res)
+}
+
+///|
+/// cv2.line(img, pt1, pt2, color[, thickness[, lineType[, shift]]]) -> img
+pub fn line(img_in : Mat, pt1 : Point, pt2 : Point, color : Scalar, thickness? : Int = 1, line_type? : Int = LINE_8, shift? : Int = 0) -> Mat raise CvError {
+  let res = raw_line(img_in, pt1.x, pt1.y, pt2.x, pt2.y, color.v0, color.v1, color.v2, color.v3, thickness, line_type, shift)
+  expect_mat(res)
+}
+
+///|
+/// cv2.putText(img, text, org, fontFace, fontScale, color[, thickness[, lineType[, bottomLeftOrigin]]]) -> img
+pub fn put_text(img_in : Mat, text : String, org : Point, font_face : Int, font_scale : Double, color : Scalar, thickness? : Int = 1, line_type? : Int = LINE_8, bottom_left_origin? : Bool = false) -> Mat raise CvError {
+  let res = raw_put_text(img_in, text, org.x, org.y, font_face, font_scale, color.v0, color.v1, color.v2, color.v3, thickness, line_type, if bottom_left_origin { 1 } else { 0 })
+  expect_mat(res)
+}
+
+///|
+/// cv2.drawMarker(img, position, color[, markerType[, markerSize[, thickness[, line_type]]]]) -> img
+pub fn draw_marker(img_in : Mat, position : Point, color : Scalar, marker_type? : Int = MARKER_CROSS, marker_size? : Int = 20, thickness? : Int = 1, line_type? : Int = 8) -> Mat raise CvError {
+  let res = raw_draw_marker(img_in, position.x, position.y, color.v0, color.v1, color.v2, color.v3, marker_type, marker_size, thickness, line_type)
+  expect_mat(res)
+}
+
+///|
+/// cv2.ellipse(img, center, axes, angle, startAngle, endAngle, color[, thickness[, lineType[, shift]]]) -> img
+pub fn ellipse(img_in : Mat, center : Point, axes : Size, angle : Double, start_angle : Double, end_angle : Double, color : Scalar, thickness? : Int = 1, line_type? : Int = LINE_8, shift? : Int = 0) -> Mat raise CvError {
+  let res = raw_ellipse(img_in, center.x, center.y, axes.width, axes.height, angle, start_angle, end_angle, color.v0, color.v1, color.v2, color.v3, thickness, line_type, shift)
+  expect_mat(res)
+}

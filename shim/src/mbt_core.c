@@ -89,6 +89,17 @@ void* mbcv_mbt_core_mat_clone(void* mb_mat) {
   return mbt_result_wrap(r);
 }
 
+void* mbcv_mbt_core_mat_roi(void* mb_mat, int32_t x, int32_t y, int32_t width, int32_t height) {
+  mbt_result* r = mbt_result_new();
+  mbcv_mat* out = NULL;
+  if (mbcv_mat_roi(mbcv_mbt_mat_unwrap(mb_mat), x, y, width, height, &out, mbt_result_err(r)) != 0) {
+    mbt_result_mark_failed(r);
+    return mbt_result_wrap(r);
+  }
+  mbt_result_put_mat(r, 0, out);
+  return mbt_result_wrap(r);
+}
+
 void* mbcv_mbt_core_mat_to_bytes(void* mb_mat) {
   mbt_result* r = mbt_result_new();
   mbcv_mat* h = mbcv_mbt_mat_unwrap(mb_mat);

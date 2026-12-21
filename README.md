@@ -5,21 +5,21 @@ MoonBit 封装 OpenCV 5.1 的工程：**函数/类/常量名对齐 `cv2`，调�
 - 仓库：`git@github.com:Razor-Yi/mooncv.git`（`master`）
 - 本地路径：`E:\Study\cv2`
 - 当前状态（2026-12-21，本机验证）：
-  - `moon test --target native`：**52/52 通过**
+  - `moon test --target native`：**53/53 通过**
   - `mbcv_smoke.exe`：**通过**（`mbcv smoke OK`）
   - 与 Python `opencv-python 5.1.0.95` 的自动像素对照 `tests/parity.py`：**5/5 通过**
   - `codegen/generate.py --check`：**generated files are up to date**（幂等）
-  - 生成器产出：**152 个模块级函数**（6 个模块）+ **12 个类（10 个工厂 + 5 个构造 + 209 个方法）** + **1893 个常量**
+  - 生成器产出：**158 个模块级函数**（6 个模块）+ **12 个类（10 个工厂 + 5 个构造 + 209 个方法）** + **1893 个常量**
 
 ---
 
 ## 功能覆盖
 
-### 模块级函数（152 个，自动生成）
+### 模块级函数（158 个，自动生成）
 
 | 模块 | 数量 | 函数 |
 |---|---|---|
-| `imgproc` | 59 | `cvt_color`、`resize`、`gaussian_blur`、`blur`、`box_filter`、`sqr_box_filter`、`sep_filter2_d`、`median_blur`、`bilateral_filter`、`stack_blur`、`threshold`、`adaptive_threshold`、`canny`、`sobel`、`scharr`、`laplacian`、`dilate`、`erode`、`morphology_ex`、`get_structuring_element`、`get_gaussian_kernel`、`get_gabor_kernel`、`equalize_hist`、`warp_affine`、`warp_perspective`、`warp_polar`、`get_rect_sub_pix`、`filter2_d`、`remap`、`match_template`、`find_contours`、`find_contours_link_runs`、`connected_components`、`distance_transform`、`integral`、`pyr_down`、`pyr_up`、`calc_hist`、`calc_back_project`、`compare_hist`、`ellipse2_poly`、`get_text_size`、`get_font_scale_from_height`、`create_hanning_window`、`apply_color_map`、`blend_linear`、`alpha_composite`、`demosaicing`、`cvt_color_two_plane`、`corner_harris`、`corner_min_eigen_val`、`corner_eigen_vals_and_vecs`、`pre_corner_detect`、`hough_lines`、`hough_lines_p`、`hough_circles`、`hough_lines_point_set`、`pyr_mean_shift_filtering`、`undistort` |
+| `imgproc` | 65 | `cvt_color`、`resize`、`gaussian_blur`、`blur`、`box_filter`、`sqr_box_filter`、`sep_filter2_d`、`median_blur`、`bilateral_filter`、`stack_blur`、`threshold`、`adaptive_threshold`、`canny`、`sobel`、`scharr`、`laplacian`、`dilate`、`erode`、`morphology_ex`、`get_structuring_element`、`get_gaussian_kernel`、`get_gabor_kernel`、`equalize_hist`、`warp_affine`、`warp_perspective`、`warp_polar`、`get_rect_sub_pix`、`filter2_d`、`remap`、`match_template`、`find_contours`、`find_contours_link_runs`、`connected_components`、`distance_transform`、`integral`、`pyr_down`、`pyr_up`、`calc_hist`、`calc_back_project`、`compare_hist`、`ellipse2_poly`、`get_text_size`、`get_font_scale_from_height`、`create_hanning_window`、`apply_color_map`、`blend_linear`、`alpha_composite`、`demosaicing`、`cvt_color_two_plane`、`corner_harris`、`corner_min_eigen_val`、`corner_eigen_vals_and_vecs`、`pre_corner_detect`、`hough_lines`、`hough_lines_p`、`hough_circles`、`hough_lines_point_set`、`pyr_mean_shift_filtering`、`undistort`、`circle`、`rectangle`、`line`、`put_text`、`draw_marker`、`ellipse` |
 | `core` | 65 | `absdiff`、`add`、`add_weighted`、`bitwise_and`、`bitwise_not`、`bitwise_or`、`bitwise_xor`、`border_interpolate`、`compare`、`concat`、`convert_scale_abs`、`copy_make_border`、`copy_to`、`count_non_zero`、`dct`、`determinant`、`dft`、`div_spectrums`、`divide`、`exp`、`extract_channel`、`find_non_zero`、`flip`、`gemm`、`get_optimal_dft_size`、`hconcat`、`idct`、`idft`、`in_range`、`invert`、`log`、`lut`、`mahalanobis`、`magnitude`、`max`、`merge`、`min`、`min_max_loc`、`mul_spectrums`、`mul_transposed`、`multiply`、`norm`、`pca_back_project`、`pca_project`、`perspective_transform`、`phase`、`pow`、`psnr`、`reduce`、`reduce_arg_max`、`reduce_arg_min`、`repeat`、`reshape`、`rotate`、`scale_add`、`solve`、`solve_cubic`、`solve_poly`、`split`、`sqrt`、`subtract`、`sv_back_subst`、`transform`、`transpose`、`vconcat` |
 | `geometry` | 19 | `bounding_rect`、`contour_area`、`arc_length`、`approx_poly_dp`、`approx_poly_n`、`convex_hull`、`convexity_defects`、`fit_line`、`get_affine_transform`、`get_rotation_matrix2_d`、`get_perspective_transform`、`invert_affine_transform`、`is_contour_convex`、`match_shapes`、`moments`、`min_enclosing_circle`、`min_enclosing_convex_polygon`、`min_enclosing_triangle`、`point_polygon_test` |
 | `imgcodecs` | 7 | `imread`、`imwrite`、`imencode`、`imdecode`、`have_image_reader`、`have_image_writer`、`imwritemulti` |
@@ -64,6 +64,7 @@ MoonBit 封装 OpenCV 5.1 的工程：**函数/类/常量名对齐 `cv2`，调�
 - **可选 Mat 的 None 语义**：头文件默认值为 `Mat()` / `Mat{}` / `noArray()` 的可选 Mat 参数生成 MoonBit 可选参数（如 `min_max_loc(src, mask? : Mat)`、`match_template(..., mask? : Mat)`）；省略该参数或传 None 时内部传入空 Mat 句柄，传 `mask=mat` 时走真实掩码
 - **输出槽**：`Mat`、`Double`、`Float`、`Int`、`Bool`、`Point`（2 个 I64 槽）、`Size`（2 个 I64 槽）、`Point2f`（2 个 F64 槽）、`Rect`（4 个 I64 槽）、`Moments`（24 个 double 的 `F64_ARRAY` 槽）、`Bytes`、`String`（UTF-8 槽）、`MAT_ARRAY`、`KEYPOINT_ARRAY`（`vector<KeyPoint>` → `Array[KeyPoint]`）、`POINT_ARRAY`（`vector<Point>` → `Array[Point]`）、`CONTOURS_ARRAY`（`vector<vector<Point>>` → `Array[Array[Point]]`）、`OBJECT`（类句柄）
 - **输入容器**：`Array[Mat]`（`merge` 等）、`Array[Int]`（`imwrite`/`imencode` 的 `params`、`calc_hist` 的 `channels`/`hist_size`）、`Array[Float]`（`calc_hist` 的 `ranges`）、`Array[KeyPoint]`（`Feature2D::compute`，`KeyPointList`）、`Array[Point]`（`PointList`）、`Array[Array[Point]]`（`ContoursList`）；模块级 emitter 与类 emitter 共用同一套输出/输入流程（含 `String`、`Array[KeyPoint]`、新容器与可选 Mat）
+- **原地绘制与 ROI**：`circle`、`rectangle`、`line`、`put_text`、`draw_marker`、`ellipse` 的 `Mat` 输入/输出参数按共享 Mat 头处理（原地修改像素并返回 `Mat`）；`Mat::roi(x, y, width, height)` 返回 ROI 深拷贝，用于局部放大/二次精修
 - **零拷贝视图**：`Mat::from_bytes_view(rows, cols, typ, data : Bytes)` 直接引用 MoonBit `Bytes` 内存，`moonbit_incref` 保持源缓冲存活，`release()`/finalizer 时 `moonbit_decref`（`Mat` 应作为只读输入）
 - **错误模型**：统一 `raise CvError(code, message, func)`；`cv::Exception` 在 shim 边界内转成 `mbcv_error`，绝不跨 C ABI
 - **提前释放**：`Mat::release()` 可提前释放；类句柄由外部对象 finalizer 回收
@@ -111,6 +112,17 @@ moon test --target native
 
 > `scripts/build_native.ps1` 保持 ASCII-only：Windows PowerShell 5.1 会把无 BOM 的 UTF-8 脚本按 ANSI(GBK) 读取，中文会解析失败。
 
+### 示例项目：`examples/cylinder_finder`（找到圆柱端面白色圆边）
+
+示例项目使用本封装处理大幅 TIFF（`E:\巴荒\sige\1_1_2026-12-14-19-39-58-8629.tif`，`42000 x 8192` 灰度，13 个工位），两阶段 `hough_circles` 定位每个圆柱端面**白色圆盘外圆边**（半径约 160–170 px）：
+
+1. 1/8 缩放 + 高斯模糊 + `HoughCircles`（`min_radius=16, max_radius=23`）找候选；
+2. x 方向聚类选出中心工位列（13 个圆）；
+3. 原图 `Mat::roi` 局部块上全分辨率 `HoughCircles`（`min_radius=150, max_radius=178`）精修圆心/半径；
+4. 输出 `result/cylinder_edges.csv`、整图标注 `cylinder_white_edges.png` 与 4x4 放大检查图 `cylinder_white_edges_contact.png`。
+
+运行方式与结果说明见 [examples/cylinder_finder/README.md](examples/cylinder_finder/README.md)；当前本机已生成结果位于 `examples/cylinder_finder/result/`（共检出 13 个）。
+
 ---
 
 ## 目录结构
@@ -144,7 +156,12 @@ E:\Study\cv2\
 ├─ cv/                                   # MoonBit 包 `cv`（导入为 @cv）
 │  ├─ types.mbt / ffi.mbt / sys.mbt      # 手写核心：类型、guard helpers、extern 声明
 │  ├─ mat.mbt
-│  └─ *_test.mbt / *_wbtest.mbt          # 测试（38 个）
+│  ├─ *_test.mbt / *_wbtest.mbt          # 测试（53 个）
+│  └─ ...
+├─ examples/
+│  └─ cylinder_finder/                   # 示例：TIFF 圆柱端面白色圆边定位（MoonBit 可执行项目）
+│     ├─ moon.pkg / main.mbt / cylinder.mbt / stub.c / README.md
+│     └─ result/                         # cylinder_edges.csv + 标注/拼接结果图
 ├─ tests/parity.py                       # 自动像素对照脚本
 └─ scripts/build_native.ps1 / .cmd       # 一键构建/测试脚本
 ```
@@ -195,12 +212,12 @@ E:\Study\cv2\
 
 ---
 
-## 测试清单（共 52 个）
+## 测试清单（共 53 个）
 
 - `cv/imgcodecs_test.mbt`：`Mat` 基础、`imread`/`imwrite` 往返、中文路径、20 次重复往返、错误路径、非法长度/类型
 - `cv/imgcodecs_generated_test.mbt`：`imencode`/`imdecode` 往返、错误路径、`have_image_reader`/`have_image_writer`/`imwritemulti`
 - `cv/imgproc_generated_test.mbt`：`cvt_color`/`threshold`/`resize`/`gaussian_blur`/`canny`/`dilate`/`blur`、错误路径、`ellipse2_poly`、`get_text_size`
-- `cv/imgproc_ext_test.mbt`：`box_filter`/`sqr_box_filter`/`get_gaussian_kernel`/`get_gabor_kernel`/`get_rect_sub_pix`/`pyr_down`/`pyr_up`/`integral`/`stack_blur`/`get_font_scale_from_height`、`connected_components`/`distance_transform`/`find_contours_link_runs`、角点/颜色映射/`calc_hist`/`compare_hist`/`calc_back_project`
+- `cv/imgproc_ext_test.mbt`：`box_filter`/`sqr_box_filter`/`get_gaussian_kernel`/`get_gabor_kernel`/`get_rect_sub_pix`/`pyr_down`/`pyr_up`/`integral`/`stack_blur`/`get_font_scale_from_height`、`connected_components`/`distance_transform`/`find_contours_link_runs`、角点/颜色映射/`calc_hist`/`compare_hist`/`calc_back_project`、`circle`/`put_text` 原地绘制与 `Mat::roi`
 - `cv/core_generated_test.mbt`：`convert_scale_abs`、`copy_make_border`、`min_max_loc` 可选 Mat 掩码（省略 / 显式 `mask=mask`）
 - `cv/core_ops_test.mbt`：`add`/`subtract`/`absdiff`/`add_weighted`/`scale_add`/`min`/`max`/`multiply`/`divide`/位运算/`compare`/`in_range`/`count_non_zero`/`find_non_zero`、`flip`/`transpose`/`rotate`/`hconcat`/`vconcat`/`concat`/`repeat`/`reshape`/`extract_channel`、`norm`/`get_optimal_dft_size`/`determinant`/`magnitude`/`phase`/`psnr`/DFT/DCT/`solve`/`gemm`/`reduce`/`reduce_arg_max`
 - `cv/container_generated_test.mbt`：`split`、`find_contours`

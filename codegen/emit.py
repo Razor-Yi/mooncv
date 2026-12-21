@@ -278,7 +278,11 @@ def _emit_shim_function(entry: dict[str, Any]) -> str:
             elif kind == "bytes":
                 lines.append(f"    std::vector<uchar> {cname};")
             elif kind == "mat":
-                lines.append(f"    cv::Mat {cname};")
+                src_in = next((i for i in inputs if i["name"] == cname), None)
+                if out.get("io") and src_in is not None:
+                    lines.append(f"    cv::Mat {cname} = {src_in['label']}->m;")
+                else:
+                    lines.append(f"    cv::Mat {cname};")
             elif kind == "keypoints":
                 src_in = next((i for i in inputs if i["name"] == cname), None)
                 if out.get("io") and src_in is not None:

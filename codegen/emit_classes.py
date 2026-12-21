@@ -169,7 +169,11 @@ def _emit_shim_fn(entry: dict[str, Any], storage: str = "ptr") -> str:
             cname = out["name"]
             kind = out["kind"]
             if kind == "mat":
-                lines.append(f"    cv::Mat {cname};")
+                src_in = next((i for i in inputs if i["name"] == cname), None)
+                if out.get("io") and src_in is not None:
+                    lines.append(f"    cv::Mat {cname} = {src_in['label']}->m;")
+                else:
+                    lines.append(f"    cv::Mat {cname};")
             elif kind == "mat_array":
                 lines.append(f"    std::vector<cv::Mat> {cname};")
             elif kind == "bytes":

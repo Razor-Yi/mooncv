@@ -113,3 +113,43 @@ test "imgproc ext: corners, colormap and histograms" {
   assert_eq(back.rows(), 4)
   assert_eq(back.cols(), 4)
 }
+
+///|
+test "imgproc ext: drawing into Mat and Mat::roi" {
+  let canvas = try! @cv.Mat::zeros(32, 32, @cv.CV_8UC1)
+  let white : @cv.Scalar = { v0: 255.0, v1: 255.0, v2: 255.0, v3: 255.0 }
+  let drawn = try! @cv.circle(
+    canvas,
+    { x: 16, y: 16 },
+    8,
+    white,
+    thickness=2,
+  )
+  assert_eq(drawn.rows(), 32)
+  let n = @cv.count_non_zero(drawn)
+  assert_true(n > 0)
+  let n2 = @cv.count_non_zero(canvas)
+  assert_eq(n, n2)
+
+  let labeled = try! @cv.put_text(
+    canvas,
+    "A",
+    { x: 2, y: 28 },
+    @cv.FONT_HERSHEY_SIMPLEX,
+    0.5,
+    white,
+  )
+  let n3 = @cv.count_non_zero(labeled)
+  assert_true(n3 > n)
+
+  let roi = try! canvas.roi(8, 8, 16, 16)
+  assert_eq(roi.rows(), 16)
+  assert_eq(roi.cols(), 16)
+  let bad = try {
+    let _ = canvas.roi(30, 30, 10, 10)
+    false
+  } catch {
+    @cv.CvError(_, _, _) => true
+  }
+  assert_true(bad)
+}

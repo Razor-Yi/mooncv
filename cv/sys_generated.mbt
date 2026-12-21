@@ -232,6 +232,30 @@ extern "C" fn raw_pyr_mean_shift_filtering(src : Mat, sp : Double, sr : Double, 
 extern "C" fn raw_undistort(src : Mat, camera_matrix : Mat, dist_coeffs : Mat, new_camera_matrix : Mat) -> RawResult = "mbcv_mbt_imgproc_undistort"
 
 ///|
+#borrow(img_in)
+extern "C" fn raw_circle(img_in : Mat, center_x : Int, center_y : Int, radius : Int, color_v0 : Double, color_v1 : Double, color_v2 : Double, color_v3 : Double, thickness : Int, line_type : Int, shift : Int) -> RawResult = "mbcv_mbt_imgproc_circle"
+
+///|
+#borrow(img_in)
+extern "C" fn raw_rectangle(img_in : Mat, pt1_x : Int, pt1_y : Int, pt2_x : Int, pt2_y : Int, color_v0 : Double, color_v1 : Double, color_v2 : Double, color_v3 : Double, thickness : Int, line_type : Int, shift : Int) -> RawResult = "mbcv_mbt_imgproc_rectangle"
+
+///|
+#borrow(img_in)
+extern "C" fn raw_line(img_in : Mat, pt1_x : Int, pt1_y : Int, pt2_x : Int, pt2_y : Int, color_v0 : Double, color_v1 : Double, color_v2 : Double, color_v3 : Double, thickness : Int, line_type : Int, shift : Int) -> RawResult = "mbcv_mbt_imgproc_line"
+
+///|
+#borrow(img_in, text)
+extern "C" fn raw_put_text(img_in : Mat, text : String, org_x : Int, org_y : Int, font_face : Int, font_scale : Double, color_v0 : Double, color_v1 : Double, color_v2 : Double, color_v3 : Double, thickness : Int, line_type : Int, bottom_left_origin : Int) -> RawResult = "mbcv_mbt_imgproc_putText"
+
+///|
+#borrow(img_in)
+extern "C" fn raw_draw_marker(img_in : Mat, position_x : Int, position_y : Int, color_v0 : Double, color_v1 : Double, color_v2 : Double, color_v3 : Double, marker_type : Int, marker_size : Int, thickness : Int, line_type : Int) -> RawResult = "mbcv_mbt_imgproc_drawMarker"
+
+///|
+#borrow(img_in)
+extern "C" fn raw_ellipse(img_in : Mat, center_x : Int, center_y : Int, axes_w : Int, axes_h : Int, angle : Double, start_angle : Double, end_angle : Double, color_v0 : Double, color_v1 : Double, color_v2 : Double, color_v3 : Double, thickness : Int, line_type : Int, shift : Int) -> RawResult = "mbcv_mbt_imgproc_ellipse"
+
+///|
 #borrow(src1, src2)
 extern "C" fn raw_absdiff(src1 : Mat, src2 : Mat) -> RawResult = "mbcv_mbt_core_absdiff"
 

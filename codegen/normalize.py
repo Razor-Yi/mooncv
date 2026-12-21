@@ -296,7 +296,7 @@ def _try_variant(
         if a["outputarg"] and not a["inputarg"]:
             # Pure output arg (e.g. dst) that Python exposes as optional input slot: dropped.
             continue
-        if a["inputarg"] and a["outputarg"] and a["tp"] != "vector_KeyPoint":
+        if a["inputarg"] and a["outputarg"] and a["tp"] not in ("vector_KeyPoint", "Mat"):
             raise Reject(f"in/out argument {a['name']!r} not supported")
         is_optional = pos >= first_optional
         if stopped:

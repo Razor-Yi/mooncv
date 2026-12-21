@@ -87,6 +87,9 @@ int32_t mbcv_mat_from_bytes(int32_t rows, int32_t cols, int32_t type,
 int32_t mbcv_mat_copy_to(const mbcv_mat* mat, uint8_t* dst, size_t len,
                          mbcv_error* err);
 int32_t mbcv_mat_clone(const mbcv_mat* mat, mbcv_mat** out, mbcv_error* err);
+/* 裁剪 ROI（深拷贝）：src 坐标 (x, y) 起 width x height 区域的副本。 */
+int32_t mbcv_mat_roi(const mbcv_mat* mat, int32_t x, int32_t y, int32_t width, int32_t height,
+                     mbcv_mat** out, mbcv_error* err);
 /* 零拷贝视图：不拷贝 data，Mat 直接引用该缓冲；owner_release 在 release/销毁时调用。 */
 int32_t mbcv_mat_from_bytes_borrowed(int32_t rows, int32_t cols, int32_t type,
                                      const uint8_t* data, size_t len,

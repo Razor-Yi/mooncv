@@ -20,6 +20,7 @@ void* mbcv_mbt_core_mat_from_bytes(int32_t rows, int32_t cols, int32_t type,
                                     const uint8_t* data, int32_t len);
 void* mbcv_mbt_core_mat_to_bytes(void* mb_mat);
 void* mbcv_mbt_core_mat_clone(void* mb_mat);
+void* mbcv_mbt_core_mat_roi(void* mb_mat, int32_t x, int32_t y, int32_t width, int32_t height);
 
 /* Mat 无失败 getter：直接返回标量 */
 int32_t mbcv_mbt_mat_rows(void* mb_mat);

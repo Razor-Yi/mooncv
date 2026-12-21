@@ -1,0 +1,18 @@
+import {
+  "razor/opencv/cv",
+  "moonbitlang/core/env",
+  "moonbitlang/core/encoding/utf8",
+}
+
+supported_targets = "-all+native"
+
+pkgtype(kind: "executable")
+
+options(
+  "native-stub": [ "stub.c" ],
+  link: {
+    "native": {
+      "cc-link-flags": "E:/Study/cv2/build/shim/Release/mbcv_mbt.lib E:/Study/cv2/build/shim/Release/mbcv.lib C:/opencv/build/x64/vc16/lib/opencv_world510.lib",
+    },
+  },
+)

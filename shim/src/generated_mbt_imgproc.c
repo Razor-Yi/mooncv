@@ -64,6 +64,12 @@ int32_t mbcv_imgproc_HoughCircles(const mbcv_mat* image, int32_t method_, double
 int32_t mbcv_imgproc_HoughLinesPointSet(const mbcv_mat* point, int32_t lines_max, int32_t threshold, double min_rho, double max_rho, double rho_step, double min_theta, double max_theta, double theta_step, mbcv_mat** out_lines, mbcv_error* err);
 int32_t mbcv_imgproc_pyrMeanShiftFiltering(const mbcv_mat* src, double sp, double sr, int32_t max_level, mbcv_mat** out_dst, mbcv_error* err);
 int32_t mbcv_imgproc_undistort(const mbcv_mat* src, const mbcv_mat* camera_matrix, const mbcv_mat* dist_coeffs, const mbcv_mat* new_camera_matrix, mbcv_mat** out_dst, mbcv_error* err);
+int32_t mbcv_imgproc_circle(const mbcv_mat* img_in, int32_t center_x, int32_t center_y, int32_t radius, double color_v0, double color_v1, double color_v2, double color_v3, int32_t thickness, int32_t line_type, int32_t shift, mbcv_mat** out_img, mbcv_error* err);
+int32_t mbcv_imgproc_rectangle(const mbcv_mat* img_in, int32_t pt1_x, int32_t pt1_y, int32_t pt2_x, int32_t pt2_y, double color_v0, double color_v1, double color_v2, double color_v3, int32_t thickness, int32_t line_type, int32_t shift, mbcv_mat** out_img, mbcv_error* err);
+int32_t mbcv_imgproc_line(const mbcv_mat* img_in, int32_t pt1_x, int32_t pt1_y, int32_t pt2_x, int32_t pt2_y, double color_v0, double color_v1, double color_v2, double color_v3, int32_t thickness, int32_t line_type, int32_t shift, mbcv_mat** out_img, mbcv_error* err);
+int32_t mbcv_imgproc_putText(const mbcv_mat* img_in, const uint8_t* text, size_t text_len, int32_t org_x, int32_t org_y, int32_t font_face, double font_scale, double color_v0, double color_v1, double color_v2, double color_v3, int32_t thickness, int32_t line_type, int32_t bottom_left_origin, mbcv_mat** out_img, mbcv_error* err);
+int32_t mbcv_imgproc_drawMarker(const mbcv_mat* img_in, int32_t position_x, int32_t position_y, double color_v0, double color_v1, double color_v2, double color_v3, int32_t marker_type, int32_t marker_size, int32_t thickness, int32_t line_type, mbcv_mat** out_img, mbcv_error* err);
+int32_t mbcv_imgproc_ellipse(const mbcv_mat* img_in, int32_t center_x, int32_t center_y, int32_t axes_w, int32_t axes_h, double angle, double start_angle, double end_angle, double color_v0, double color_v1, double color_v2, double color_v3, int32_t thickness, int32_t line_type, int32_t shift, mbcv_mat** out_img, mbcv_error* err);
 
 void* mbcv_mbt_imgproc_cvtColor(void* mb_src, int32_t code, int32_t dst_cn, int32_t hint) {
   mbt_result* mbt_r = mbt_result_new();
@@ -786,5 +792,81 @@ void* mbcv_mbt_imgproc_undistort(void* mb_src, void* mb_camera_matrix, void* mb_
     return mbt_result_wrap(mbt_r);
   }
   mbt_result_put_mat(mbt_r, 0, out_dst);
+  return mbt_result_wrap(mbt_r);
+}
+
+void* mbcv_mbt_imgproc_circle(void* mb_img_in, int32_t center_x, int32_t center_y, int32_t radius, double color_v0, double color_v1, double color_v2, double color_v3, int32_t thickness, int32_t line_type, int32_t shift) {
+  mbt_result* mbt_r = mbt_result_new();
+  mbcv_mat* out_img = NULL;
+  int32_t rc = mbcv_imgproc_circle(mbcv_mbt_mat_unwrap(mb_img_in), center_x, center_y, radius, color_v0, color_v1, color_v2, color_v3, thickness, line_type, shift, &out_img, mbt_result_err(mbt_r));
+  if (rc != 0) {
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
+  }
+  mbt_result_put_mat(mbt_r, 0, out_img);
+  return mbt_result_wrap(mbt_r);
+}
+
+void* mbcv_mbt_imgproc_rectangle(void* mb_img_in, int32_t pt1_x, int32_t pt1_y, int32_t pt2_x, int32_t pt2_y, double color_v0, double color_v1, double color_v2, double color_v3, int32_t thickness, int32_t line_type, int32_t shift) {
+  mbt_result* mbt_r = mbt_result_new();
+  mbcv_mat* out_img = NULL;
+  int32_t rc = mbcv_imgproc_rectangle(mbcv_mbt_mat_unwrap(mb_img_in), pt1_x, pt1_y, pt2_x, pt2_y, color_v0, color_v1, color_v2, color_v3, thickness, line_type, shift, &out_img, mbt_result_err(mbt_r));
+  if (rc != 0) {
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
+  }
+  mbt_result_put_mat(mbt_r, 0, out_img);
+  return mbt_result_wrap(mbt_r);
+}
+
+void* mbcv_mbt_imgproc_line(void* mb_img_in, int32_t pt1_x, int32_t pt1_y, int32_t pt2_x, int32_t pt2_y, double color_v0, double color_v1, double color_v2, double color_v3, int32_t thickness, int32_t line_type, int32_t shift) {
+  mbt_result* mbt_r = mbt_result_new();
+  mbcv_mat* out_img = NULL;
+  int32_t rc = mbcv_imgproc_line(mbcv_mbt_mat_unwrap(mb_img_in), pt1_x, pt1_y, pt2_x, pt2_y, color_v0, color_v1, color_v2, color_v3, thickness, line_type, shift, &out_img, mbt_result_err(mbt_r));
+  if (rc != 0) {
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
+  }
+  mbt_result_put_mat(mbt_r, 0, out_img);
+  return mbt_result_wrap(mbt_r);
+}
+
+void* mbcv_mbt_imgproc_putText(void* mb_img_in, void* mb_text, int32_t org_x, int32_t org_y, int32_t font_face, double font_scale, double color_v0, double color_v1, double color_v2, double color_v3, int32_t thickness, int32_t line_type, int32_t bottom_left_origin) {
+  mbt_result* mbt_r = mbt_result_new();
+  mbcv_mat* out_img = NULL;
+  size_t text_len = 0;
+  char* text = mbcv_mbt_string_to_utf8(mb_text, &text_len);
+  if (!text) { mbt_result_set_error(mbt_r, -1, "failed to convert string argument text to UTF-8"); return mbt_result_wrap(mbt_r); }
+  int32_t rc = mbcv_imgproc_putText(mbcv_mbt_mat_unwrap(mb_img_in), (const uint8_t*)text, text_len, org_x, org_y, font_face, font_scale, color_v0, color_v1, color_v2, color_v3, thickness, line_type, bottom_left_origin, &out_img, mbt_result_err(mbt_r));
+  free(text);
+  if (rc != 0) {
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
+  }
+  mbt_result_put_mat(mbt_r, 0, out_img);
+  return mbt_result_wrap(mbt_r);
+}
+
+void* mbcv_mbt_imgproc_drawMarker(void* mb_img_in, int32_t position_x, int32_t position_y, double color_v0, double color_v1, double color_v2, double color_v3, int32_t marker_type, int32_t marker_size, int32_t thickness, int32_t line_type) {
+  mbt_result* mbt_r = mbt_result_new();
+  mbcv_mat* out_img = NULL;
+  int32_t rc = mbcv_imgproc_drawMarker(mbcv_mbt_mat_unwrap(mb_img_in), position_x, position_y, color_v0, color_v1, color_v2, color_v3, marker_type, marker_size, thickness, line_type, &out_img, mbt_result_err(mbt_r));
+  if (rc != 0) {
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
+  }
+  mbt_result_put_mat(mbt_r, 0, out_img);
+  return mbt_result_wrap(mbt_r);
+}
+
+void* mbcv_mbt_imgproc_ellipse(void* mb_img_in, int32_t center_x, int32_t center_y, int32_t axes_w, int32_t axes_h, double angle, double start_angle, double end_angle, double color_v0, double color_v1, double color_v2, double color_v3, int32_t thickness, int32_t line_type, int32_t shift) {
+  mbt_result* mbt_r = mbt_result_new();
+  mbcv_mat* out_img = NULL;
+  int32_t rc = mbcv_imgproc_ellipse(mbcv_mbt_mat_unwrap(mb_img_in), center_x, center_y, axes_w, axes_h, angle, start_angle, end_angle, color_v0, color_v1, color_v2, color_v3, thickness, line_type, shift, &out_img, mbt_result_err(mbt_r));
+  if (rc != 0) {
+    mbt_result_mark_failed(mbt_r);
+    return mbt_result_wrap(mbt_r);
+  }
+  mbt_result_put_mat(mbt_r, 0, out_img);
   return mbt_result_wrap(mbt_r);
 }
